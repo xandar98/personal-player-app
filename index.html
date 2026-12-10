@@ -14,8 +14,37 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 html,body{width:100%;height:100%;margin:0;padding:0;color:var(--tx);font:14px -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;overscroll-behavior:none;overflow:hidden;background:var(--bg)}
 
-/* ========== 4 LUXURY SWITCHABLE SKINS ========== */
+/* ========== 6 LUXURY SWITCHABLE SKINS ========== */
+/* 1. Arc Blue */
 body.skin-arc{--bg:#03050a;--panel:#0b1024;--tx:#f5f7ff;--mut:#8b95b5;--ac:#2563eb;--ac2:#60a5fa;--glow:rgba(37,99,235,.55)}
+
+/* 2. Warm Amber Breath (Image 1 - Sunset Frosted Glass) */
+body.skin-amber{
+  --bg:#2a0e02;--panel:rgba(42,15,4,.92);--card:rgba(255,255,255,.13);--bd:rgba(255,220,185,.24);
+  --tx:#fff8f0;--mut:rgba(255,232,210,.72);--ac:#ff8c38;--ac2:#ffd199;--glow:rgba(255,140,56,.55)
+}
+body.skin-amber #wp{background:radial-gradient(circle at 52% 28%,#ff8c2e 0%,#c94a0c 42%,#3a1203 82%,#1a0601 100%)!important}
+body.skin-amber .jog-row{background:rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);gap:14px}
+body.skin-amber .jog-ring{background:transparent;border:0;box-shadow:none;width:auto;height:auto}
+body.skin-amber .play-core{background:#ffffff;color:#4a1a04;box-shadow:0 6px 22px rgba(255,255,255,.45)}
+body.skin-amber .mid-ctl{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2)}
+body.skin-amber .sl-rail{height:28px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px)}
+body.skin-amber .sl-fill{background:rgba(255,255,255,.26);border-right:2px solid #fff}
+body.skin-amber .sl-thumb{opacity:0}
+
+/* 3. Cyber Lime Matrix (Image 2 - Electric Lime HUD) */
+body.skin-cyberlime{
+  --bg:#050b04;--panel:#091407;--card:rgba(163,230,53,.09);--bd:rgba(190,242,100,.35);
+  --tx:#f4ffe6;--mut:#9ec474;--ac:#a3e635;--ac2:#d9f99d;--glow:rgba(163,230,53,.65)
+}
+body.skin-cyberlime #wp{background:radial-gradient(circle at 50% 26%,#294d0c 0%,#0c1a05 55%,#030602 100%)!important}
+body.skin-cyberlime .art-frame{border-radius:18px;border:1.5px solid #a3e635;box-shadow:0 0 28px rgba(163,230,53,.35),inset 0 0 18px rgba(163,230,53,.2)}
+body.skin-cyberlime .jog-ring{background:radial-gradient(circle,rgba(163,230,53,.25) 0%,transparent 70%);border:1.5px solid rgba(163,230,53,.5)}
+body.skin-cyberlime .play-core{background:linear-gradient(135deg,#bef264,#84cc16);color:#091407;box-shadow:0 0 26px rgba(163,230,53,.75)}
+body.skin-cyberlime .mid-ctl,body.skin-cyberlime .side-ctl{border-radius:12px;border:1px solid rgba(163,230,53,.35);background:rgba(18,34,10,.75)}
+body.skin-cyberlime .tm-title{text-shadow:0 0 14px rgba(190,242,100,.45)}
+
+/* 4. Neumorphic Dark Orange */
 body.skin-neu{--bg:#1c1d21;--panel:#23252a;--card:#222429;--bd:rgba(255,255,255,.06);--tx:#f2f2f5;--mut:#8a8d96;--ac:#ff5500;--ac2:#ff8800;--glow:rgba(255,85,0,.5)}
 body.skin-neu #wp{background:#1c1d21!important}
 body.skin-neu .art-frame{border-radius:50%;border:6px solid #26282e;box-shadow:14px 14px 28px #121316,-12px -12px 24px #282a30}
@@ -23,6 +52,7 @@ body.skin-neu .mid-ctl,body.skin-neu .side-ctl{background:#222429;border:0;box-s
 body.skin-neu .jog-ring{background:transparent;border:0;box-shadow:none;width:auto;height:auto}
 body.skin-neu .play-core{background:linear-gradient(145deg,#ff6a1a,#e64500);color:#fff;box-shadow:0 10px 26px rgba(255,85,0,.55),inset 0 2px 4px rgba(255,255,255,.35)}
 
+/* 5. Vinyl Sage Light */
 body.skin-sage{--bg:#f4f6f4;--panel:#ffffff;--card:#eaeeea;--bd:rgba(0,0,0,.08);--tx:#1f2421;--mut:#6b756e;--ac:#7b886f;--ac2:#5c6852;--glow:rgba(123,136,111,.4)}
 body.skin-sage #wp{background:#f4f6f4!important}
 body.skin-sage .art-frame{border-radius:26px;box-shadow:0 20px 40px rgba(0,0,0,.16)}
@@ -31,6 +61,7 @@ body.skin-sage .play-core{background:#7b886f;color:#fff;box-shadow:0 12px 28px r
 body.skin-sage .jog-ring{background:transparent;border:0;box-shadow:none;width:auto;height:auto}
 body.skin-sage .mid-ctl,body.skin-sage .side-ctl{background:transparent;border:0;color:#1f2421}
 
+/* 6. Velvet Neon Purple */
 body.skin-velvet{--bg:#13072e;--panel:#1c0b42;--card:rgba(255,255,255,.06);--bd:rgba(236,72,153,.22);--tx:#ffffff;--mut:#b69ee0;--ac:#ec4899;--ac2:#f43f5e;--glow:rgba(236,72,153,.55)}
 body.skin-velvet #wp{background:radial-gradient(circle at 50% 25%,#2b1066 0%,#13072e 70%)!important}
 body.skin-velvet .jog-ring{background:transparent;border:0;box-shadow:none;width:auto;height:auto}
@@ -65,7 +96,6 @@ body.view-lib #nowView{opacity:0;pointer-events:none;transform:scale(.96)}
 .art-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .vinyl-disc{display:none;position:absolute;right:-38px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#7b886f 0 18%,#1a1c1e 19% 100%);box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:1;animation:spin 12s linear infinite}
 @keyframes spin{100%{transform:rotate(360deg)}}
-/* Hide cover art cleanly when 3D Sphere / Fullscreen Viz is active so the dotted sphere shines clearly */
 body.viz-focus .art-stack,body.viz-full .art-stack{opacity:0;pointer-events:none}
 
 #v{position:absolute;inset:8px 16px;width:calc(100% - 32px);height:calc(100% - 16px);border-radius:18px;object-fit:contain;background:#000;display:none;z-index:6;box-shadow:0 12px 40px #000}
@@ -81,14 +111,14 @@ body.viz-focus .art-stack,body.viz-full .art-stack{opacity:0;pointer-events:none
 .seek-times{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:6px;font-variant-numeric:tabular-nums}
 .load-badge{font-size:9.5px;padding:2px 8px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--ac)}
 .slider-track{position:relative;width:100%;height:28px;display:flex;align-items:center;cursor:pointer;touch-action:none}
-.sl-rail{position:relative;width:100%;height:5px;border-radius:4px;background:rgba(128,128,128,.24);overflow:hidden;pointer-events:none}
+.sl-rail{position:relative;width:100%;height:5px;border-radius:4px;background:rgba(128,128,128,.24);overflow:hidden;pointer-events:none;transition:all .2s}
 .sl-buf{position:absolute;inset:0 auto 0 0;width:0%;background:rgba(128,128,128,.38)}
 .sl-fill{position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .sl-thumb{position:absolute;left:0%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 0 12px var(--glow);pointer-events:none;transition:transform .1s}
 .slider-track.dragging .sl-thumb{transform:scale(1.3)}
 
 /* Transport Controls */
-.jog-row{display:flex;align-items:center;justify-content:center;gap:18px;z-index:6;margin-top:2px}
+.jog-row{display:flex;align-items:center;justify-content:center;gap:18px;z-index:6;margin-top:2px;transition:all .25s}
 .side-ctl{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--mut);display:grid;place-items:center;cursor:pointer}
 .side-ctl.on{color:#fff;background:var(--ac);border-color:transparent}
 .mid-ctl{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);display:grid;place-items:center;cursor:pointer}
@@ -129,7 +159,7 @@ body.view-lib #libView{transform:translateX(0)}
 /* ========== SEPARATE SETTINGS & FEATURE DRAWERS (•••) ========== */
 .drawer-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;align-items:flex-end;justify-content:center}
 .drawer-bg.open{display:flex}
-.sheet{width:100%;max-width:520px;max-height:85dvh;overflow-y:auto;background:var(--panel);color:var(--tx);border-top:1px solid var(--bd);border-radius:26px 26px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.6)}
+.sheet{width:100%;max-width:520px;max-height:85dvh;overflow-y:auto;background:var(--panel);color:var(--tx);border-top:1px solid var(--bd);border-radius:26px 26px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.6);backdrop-filter:blur(24px)}
 .sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sh-head b{font-size:16px}
 .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -252,8 +282,8 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   <div class="sheet">
     <div class="sh-head"><b>Player Settings &amp; Studio</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
     <div class="opt-grid">
+      <button class="opt-card" onclick="openSubDrawer('skinDrawer')"><b>🎨 6 UI Skins &amp; Cover Art</b><span id="hubSkinDesc">Amber • Cyber Lime • Arc</span></button>
       <button class="opt-card" onclick="openSubDrawer('vizDrawer')"><b>🌐 3D Sphere &amp; 220 Viz</b><span id="hubVizDesc">#1 3D Dotted Sphere</span></button>
-      <button class="opt-card" onclick="openSubDrawer('skinDrawer')"><b>🎨 UI Skins &amp; Cover Art</b><span id="hubSkinDesc">Arc • Neu • Sage • Velvet</span></button>
       <button class="opt-card" onclick="openSubDrawer('dspDrawer')"><b>🎚 10-Band EQ &amp; 8D/3D</b><span>Bass Boost • Surround</span></button>
       <button class="opt-card" onclick="openSubDrawer('volDrawer')"><b>🔊 Volume &amp; Background</b><span id="hubVolDesc">100% Gain • Lock Screen</span></button>
       <button class="opt-card" onclick="syncTelegram(false);closeDrawers()"><b>↻ Sync TG Channel</b><span>Fetch new uploads</span></button>
@@ -262,7 +292,32 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- SETTING 1: 3D SPHERE & 220 VISUALIZERS + FREQUENCY TUNING -->
+<!-- SETTING 1: 6 UI SKINS & CUSTOM WALLPAPER / ALBUM ART -->
+<div class="drawer-bg" id="skinDrawer" onclick="if(event.target===this)closeDrawers()">
+  <div class="sheet">
+    <div class="sh-head"><b>Interface Skins &amp; Artwork</b><button class="fchip" onclick="openSubDrawer('hubDrawer')">← Back</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+      <button class="fchip" data-sk="amber" onclick="setSkin('amber')">🧡 Warm Amber Glass</button>
+      <button class="fchip" data-sk="cyberlime" onclick="setSkin('cyberlime')">💚 Cyber Lime Matrix</button>
+      <button class="fchip on" data-sk="arc" onclick="setSkin('arc')">🔵 Arc Blue Wheel</button>
+      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">🟠 Neumorphic Orange</button>
+      <button class="fchip" data-sk="sage" onclick="setSkin('sage')">🌿 Vinyl Sage Light</button>
+      <button class="fchip" data-sk="velvet" onclick="setSkin('velvet')">🟣 Velvet Neon Purple</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <label class="fchip on" style="cursor:pointer;flex:1;text-align:center">🖼 Custom Wallpaper<input id="wpFile" type="file" accept="image/*"></label>
+      <label class="fchip" style="cursor:pointer;flex:1;text-align:center">💿 Custom Cover Art<input id="artFile" type="file" accept="image/*"></label>
+      <button class="fchip" onclick="clearWallpaper()">↺ Reset</button>
+    </div>
+    <div class="row-ctl">
+      <span>BG Dimness</span>
+      <input class="set-sl" id="dimSlider" type="range" min="10" max="90" value="15">
+      <span id="dimVal">15%</span>
+    </div>
+  </div>
+</div>
+
+<!-- SETTING 2: 3D SPHERE & 220 VISUALIZERS + FREQUENCY TUNING -->
 <div class="drawer-bg" id="vizDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>3D Visualizer &amp; Frequency Tuning</b><button class="fchip" onclick="openSubDrawer('hubDrawer')">← Back</button></div>
@@ -288,29 +343,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 
     <div class="filter-strip" id="vizCatStrip" style="padding:6px 0"></div>
     <div class="vgrid" id="vgrid"></div>
-  </div>
-</div>
-
-<!-- SETTING 2: 4 UI SKINS & CUSTOM WALLPAPER / ALBUM ART -->
-<div class="drawer-bg" id="skinDrawer" onclick="if(event.target===this)closeDrawers()">
-  <div class="sheet">
-    <div class="sh-head"><b>Interface Skins &amp; Artwork</b><button class="fchip" onclick="openSubDrawer('hubDrawer')">← Back</button></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
-      <button class="fchip on" data-sk="arc" onclick="setSkin('arc')">🔵 Arc Blue Wheel</button>
-      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">🟠 Neumorphic Orange</button>
-      <button class="fchip" data-sk="sage" onclick="setSkin('sage')">🌿 Vinyl Sage Light</button>
-      <button class="fchip" data-sk="velvet" onclick="setSkin('velvet')">🟣 Velvet Neon Purple</button>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <label class="fchip on" style="cursor:pointer;flex:1;text-align:center">🖼 Custom Wallpaper<input id="wpFile" type="file" accept="image/*"></label>
-      <label class="fchip" style="cursor:pointer;flex:1;text-align:center">💿 Custom Cover Art<input id="artFile" type="file" accept="image/*"></label>
-      <button class="fchip" onclick="clearWallpaper()">↺ Reset</button>
-    </div>
-    <div class="row-ctl">
-      <span>BG Dimness</span>
-      <input class="set-sl" id="dimSlider" type="range" min="10" max="90" value="15">
-      <span id="dimVal">15%</span>
-    </div>
   </div>
 </div>
 
@@ -436,7 +468,7 @@ $('#openMenuBtn2').onclick=()=>$('#hubDrawer').classList.add('open');
 function closeDrawers(){document.querySelectorAll('.drawer-bg').forEach(d=>d.classList.remove('open'))}
 function openSubDrawer(id){closeDrawers();$('#'+id).classList.add('open')}
 
-// ========== ZERO-LAG INSTANT SEEK BAR (COMMITS ON RELEASE SO CLOUD STREAM NEVER JAMS) ==========
+// Instant Zero-Lag Seek Bar
 const seekTrack=$('#seekTrack');
 let isDraggingSeek=false,pendingSeekPct=0;
 
@@ -469,7 +501,7 @@ seekTrack.addEventListener('pointermove',e=>{
   if(v.duration&&isFinite(v.duration))$('#t1').textContent=tm((pendingSeekPct/100)*v.duration);
 });
 
-const commitSeek=e=>{
+const commitSeek=()=>{
   if(!isDraggingSeek)return;
   isDraggingSeek=false;
   seekTrack.classList.remove('dragging');
@@ -829,7 +861,6 @@ let vizOn=true,vizFull=false,vizStyle=+(localStorage.getItem('viz_style')||0),vi
 let favViz=JSON.parse(localStorage.getItem('fav_viz')||'[0,1,2,20,40]'),showOnlyFavViz=false;
 let bassSens=1.4,midSens=1.15,highSens=1.3,dotCount=580,freqTarget='all';
 
-// Precompute Golden-Ratio Fibonacci Sphere Points for Ultra-Smooth 60fps 3D Projection
 let spherePts=[];
 function buildSphereLattice(N){
   spherePts=[];
@@ -884,7 +915,7 @@ $('#vzFavCurBtn').onclick=()=>{
 };
 $('#vzFavOnlyBtn').onclick=()=>{showOnlyFavViz=!showOnlyFavViz;$('#vzFavOnlyBtn').classList.toggle('on',showOnlyFavViz);buildVizGrid()};
 
-// Butter-Smooth 60fps Visualizer Loop with Lerp Smoothing
+// Butter-Smooth 60fps Visualizer Loop
 const cv=$('#vz'),cx=cv.getContext('2d');
 let clk=0,smoothBass=0,smoothMid=0,smoothHigh=0,rotY=0,rotX=0.25;
 
@@ -916,7 +947,6 @@ function vizLoop(){
   for(let i=13;i<=55;i++)mSum+=getFreqVal(i);mSum/=43;
   for(let i=56;i<=127;i++)hSum+=getFreqVal(i);hSum/=72;
 
-  // Exponential smoothing for ultra-fluid motion
   smoothBass+=(bSum-smoothBass)*0.22;
   smoothMid+=(mSum-smoothMid)*0.22;
   smoothHigh+=(hSum-smoothHigh)*0.22;
@@ -929,7 +959,6 @@ function vizLoop(){
 
   cx.save();
   if(cat===0){
-    // ========== CATEGORY 0: 3D FIBONACCI DOTTED SPHERE (SCREENSHOT EXACT) ==========
     rotY+=0.008+(smoothHigh*0.028);
     rotX=Math.sin(clk*0.35)*0.32;
     const cosY=Math.cos(rotY),sinY=Math.sin(rotY);
@@ -939,27 +968,23 @@ function vizLoop(){
 
     for(let i=0;i<spherePts.length;i++){
       const p=spherePts[i];
-      // Frequency ripple displacement across latitude/longitude
       const bin=Math.floor(((p.lat+1)*0.5)*110);
       const localFreq=getFreqVal(bin);
       let deform=1;
-      if(sub%4===1)deform=1+localFreq*0.22; // Frequency radial spike
-      else if(sub%4===2)deform=1+Math.sin(p.lat*8+clk*4)*smoothMid*0.16; // Vocal harmonic wave
-      else if(sub%4===3)deform=1+Math.cos(p.lon*5+clk*3)*smoothBass*0.15; // Meridian pulse
+      if(sub%4===1)deform=1+localFreq*0.22;
+      else if(sub%4===2)deform=1+Math.sin(p.lat*8+clk*4)*smoothMid*0.16;
+      else if(sub%4===3)deform=1+Math.cos(p.lon*5+clk*3)*smoothBass*0.15;
 
       const rx0=p.x*deform,ry0=p.y*deform,rz0=p.z*deform;
-      // Rotate Y then X
       const x1=rx0*cosY - rz0*sinY;
       const z1=rz0*cosY + rx0*sinY;
       const y2=ry0*cosX - z1*sinX;
       const z2=z1*cosX + ry0*sinX;
 
-      // 3D Perspective projection
       const perspective=2.4/(2.4-z2);
       const sx=cx0 + x1*baseRadius*perspective;
       const sy=cy0 + y2*baseRadius*perspective;
 
-      // Depth-based brightness & dot sizing (Front bright white, back subtle shadow)
       const depthAlpha=Math.max(0.08,Math.min(1,(z2+1.15)*0.48));
       const dotR=Math.max(0.8,(1.15+z2*0.65+smoothHigh*0.8)*dpr);
 
