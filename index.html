@@ -3,18 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Personal Cloud Player</title>
+  <title>CloudStream Pro</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #070709;
-      --surface: #111116;
-      --surface-2: #191922;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #050508;
+      --surface: rgba(18, 18, 25, 0.78);
+      --surface-solid: #121219;
+      --surface-2: rgba(30, 30, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
       --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.28);
+      --accent-2: #8b5cf6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --buffer: rgba(255, 255, 255, 0.25);
       --text: #f5f5f7;
-      --muted: #8e8e9a;
+      --muted: #9898a6;
+      --wall-dim: 0.72;
+      --wall-blur: 12px;
+    }
+
+    /* Themes */
+    [data-theme="neon"] {
+      --bg: #04030c;
+      --accent: #ec4899;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(236, 72, 153, 0.38);
+    }
+    [data-theme="emerald"] {
+      --bg: #030a07;
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --accent-glow: rgba(16, 185, 129, 0.35);
+    }
+    [data-theme="gold"] {
+      --bg: #0a0804;
+      --accent: #f59e0b;
+      --accent-2: #ef4444;
+      --accent-glow: rgba(245, 158, 11, 0.35);
+    }
+    [data-theme="ipod"] {
+      --bg: #141417;
+      --surface: rgba(34, 34, 40, 0.85);
+      --accent: #e5e7eb;
+      --accent-2: #9ca3af;
+      --accent-glow: rgba(229, 231, 235, 0.25);
     }
 
     * {
@@ -25,46 +57,88 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Prevent Telegram Mini App swipe-down close */
     html, body {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
     }
 
+    /* Custom Wallpaper Layer */
+    #wallpaperLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(var(--wall-blur));
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    #wallpaperOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgba(5, 5, 8, var(--wall-dim));
+      pointer-events: none;
+    }
+
+    /* Fullscreen Visualizer Canvas */
+    #vizCanvas {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      width: 100vw;
+      height: 46dvh;
+      z-index: 2;
+      pointer-events: none;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
+    }
+    #vizCanvas.full-viz {
+      height: 100dvh;
+      z-index: 15;
+    }
+    #vizCanvas.hidden-viz {
+      opacity: 0;
+    }
+
     .app-shell {
+      position: relative;
+      z-index: 10;
       display: flex;
       flex-direction: column;
       height: 100dvh;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
+      padding-top: env(safe-area-inset-top);
     }
 
-    /* Top Header */
+    /* Modern Glass Header */
     header {
       flex-shrink: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      background: rgba(7, 7, 9, 0.88);
-      backdrop-filter: blur(14px);
+      padding: 10px 14px;
+      background: rgba(10, 10, 15, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      z-index: 20;
+      z-index: 30;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       letter-spacing: -0.3px;
     }
 
@@ -73,86 +147,117 @@
       height: 9px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      align-items: center;
     }
 
-    .icon-pill {
+    .glass-btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 20px;
-      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+    .glass-btn:active { transform: scale(0.94); }
+    .glass-btn.active-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
-    .icon-pill:active {
-      transform: scale(0.96);
+    /* Visualizer Quick HUD Bar */
+    .viz-hud {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(10, 10, 15, 0.55);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 25;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .viz-hud::-webkit-scrollbar { display: none; }
 
-    /* Sticky Video Container */
+    /* Video Stage */
     #video-stage {
       display: none;
       flex-shrink: 0;
       background: #000;
       border-bottom: 1px solid var(--border);
+      z-index: 28;
     }
-
     video {
       width: 100%;
-      max-height: 230px;
+      max-height: 240px;
       display: block;
       background: #000;
     }
-
-    .video-controls-bar {
+    .video-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 8px 14px;
-      background: #0d0d12;
-      gap: 8px;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #0c0c12;
     }
-
-    .video-now-title {
+    .video-title {
+      flex: 1;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      flex: 1;
     }
 
-    /* Navigation Tabs */
+    /* Library Workspace (Hideable) */
+    #libraryWorkspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    #libraryWorkspace.hidden-list {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+    }
+
     .nav-bar {
       flex-shrink: 0;
       display: flex;
       gap: 6px;
-      padding: 10px 16px 6px;
+      padding: 10px 14px 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .nav-bar::-webkit-scrollbar { display: none; }
 
     .nav-chip {
-      padding: 7px 14px;
+      padding: 7px 13px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.15s;
     }
-
     .nav-chip.active {
       background: var(--accent);
       color: #fff;
@@ -160,14 +265,12 @@
       box-shadow: 0 4px 14px var(--accent-glow);
     }
 
-    /* Search & Playlist Sub-bar */
-    .sub-controls {
+    .search-wrap {
       flex-shrink: 0;
-      padding: 6px 16px 10px;
+      padding: 4px 14px 8px;
       display: flex;
       gap: 8px;
     }
-
     .search-box {
       flex: 1;
       padding: 9px 13px;
@@ -175,21 +278,17 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
+      backdrop-filter: blur(12px);
     }
 
-    .search-box:focus {
-      border-color: var(--accent);
-    }
-
-    /* Internal Scrollable Area (Safe from Swipe Close) */
     .scroll-content {
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 2px 16px 150px;
+      padding: 2px 14px 210px;
     }
 
     .section-header {
@@ -197,67 +296,56 @@
       justify-content: space-between;
       align-items: center;
       margin: 6px 0 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
 
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .list { display: flex; flex-direction: column; gap: 8px; }
 
     .media-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 14px;
       gap: 10px;
-      transition: background 0.15s, border-color 0.15s;
     }
-
     .media-card.active {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(17, 17, 22, 0.95));
       border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-glow), var(--surface));
     }
 
     .media-main {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       flex: 1;
       min-width: 0;
       cursor: pointer;
     }
-
     .media-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
       flex-shrink: 0;
     }
-
     .media-card.active .media-icon {
       background: var(--accent);
       color: #fff;
     }
 
-    .media-info {
-      min-width: 0;
-      flex: 1;
-    }
-
+    .media-info { min-width: 0; flex: 1; }
     .media-title {
       font-size: 13.5px;
       font-weight: 600;
@@ -265,85 +353,29 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .media-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .mini-act-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 8px;
-      border-radius: 8px;
       font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mini-act-btn:active {
-      background: var(--accent);
-    }
-
-    /* Playlist Folder Cards */
-    .playlist-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .pl-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .pl-card.selected {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.12);
-    }
-
-    .pl-name {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .pl-count {
-      font-size: 11.5px;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* Bottom Docked Glass Player */
+    .card-actions { display: flex; gap: 5px; flex-shrink: 0; }
+
+    /* Bottom Docked Glass Console */
     .dock-player {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      background: rgba(18, 18, 24, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(12, 12, 18, 0.86);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border-top: 1px solid var(--border);
-      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
-      z-index: 50;
-      display: none;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
       flex-direction: column;
       gap: 8px;
     }
@@ -352,22 +384,41 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-
     .dock-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
+    .dock-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
     .dock-sub {
       font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
+    .buf-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-glow);
+      color: #fff;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dual-Layer Progress Bar */
     .seek-row {
       display: flex;
       align-items: center;
@@ -376,54 +427,99 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
-
-    input[type="range"] {
+    .progress-wrap {
+      position: relative;
       flex: 1;
-      accent-color: var(--accent);
-      height: 4px;
-      border-radius: 4px;
-      background: #2c2c38;
+      height: 18px;
+      display: flex;
+      align-items: center;
+    }
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .progress-buffer {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: var(--buffer);
+      transition: width 0.25s ease;
+    }
+    .progress-played {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .seek-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
     }
 
+    /* Modern Transport Controls */
     .transport-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 6px;
     }
-
-    .ctrl-btn {
-      background: none;
-      border: none;
+    .t-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 10px;
-    }
-
-    .ctrl-btn.toggled {
-      color: var(--accent);
-      background: rgba(59, 130, 246, 0.15);
-    }
-
-    .play-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      font-size: 17px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px var(--accent-glow);
+      cursor: pointer;
+    }
+    .t-btn.toggled {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .play-orb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px var(--accent-glow);
       cursor: pointer;
     }
 
-    /* Modal for Playlist Selection */
-    .modal-backdrop {
+    /* Volume Bar */
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    input[type="range"].styled-range {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 4px;
+      border-radius: 4px;
+    }
+
+    /* Slide-up Drawers (DSP EQ, 200 Visualizers, Themes) */
+    .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
@@ -432,105 +528,309 @@
       align-items: flex-end;
       justify-content: center;
     }
-
-    .modal-sheet {
+    .drawer-sheet {
       width: 100%;
-      max-width: 680px;
-      background: var(--surface);
+      max-width: 720px;
+      max-height: 78dvh;
+      overflow-y: auto;
+      background: var(--surface-solid);
       border-top: 1px solid var(--border);
-      border-radius: 20px 20px 0 0;
-      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      border-radius: 22px 22px 0 0;
+      padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+      text-align: center;
+    }
+    .eq-band {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+    }
+    .eq-band input[type="range"] {
+      writing-mode: bt-lr;
+      -webkit-appearance: slider-vertical;
+      width: 24px;
+      height: 95px;
+      accent-color: var(--accent);
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .viz-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .viz-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .theme-card {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     .empty-msg {
       text-align: center;
       color: var(--muted);
       font-size: 13px;
-      padding: 32px 12px;
+      padding: 28px 12px;
     }
   </style>
 </head>
 <body>
+  <div id="wallpaperLayer"></div>
+  <div id="wallpaperOverlay"></div>
+  <canvas id="vizCanvas"></canvas>
+
   <div class="app-shell">
+    <!-- Top Header -->
     <header>
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>CloudStream</span>
+        <span>CloudStream Pro</span>
       </div>
       <div class="header-actions">
-        <button class="icon-pill" onclick="createPlaylist()">+ Playlist</button>
-        <button class="icon-pill" id="syncBtn" onclick="syncChannel()">↻ Sync</button>
+        <button class="glass-btn" id="toggleListBtn" onclick="toggleFileList()">👁 Hide List</button>
+        <button class="glass-btn" onclick="openDrawer('themeDrawer')">🎨 Theme</button>
+        <button class="glass-btn" id="syncBtn" onclick="syncChannel(false)">↻ Sync</button>
       </div>
     </header>
+
+    <!-- Visualizer & DSP Quick Bar -->
+    <div class="viz-hud">
+      <button class="glass-btn active-btn" id="vizToggleBtn" onclick="toggleVisualizer()">〰 Viz: ON</button>
+      <button class="glass-btn" id="vizSizeBtn" onclick="toggleVizFullscreen()">⛶ Half/Full</button>
+      <button class="glass-btn" onclick="openDrawer('vizDrawer')">✨ 200 Styles (<span id="curVizNum">#1</span>)</button>
+      <button class="glass-btn" onclick="openDrawer('dspDrawer')">🎚 EQ / 3D / Bass</button>
+    </div>
 
     <!-- Video Player Stage -->
     <div id="video-stage">
       <video id="videoPlayer" controls playsinline preload="metadata"></video>
-      <div class="video-controls-bar">
-        <div class="video-now-title" id="videoTitle">Playing Video</div>
-        <button class="mini-act-btn" onclick="playPrev()">⏮ Prev</button>
-        <button class="mini-act-btn" onclick="playNext()">Next ⏭</button>
-        <button class="mini-act-btn" onclick="closeVideo()">✕</button>
+      <div class="video-bar">
+        <div class="video-title" id="videoTitle">Playing Video</div>
+        <span class="buf-badge" id="videoBufBadge">Loaded 0%</span>
+        <button class="glass-btn" onclick="playPrev()">⏮</button>
+        <button class="glass-btn" onclick="playNext()">⏭</button>
+        <button class="glass-btn" onclick="enterVideoFullscreen()">⛶ Full</button>
+        <button class="glass-btn" onclick="closeVideo()">✕</button>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="nav-bar">
-      <div class="nav-chip active" data-tab="all" onclick="switchTab('all', this)">All Media</div>
-      <div class="nav-chip" data-tab="video" onclick="switchTab('video', this)">🎬 Movies</div>
-      <div class="nav-chip" data-tab="audio" onclick="switchTab('audio', this)">🎵 Music</div>
-      <div class="nav-chip" data-tab="playlists" onclick="switchTab('playlists', this)">📁 Playlists</div>
-      <div class="nav-chip" data-tab="queue" onclick="switchTab('queue', this)">☰ Queue (<span id="queueBadge">0</span>)</div>
-    </div>
+    <!-- Hideable Library Workspace -->
+    <div id="libraryWorkspace">
+      <div class="nav-bar">
+        <div class="nav-chip active" data-tab="all" onclick="switchTab('all', this)">All (<span id="totalBadge">0</span>)</div>
+        <div class="nav-chip" data-tab="video" onclick="switchTab('video', this)">🎬 Movies</div>
+        <div class="nav-chip" data-tab="audio" onclick="switchTab('audio', this)">🎵 Music</div>
+        <div class="nav-chip" data-tab="playlists" onclick="switchTab('playlists', this)">📁 Playlists</div>
+        <div class="nav-chip" data-tab="queue" onclick="switchTab('queue', this)">☰ Queue (<span id="queueBadge">0</span>)</div>
+      </div>
 
-    <!-- Search Bar -->
-    <div class="sub-controls" id="searchBarWrap">
-      <input type="text" class="search-box" id="searchInput" placeholder="Search movies, songs, artists..." oninput="renderView()" />
-    </div>
+      <div class="search-wrap" id="searchBarWrap">
+        <input type="text" class="search-box" id="searchInput" placeholder="Search movies, songs..." oninput="renderView()" />
+        <button class="glass-btn" onclick="createPlaylist()">+ Playlist</button>
+      </div>
 
-    <!-- Internal Scroll Container -->
-    <div class="scroll-content" id="scrollArea">
-      <div id="mainContainer" class="list">
-        <div class="empty-msg">Loading your Telegram cloud library...</div>
+      <div class="scroll-content" id="scrollArea">
+        <div id="mainContainer" class="list">
+          <div class="empty-msg">Loading cached library...</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modern Audio Dock Player -->
+  <!-- Bottom Glass Audio & DSP Dock -->
   <div class="dock-player" id="dockPlayer">
     <div class="dock-top">
       <div style="min-width:0; flex:1;">
-        <div class="dock-title" id="dockTitle">Not Playing</div>
-        <div class="dock-sub" id="dockSub">Telegram Cloud Stream</div>
+        <div class="dock-title" id="dockTitle">Select a song or movie</div>
+        <div class="dock-sub-row">
+          <span class="dock-sub" id="dockSub">Telegram Cloud • Auto-Sync Active</span>
+          <span class="buf-badge" id="audioBufBadge">Ready</span>
+        </div>
       </div>
-      <button class="mini-act-btn" onclick="switchTab('queue', document.querySelector('[data-tab=queue]'))">☰ Queue</button>
-      <button class="mini-act-btn" onclick="closeAudio()">✕</button>
+      <button class="glass-btn" onclick="favCurrentViz()" title="Favourite Current Visualizer">★ Viz</button>
+      <button class="glass-btn" onclick="switchTab('queue', document.querySelector('[data-tab=queue]'))">☰</button>
     </div>
 
+    <!-- Dual-Layer Buffer + Playback Seek Bar -->
     <div class="seek-row">
       <span id="curTime">0:00</span>
-      <input type="range" id="seekSlider" min="0" max="100" value="0" oninput="seekAudio(this.value)" />
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-buffer" id="bufferBar"></div>
+          <div class="progress-played" id="playedBar"></div>
+        </div>
+        <input type="range" class="seek-overlay" id="seekSlider" min="0" max="100" step="0.1" value="0" oninput="seekAudio(this.value)" />
+      </div>
       <span id="durTime">0:00</span>
     </div>
 
+    <!-- Transport Buttons -->
     <div class="transport-row">
-      <button class="ctrl-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">🔀</button>
-      <button class="ctrl-btn" onclick="playPrev()" title="Previous">⏮</button>
-      <button class="play-circle" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
-      <button class="ctrl-btn" onclick="playNext()" title="Next">⏭</button>
-      <button class="ctrl-btn" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">🔁</button>
+      <button class="t-btn" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">🔀</button>
+      <button class="t-btn" onclick="playPrev()" title="Previous">⏮</button>
+      <button class="play-orb" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
+      <button class="t-btn" onclick="playNext()" title="Next">⏭</button>
+      <button class="t-btn" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">🔁</button>
     </div>
-    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <!-- Volume Up/Down Bar -->
+    <div class="vol-row">
+      <span style="cursor:pointer" onclick="stepVolume(-0.1)">🔉</span>
+      <input type="range" class="styled-range" id="volSlider" min="0" max="1.5" step="0.02" value="1" oninput="setVolume(this.value)" />
+      <span style="cursor:pointer" onclick="stepVolume(0.1)">🔊</span>
+      <span id="volPct" style="min-width:34px; text-align:right; font-variant-numeric:tabular-nums;">100%</span>
+    </div>
+
+    <audio id="audioPlayer" crossorigin="anonymous" preload="auto"></audio>
   </div>
 
-  <!-- Add to Playlist Modal -->
-  <div class="modal-backdrop" id="plModal" onclick="if(event.target===this) closePlModal()">
-    <div class="modal-sheet">
+  <!-- Drawer 1: 200 Visualizer Styles & Settings -->
+  <div class="drawer-backdrop" id="vizDrawer" onclick="if(event.target===this) closeDrawers()">
+    <div class="drawer-sheet">
+      <div class="section-header">
+        <span>200 Premium Audio Visualizers</span>
+        <button class="glass-btn" onclick="closeDrawers()">✕ Close</button>
+      </div>
+
+      <div class="vol-row" style="margin-bottom:10px;">
+        <span>Beat Effect Intensity:</span>
+        <input type="range" class="styled-range" id="vizReactSlider" min="0.2" max="3.0" step="0.1" value="1.2" oninput="setVizReactivity(this.value)" />
+        <span id="vizReactVal">1.2x</span>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <button class="nav-chip active" id="vizFilterAll" onclick="renderVizList('all')">All 200</button>
+        <button class="nav-chip" id="vizFilterFav" onclick="renderVizList('fav')">★ Favourites (<span id="favVizCount">0</span>)</button>
+        <input type="text" class="search-box" id="vizSearch" placeholder="Filter style # or name..." oninput="renderVizList(currentVizFilter)" style="padding:6px 10px;" />
+      </div>
+
+      <div class="viz-grid" id="vizGrid"></div>
+    </div>
+  </div>
+
+  <!-- Drawer 2: 5-Band Equalizer, 3D Audio & Bass Boost -->
+  <div class="drawer-backdrop" id="dspDrawer" onclick="if(event.target===this) closeDrawers()">
+    <div class="drawer-sheet">
+      <div class="section-header">
+        <span>DSP Sound Engine (EQ • 3D • Bass)</span>
+        <button class="glass-btn" onclick="closeDrawers()">✕ Close</button>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button class="glass-btn" id="btn3dAudio" onclick="toggle3DAudio()" style="flex:1; padding:10px;">🎧 3D Surround: OFF</button>
+        <button class="glass-btn" onclick="resetEQ()" style="padding:10px;">↺ Reset EQ</button>
+      </div>
+
+      <div class="vol-row" style="margin-bottom:12px;">
+        <span>🔥 Bass Boost:</span>
+        <input type="range" class="styled-range" id="bassBoostSlider" min="0" max="18" step="1" value="0" oninput="setBassBoost(this.value)" />
+        <span id="bassBoostVal">+0 dB</span>
+      </div>
+
+      <div style="display:flex; gap:6px; overflow-x:auto; margin-bottom:8px;">
+        <button class="nav-chip" onclick="applyPreset([0,0,0,0,0])">Flat</button>
+        <button class="nav-chip" onclick="applyPreset([7,5,0,2,4])">Bass & Punch</button>
+        <button class="nav-chip" onclick="applyPreset([-2,1,5,4,2])">Vocal Clarity</button>
+        <button class="nav-chip" onclick="applyPreset([6,3,-2,3,6])">Club / EDM</button>
+        <button class="nav-chip" onclick="applyPreset([3,2,0,3,5])">Acoustic</button>
+      </div>
+
+      <div class="eq-grid">
+        <div class="eq-band"><span id="eqVal0">0dB</span><input type="range" min="-12" max="12" value="0" oninput="setEQBand(0, this.value)"><span>60Hz</span></div>
+        <div class="eq-band"><span id="eqVal1">0dB</span><input type="range" min="-12" max="12" value="0" oninput="setEQBand(1, this.value)"><span>230Hz</span></div>
+        <div class="eq-band"><span id="eqVal2">0dB</span><input type="range" min="-12" max="12" value="0" oninput="setEQBand(2, this.value)"><span>910Hz</span></div>
+        <div class="eq-band"><span id="eqVal3">0dB</span><input type="range" min="-12" max="12" value="0" oninput="setEQBand(3, this.value)"><span>3.6kHz</span></div>
+        <div class="eq-band"><span id="eqVal4">0dB</span><input type="range" min="-12" max="12" value="0" oninput="setEQBand(4, this.value)"><span>14kHz</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer 3: Themes & Custom Wallpaper -->
+  <div class="drawer-backdrop" id="themeDrawer" onclick="if(event.target===this) closeDrawers()">
+    <div class="drawer-sheet">
+      <div class="section-header">
+        <span>Themes & Custom Wallpaper</span>
+        <button class="glass-btn" onclick="closeDrawers()">✕ Close</button>
+      </div>
+
+      <div class="theme-grid">
+        <div class="theme-card" data-th="default" onclick="setTheme('default')">🌌 Midnight</div>
+        <div class="theme-card" data-th="neon" onclick="setTheme('neon')">⚡ Cyber Neon</div>
+        <div class="theme-card" data-th="emerald" onclick="setTheme('emerald')">🌿 Emerald</div>
+        <div class="theme-card" data-th="gold" onclick="setTheme('gold')">🔥 Sunset Gold</div>
+        <div class="theme-card" data-th="ipod" onclick="setTheme('ipod')">💿 Classic Silver</div>
+      </div>
+
+      <div class="section-header"><span>Custom Background Wallpaper</span></div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <label class="glass-btn active-btn" style="flex:1; text-align:center; padding:10px;">
+          🖼 Choose Photo Wallpaper
+          <input type="file" accept="image/*" style="display:none;" onchange="uploadWallpaper(event)" />
+        </label>
+        <button class="glass-btn" onclick="clearWallpaper()" style="padding:10px;">🗑 Remove</button>
+      </div>
+
+      <div class="vol-row" style="margin-bottom:8px;">
+        <span>Wallpaper Dim:</span>
+        <input type="range" class="styled-range" min="0.2" max="0.95" step="0.05" value="0.72" oninput="setWallStyle('dim', this.value)" />
+      </div>
+      <div class="vol-row">
+        <span>Wallpaper Blur:</span>
+        <input type="range" class="styled-range" min="0" max="24" step="1" value="12" oninput="setWallStyle('blur', this.value)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Playlist Add Modal -->
+  <div class="drawer-backdrop" id="plModal" onclick="if(event.target===this) closeDrawers()">
+    <div class="drawer-sheet">
       <div class="section-header">
         <span>Add to Playlist</span>
-        <button class="mini-act-btn" onclick="createPlaylist(true)">+ New</button>
+        <button class="glass-btn" onclick="createPlaylist(true)">+ New</button>
       </div>
-      <div id="plModalList" class="list" style="max-height: 45vh; overflow-y: auto;"></div>
+      <div id="plModalList" class="list"></div>
     </div>
   </div>
 
@@ -538,48 +838,423 @@
     const API_BASE = "https://personal-player-api.onrender.com";
     const DEFAULT_CHANNEL_ID = "-1005808978856";
 
-    let allMedia = [];
+    // Persistent Local Cache (No need to re-add files every time)
+    let allMedia = JSON.parse(localStorage.getItem("cached_cloud_media") || "[]");
+    let playlists = JSON.parse(localStorage.getItem("cloud_playlists") || "{}");
+    let favVisualizers = JSON.parse(localStorage.getItem("fav_visualizers") || "[1, 14, 42, 88, 125]");
+
     let currentTab = "all";
     let activePlaylistName = null;
-    let queue = [];
+    let queue = [...allMedia];
     let currentIndex = -1;
     let isShuffle = false;
     let isRepeat = false;
     let pendingPlaylistItemId = null;
+    let listHidden = false;
 
-    let playlists = JSON.parse(localStorage.getItem("cloud_playlists") || "{}");
+    // Visualizer State
+    let vizEnabled = true;
+    let vizFullscreen = false;
+    let currentVizStyle = parseInt(localStorage.getItem("cur_viz_style") || "1");
+    let vizReactivity = parseFloat(localStorage.getItem("viz_reactivity") || "1.2");
+    let currentVizFilter = "all";
 
-    // Telegram WebApp Anti-Close & Full Expand Setup
+    // Telegram Mini App Fullscreen & Anti-Swipe-Close
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
+      if (typeof tg.requestFullscreen === "function") {
+        try { tg.requestFullscreen(); } catch(e) {}
+      }
       if (typeof tg.disableVerticalSwipes === "function") {
         tg.disableVerticalSwipes();
       }
-      if (tg.setHeaderColor) tg.setHeaderColor("#070709");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#070709");
+      if (tg.setHeaderColor) tg.setHeaderColor("#050508");
+      if (tg.setBackgroundColor) tg.setBackgroundColor("#050508");
     }
 
-    // Prevent accidental pull-to-refresh / swipe-down dismiss on touch devices
-    let touchStartY = 0;
     const scrollArea = document.getElementById("scrollArea");
-    scrollArea.addEventListener("touchstart", (e) => {
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-
+    let touchStartY = 0;
+    scrollArea.addEventListener("touchstart", (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
     scrollArea.addEventListener("touchmove", (e) => {
-      const currentY = e.touches[0].clientY;
-      if (scrollArea.scrollTop <= 0 && currentY > touchStartY) {
-        e.preventDefault();
-      }
+      if (scrollArea.scrollTop <= 0 && e.touches[0].clientY > touchStartY) e.preventDefault();
     }, { passive: false });
 
+    // Generate 200 Unique Visualizer Names & Mathematical Configs
+    const VIZ_FAMILIES = [
+      "Neon Spectrum Bars", "Radial Pulse Ring", "Double DNA Helix", "Cyber Oscilloscope",
+      "Particle Vortex", "Mirror Horizon Wave", "Circular Sunburst", "Matrix Rain Grid",
+      "Kaleidoscope Symmetry", "Lissajous Harmonic Orbit"
+    ];
+    const VISUALIZERS_200 = Array.from({ length: 200 }, (_, i) => {
+      const id = i + 1;
+      const familyIdx = i % VIZ_FAMILIES.length;
+      const variant = Math.floor(i / VIZ_FAMILIES.length) + 1;
+      return {
+        id,
+        name: `#${id} ${VIZ_FAMILIES[familyIdx]} V${variant}`,
+        family: familyIdx,
+        hueOffset: (id * 23) % 360,
+        symmetry: (variant % 6) + 1,
+        density: 24 + ((id * 7) % 72),
+        spinSpeed: ((id % 9) - 4) * 0.008
+      };
+    });
+
+    // Web Audio API DSP Engine (Analyser + 5-Band EQ + Bass Boost + 3D Audio + Preamp Gain)
+    let audioCtx, analyser, sourceNode, gainNode, bassFilter, panner3D, delay3D;
+    let eqFilters = [];
+    let is3DEnabled = false;
+    let freqData = new Uint8Array(128);
+    let timeData = new Uint8Array(128);
+
+    const audioEl = document.getElementById("audioPlayer");
+    const videoEl = document.getElementById("videoPlayer");
+
+    function initAudioDSP() {
+      if (audioCtx) {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return;
+      }
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+      sourceNode = audioCtx.createMediaElementSource(audioEl);
+
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      timeData = new Uint8Array(analyser.frequencyBinCount);
+
+      // Bass Boost LowShelf
+      bassFilter = audioCtx.createBiquadFilter();
+      bassFilter.type = "lowshelf";
+      bassFilter.frequency.value = 95;
+      bassFilter.gain.value = 0;
+
+      // 5-Band Equalizer
+      const freqs = [60, 230, 910, 3600, 14000];
+      eqFilters = freqs.map((f, idx) => {
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = idx === 0 ? "lowshelf" : (idx === 4 ? "highshelf" : "peaking");
+        filter.frequency.value = f;
+        filter.Q.value = 1.2;
+        filter.gain.value = 0;
+        return filter;
+      });
+
+      // 3D Spatial Surround Nodes
+      panner3D = audioCtx.createStereoPanner();
+      delay3D = audioCtx.createDelay();
+      delay3D.delayTime.value = 0.018;
+      const wetGain3D = audioCtx.createGain();
+      wetGain3D.gain.value = 0.35;
+
+      // Volume Preamp Gain
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = parseFloat(document.getElementById("volSlider").value);
+
+      // Connect Chain: source -> bass -> eq[0..4] -> panner3D -> gain -> analyser -> destination
+      sourceNode.connect(bassFilter);
+      let prevNode = bassFilter;
+      eqFilters.forEach(f => { prevNode.connect(f); prevNode = f; });
+      prevNode.connect(panner3D);
+      panner3D.connect(gainNode);
+      gainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+    }
+
+    function setEQBand(idx, val) {
+      document.getElementById(`eqVal${idx}`).innerText = `${val > 0 ? '+' : ''}${val}dB`;
+      if (eqFilters[idx]) eqFilters[idx].gain.value = parseFloat(val);
+    }
+
+    function applyPreset(vals) {
+      const sliders = document.querySelectorAll(".eq-band input");
+      vals.forEach((v, i) => {
+        sliders[i].value = v;
+        setEQBand(i, v);
+      });
+    }
+
+    function resetEQ() {
+      applyPreset([0, 0, 0, 0, 0]);
+      document.getElementById("bassBoostSlider").value = 0;
+      setBassBoost(0);
+    }
+
+    function setBassBoost(val) {
+      document.getElementById("bassBoostVal").innerText = `+${val} dB`;
+      if (bassFilter) bassFilter.gain.value = parseFloat(val);
+    }
+
+    function toggle3DAudio() {
+      initAudioDSP();
+      is3DEnabled = !is3DEnabled;
+      const btn = document.getElementById("btn3dAudio");
+      btn.innerText = `🎧 3D Surround: ${is3DEnabled ? "ON" : "OFF"}`;
+      btn.classList.toggle("active-btn", is3DEnabled);
+      if (!is3DEnabled && panner3D) panner3D.pan.value = 0;
+    }
+
+    function setVolume(val) {
+      const v = parseFloat(val);
+      document.getElementById("volPct").innerText = `${Math.round(v * 100)}%`;
+      if (gainNode) {
+        gainNode.gain.value = v;
+      } else {
+        audioEl.volume = Math.min(1, v);
+      }
+    }
+
+    function stepVolume(delta) {
+      const slider = document.getElementById("volSlider");
+      const next = Math.max(0, Math.min(1.5, parseFloat(slider.value) + delta));
+      slider.value = next;
+      setVolume(next);
+    }
+
+    // 200-Style Canvas Visualizer Engine
+    const canvas = document.getElementById("vizCanvas");
+    const ctx = canvas.getContext("2d");
+    let phase = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function renderVisualizerLoop() {
+      requestAnimationFrame(renderVisualizerLoop);
+      if (!vizEnabled) return;
+
+      if (canvas.width !== canvas.clientWidth * window.devicePixelRatio ||
+          canvas.height !== canvas.clientHeight * window.devicePixelRatio) {
+        resizeCanvas();
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (analyser && !audioEl.paused) {
+        analyser.getByteFrequencyData(freqData);
+        analyser.getByteTimeDomainData(timeData);
+      } else {
+        // Gentle idle breathing wave when paused
+        for (let i = 0; i < freqData.length; i++) {
+          freqData[i] = 18 + Math.sin(phase * 2 + i * 0.15) * 10;
+          timeData[i] = 128 + Math.sin(phase * 3 + i * 0.2) * 6;
+        }
+      }
+
+      if (is3DEnabled && panner3D && !audioEl.paused) {
+        panner3D.pan.value = Math.sin(phase * 1.4) * 0.65;
+      }
+
+      const style = VISUALIZERS_200[currentVizStyle - 1] || VISUALIZERS_200[0];
+      const react = vizReactivity;
+      phase += 0.02 + style.spinSpeed;
+
+      let bassSum = 0;
+      for (let i = 0; i < 12; i++) bassSum += freqData[i];
+      const bassEnergy = (bassSum / (12 * 255)) * react;
+
+      const cx = w / 2;
+      const cy = h * (vizFullscreen ? 0.45 : 0.55);
+
+      ctx.save();
+      const fam = style.family;
+
+      if (fam === 0) {
+        // Neon Spectrum Bars
+        const bars = style.density;
+        const barW = (w / bars) * 0.72;
+        for (let i = 0; i < bars; i++) {
+          const val = (freqData[i % freqData.length] / 255) * react;
+          const barH = Math.min(h * 0.75, val * h * 0.6);
+          const hue = (style.hueOffset + i * 3 + phase * 30) % 360;
+          ctx.fillStyle = `hsla(${hue}, 88%, 60%, 0.85)`;
+          ctx.fillRect(i * (w / bars), h - barH, barW, barH);
+        }
+      } else if (fam === 1 || fam === 6) {
+        // Radial Pulse Ring & Circular Sunburst
+        const baseR = Math.min(w, h) * 0.16 * (1 + bassEnergy * 0.35);
+        const count = style.density;
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 + phase;
+          const amp = (freqData[i % freqData.length] / 255) * react * Math.min(w, h) * 0.24;
+          const hue = (style.hueOffset + i * 4) % 360;
+          ctx.strokeStyle = `hsla(${hue}, 90%, 62%, 0.85)`;
+          ctx.lineWidth = 3 * window.devicePixelRatio;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * baseR, cy + Math.sin(angle) * baseR);
+          ctx.lineTo(cx + Math.cos(angle) * (baseR + amp), cy + Math.sin(angle) * (baseR + amp));
+          ctx.stroke();
+        }
+      } else if (fam === 2 || fam === 5) {
+        // DNA Helix & Mirror Horizon Wave
+        ctx.lineWidth = 3 * window.devicePixelRatio;
+        for (let strand = 0; strand < 2; strand++) {
+          ctx.beginPath();
+          const hue = (style.hueOffset + strand * 140) % 360;
+          ctx.strokeStyle = `hsla(${hue}, 92%, 62%, 0.85)`;
+          for (let x = 0; x < w; x += 8) {
+            const idx = Math.floor((x / w) * freqData.length);
+            const amp = (freqData[idx] / 255) * react * (h * 0.25);
+            const y = cy + Math.sin(x * 0.012 + phase * 3 + strand * Math.PI) * amp;
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      } else if (fam === 3 || fam === 9) {
+        // Cyber Oscilloscope & Lissajous Harmonic Orbit
+        ctx.beginPath();
+        ctx.lineWidth = 3 * window.devicePixelRatio;
+        ctx.strokeStyle = `hsla(${(style.hueOffset + phase * 40) % 360}, 95%, 65%, 0.9)`;
+        for (let i = 0; i < timeData.length; i++) {
+          const t = (i / timeData.length) * Math.PI * 2;
+          const v = ((timeData[i] - 128) / 128) * react;
+          const r = Math.min(w, h) * 0.24 + v * 120;
+          const x = fam === 3 ? (i / timeData.length) * w : cx + Math.cos(t * style.symmetry + phase) * r;
+          const y = fam === 3 ? cy + v * h * 0.45 : cy + Math.sin(t * (style.symmetry + 1) + phase) * r;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      } else {
+        // Particle Vortex / Kaleidoscope / Matrix Grid
+        const count = style.density;
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 * style.symmetry + phase;
+          const mag = (freqData[i % freqData.length] / 255) * react;
+          const dist = (i / count) * Math.min(w, h) * 0.42 * (0.5 + mag);
+          const px = cx + Math.cos(angle) * dist;
+          const py = cy + Math.sin(angle) * dist;
+          const radius = (3 + mag * 14) * window.devicePixelRatio;
+          ctx.fillStyle = `hsla(${(style.hueOffset + i * 5) % 360}, 90%, 62%, 0.78)`;
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    renderVisualizerLoop();
+
+    function toggleVisualizer() {
+      vizEnabled = !vizEnabled;
+      const btn = document.getElementById("vizToggleBtn");
+      btn.innerText = `〰 Viz: ${vizEnabled ? "ON" : "OFF"}`;
+      btn.classList.toggle("active-btn", vizEnabled);
+      canvas.classList.toggle("hidden-viz", !vizEnabled);
+    }
+
+    function toggleVizFullscreen() {
+      vizFullscreen = !vizFullscreen;
+      canvas.classList.toggle("full-viz", vizFullscreen);
+      document.getElementById("vizSizeBtn").classList.toggle("active-btn", vizFullscreen);
+      setTimeout(resizeCanvas, 360);
+    }
+
+    function toggleFileList() {
+      listHidden = !listHidden;
+      document.getElementById("libraryWorkspace").classList.toggle("hidden-list", listHidden);
+      const btn = document.getElementById("toggleListBtn");
+      btn.innerText = listHidden ? "👁 Show List" : "👁 Hide List";
+      btn.classList.toggle("active-btn", listHidden);
+    }
+
+    function setVizReactivity(val) {
+      vizReactivity = parseFloat(val);
+      localStorage.setItem("viz_reactivity", val);
+      document.getElementById("vizReactVal").innerText = `${val}x`;
+    }
+
+    function selectVizStyle(id) {
+      currentVizStyle = id;
+      localStorage.setItem("cur_viz_style", id);
+      document.getElementById("curVizNum").innerText = `#${id}`;
+      renderVizList(currentVizFilter);
+    }
+
+    function toggleFavViz(id, e) {
+      if (e) e.stopPropagation();
+      if (favVisualizers.includes(id)) {
+        favVisualizers = favVisualizers.filter(x => x !== id);
+      } else {
+        favVisualizers.push(id);
+      }
+      localStorage.setItem("fav_visualizers", JSON.stringify(favVisualizers));
+      document.getElementById("favVizCount").innerText = favVisualizers.length;
+      renderVizList(currentVizFilter);
+    }
+
+    function favCurrentViz() {
+      toggleFavViz(currentVizStyle);
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+    }
+
+    function renderVizList(filter = "all") {
+      currentVizFilter = filter;
+      document.getElementById("vizFilterAll").classList.toggle("active", filter === "all");
+      document.getElementById("vizFilterFav").classList.toggle("active", filter === "fav");
+      document.getElementById("favVizCount").innerText = favVisualizers.length;
+
+      const q = (document.getElementById("vizSearch").value || "").toLowerCase();
+      const items = VISUALIZERS_200.filter(v => {
+        const matchFav = filter === "all" || favVisualizers.includes(v.id);
+        const matchQ = v.name.toLowerCase().includes(q);
+        return matchFav && matchQ;
+      });
+
+      document.getElementById("vizGrid").innerHTML = items.map(v => `
+        <div class="viz-item ${v.id === currentVizStyle ? 'selected' : ''}" onclick="selectVizStyle(${v.id})">
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${v.name}</span>
+          <span onclick="toggleFavViz(${v.id}, event)" style="color:${favVisualizers.includes(v.id) ? '#fbbf24' : '#666'}; font-size:15px;">★</span>
+        </div>
+      `).join("");
+    }
+
+    // Themes & Custom Wallpaper
+    function setTheme(name) {
+      document.documentElement.setAttribute("data-theme", name);
+      localStorage.setItem("app_theme", name);
+      document.querySelectorAll(".theme-card").forEach(c => c.classList.toggle("selected", c.dataset.th === name));
+    }
+
+    function uploadWallpaper(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        localStorage.setItem("custom_wallpaper", reader.result);
+        document.getElementById("wallpaperLayer").style.backgroundImage = `url(${reader.result})`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearWallpaper() {
+      localStorage.removeItem("custom_wallpaper");
+      document.getElementById("wallpaperLayer").style.backgroundImage = "none";
+    }
+
+    function setWallStyle(type, val) {
+      if (type === "dim") {
+        document.documentElement.style.setProperty("--wall-dim", val);
+        localStorage.setItem("wall_dim", val);
+      } else {
+        document.documentElement.style.setProperty("--wall-blur", val + "px");
+        localStorage.setItem("wall_blur", val);
+      }
+    }
+
+    // Persistent Library & Silent Background Auto-Sync
     function formatSize(bytes) {
       if (!bytes) return "";
       const gb = bytes / (1024 * 1024 * 1024);
-      if (gb >= 1) return gb.toFixed(2) + " GB";
-      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      return gb >= 1 ? gb.toFixed(2) + " GB" : (bytes / (1024 * 1024)).toFixed(1) + " MB";
     }
 
     function formatTime(sec) {
@@ -589,37 +1264,41 @@
       return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    function savePlaylists() {
-      localStorage.setItem("cloud_playlists", JSON.stringify(playlists));
-    }
-
-    async function loadLibrary() {
+    async function loadLibrary(silent = false) {
+      if (allMedia.length) {
+        document.getElementById("totalBadge").innerText = allMedia.length;
+        renderView();
+      }
       try {
         const res = await fetch(`${API_BASE}/library`);
-        allMedia = await res.json();
-        if (!queue.length && allMedia.length) {
-          queue = [...allMedia];
-          updateQueueBadge();
+        const fresh = await res.json();
+        if (Array.isArray(fresh) && fresh.length) {
+          allMedia = fresh;
+          localStorage.setItem("cached_cloud_media", JSON.stringify(allMedia));
+          if (!queue.length) queue = [...allMedia];
+          document.getElementById("totalBadge").innerText = allMedia.length;
+          document.getElementById("queueBadge").innerText = queue.length;
+          renderView();
         }
-        renderView();
       } catch (e) {
-        document.getElementById("mainContainer").innerHTML =
-          `<div class="empty-msg">Server waking up... Tap <b>↻ Sync</b> in a few seconds.</div>`;
+        if (!silent && !allMedia.length) {
+          document.getElementById("mainContainer").innerHTML = `<div class="empty-msg">Waking server... Tap <b>↻ Sync</b> shortly.</div>`;
+        }
       }
     }
 
-    async function syncChannel() {
+    async function syncChannel(silent = false) {
       const channelId = localStorage.getItem("tg_channel_id") || DEFAULT_CHANNEL_ID;
       localStorage.setItem("tg_channel_id", channelId);
       const btn = document.getElementById("syncBtn");
-      btn.innerText = "Syncing...";
+      if (!silent) btn.innerText = "Syncing...";
       try {
         const res = await fetch(`${API_BASE}/sync/${channelId}/500`);
         const data = await res.json();
-        await loadLibrary();
-        alert(`Synced ${data.synced_new_items} new files! Total: ${data.total_items}`);
+        await loadLibrary(true);
+        if (!silent) alert(`Synced ${data.synced_new_items} new files! Total: ${data.total_items}`);
       } catch (e) {
-        alert("Sync failed. Make sure the bot is Admin in your channel.");
+        if (!silent) alert("Sync failed. Ensure bot is Admin in your channel.");
       } finally {
         btn.innerText = "↻ Sync";
       }
@@ -630,41 +1309,33 @@
       if (tab !== "playlists") activePlaylistName = null;
       document.querySelectorAll(".nav-chip").forEach(c => c.classList.remove("active"));
       if (el) el.classList.add("active");
-      document.getElementById("searchBarWrap").style.display = (tab === "queue") ? "none" : "flex";
+      document.getElementById("searchBarWrap").style.display = tab === "queue" ? "none" : "flex";
       renderView();
-    }
-
-    function updateQueueBadge() {
-      document.getElementById("queueBadge").innerText = queue.length;
     }
 
     function renderView() {
       const container = document.getElementById("mainContainer");
       const q = document.getElementById("searchInput").value.toLowerCase();
       const activeItem = queue[currentIndex];
+      document.getElementById("queueBadge").innerText = queue.length;
 
       if (currentTab === "queue") {
         if (!queue.length) {
-          container.innerHTML = `<div class="empty-msg">Queue is empty. Tap <b>+Q</b> on any song or movie to queue it.</div>`;
+          container.innerHTML = `<div class="empty-msg">Queue is empty. Tap <b>+Q</b> on any item.</div>`;
           return;
         }
         container.innerHTML = `
-          <div class="section-header">
-            <span>Up Next Queue (${queue.length})</span>
-            <button class="mini-act-btn" onclick="clearQueue()">Clear</button>
-          </div>
+          <div class="section-header"><span>Up Next Queue (${queue.length})</span><button class="glass-btn" onclick="clearQueue()">Clear</button></div>
           ${queue.map((item, idx) => `
             <div class="media-card ${idx === currentIndex ? 'active' : ''}">
               <div class="media-main" onclick="playFromQueue(${idx})">
-                <div class="media-icon">${idx === currentIndex ? '▶' : (idx + 1)}</div>
+                <div class="media-icon">${idx === currentIndex ? '▶' : idx + 1}</div>
                 <div class="media-info">
                   <div class="media-title">${item.title}</div>
                   <div class="media-meta">${item.type.toUpperCase()} • ${formatSize(item.size)}</div>
                 </div>
               </div>
-              <div class="card-actions">
-                <button class="mini-act-btn" onclick="removeFromQueue(${idx})">✕</button>
-              </div>
+              <button class="glass-btn" onclick="removeFromQueue(${idx})">✕</button>
             </div>
           `).join("")}
         `;
@@ -674,45 +1345,35 @@
       if (currentTab === "playlists") {
         const names = Object.keys(playlists);
         let html = `
-          <div class="section-header">
-            <span>Your Playlists (${names.length})</span>
-            <button class="mini-act-btn" onclick="createPlaylist()">+ New Playlist</button>
-          </div>
-          <div class="playlist-grid">
+          <div class="section-header"><span>Playlists (${names.length})</span><button class="glass-btn" onclick="createPlaylist()">+ New</button></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
             ${names.map(name => `
-              <div class="pl-card ${activePlaylistName === name ? 'selected' : ''}" onclick="openPlaylist('${name.replace(/'/g, "\\'")}')">
-                <div class="pl-name">📁 ${name}</div>
-                <div class="pl-count">${playlists[name].length} items</div>
+              <div class="media-card ${activePlaylistName === name ? 'active' : ''}" onclick="openPlaylist('${name.replace(/'/g, "\\'")}')">
+                <div class="media-info">
+                  <div class="media-title">📁 ${name}</div>
+                  <div class="media-meta">${playlists[name].length} items</div>
+                </div>
               </div>
             `).join("")}
           </div>
         `;
-
-        if (!names.length) {
-          html += `<div class="empty-msg">No playlists yet. Tap <b>+ Playlist</b> to create one.</div>`;
-          container.innerHTML = html;
-          return;
-        }
-
         if (activePlaylistName && playlists[activePlaylistName]) {
-          const ids = playlists[activePlaylistName];
-          const plItems = ids.map(id => allMedia.find(m => m.id === id)).filter(Boolean);
+          const items = playlists[activePlaylistName].map(id => allMedia.find(m => m.id === id)).filter(Boolean);
           html += `
             <div class="section-header">
-              <span>${activePlaylistName} (${plItems.length})</span>
+              <span>${activePlaylistName} (${items.length})</span>
               <div style="display:flex; gap:6px;">
-                <button class="mini-act-btn" onclick="playPlaylist('${activePlaylistName.replace(/'/g, "\\'")}')">▶ Play All</button>
-                <button class="mini-act-btn" onclick="deletePlaylist('${activePlaylistName.replace(/'/g, "\\'")}')">🗑</button>
+                <button class="glass-btn" onclick="playPlaylist('${activePlaylistName.replace(/'/g, "\\'")}')">▶ Play All</button>
+                <button class="glass-btn" onclick="deletePlaylist('${activePlaylistName.replace(/'/g, "\\'")}')">🗑</button>
               </div>
             </div>
-            ${plItems.length ? plItems.map(item => renderMediaCard(item, activeItem && activeItem.id === item.id, true)).join("") : `<div class="empty-msg">Empty playlist. Tap <b>+PL</b> on any file to add here.</div>`}
+            ${items.map(item => renderCard(item, activeItem && activeItem.id === item.id, true)).join("")}
           `;
         }
         container.innerHTML = html;
         return;
       }
 
-      // All / Video / Audio Tabs
       const filtered = allMedia.filter(item => {
         const matchTab = currentTab === "all" || item.type === currentTab;
         const matchQ = item.title.toLowerCase().includes(q) || (item.artist || "").toLowerCase().includes(q);
@@ -720,16 +1381,13 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-msg">No media found. Forward movies/music to your channel and tap <b>↻ Sync</b>.</div>`;
+        container.innerHTML = `<div class="empty-msg">No files found. Forward media to your Telegram channel—it auto-syncs!</div>`;
         return;
       }
-
-      container.innerHTML = filtered.map(item =>
-        renderMediaCard(item, activeItem && activeItem.id === item.id, false)
-      ).join("");
+      container.innerHTML = filtered.map(item => renderCard(item, activeItem && activeItem.id === item.id, false)).join("");
     }
 
-    function renderMediaCard(item, isPlaying, inPlaylist) {
+    function renderCard(item, isPlaying, inPlaylist) {
       return `
         <div class="media-card ${isPlaying ? 'active' : ''}">
           <div class="media-main" onclick="startPlayingItem('${item.id}')">
@@ -740,26 +1398,21 @@
             </div>
           </div>
           <div class="card-actions">
-            <button class="mini-act-btn" onclick="addToQueue('${item.id}')">+Q</button>
+            <button class="glass-btn" onclick="addToQueue('${item.id}')">+Q</button>
             ${inPlaylist
-              ? `<button class="mini-act-btn" onclick="removeFromCurrentPlaylist('${item.id}')">✕</button>`
-              : `<button class="mini-act-btn" onclick="openPlModal('${item.id}')">+PL</button>`
+              ? `<button class="glass-btn" onclick="removeFromCurrentPlaylist('${item.id}')">✕</button>`
+              : `<button class="glass-btn" onclick="openPlModal('${item.id}')">+PL</button>`
             }
           </div>
         </div>
       `;
     }
 
-    // Playback Engine
+    // Playback & Buffer Engine
     function startPlayingItem(id) {
-      const listSource = currentTab === "video"
-        ? allMedia.filter(m => m.type === "video")
-        : currentTab === "audio"
-          ? allMedia.filter(m => m.type === "audio")
-          : allMedia;
-
-      queue = [...listSource];
-      updateQueueBadge();
+      const srcList = currentTab === "video" ? allMedia.filter(m => m.type === "video")
+        : currentTab === "audio" ? allMedia.filter(m => m.type === "audio") : allMedia;
+      queue = [...srcList];
       const idx = queue.findIndex(m => m.id === id);
       playFromQueue(idx >= 0 ? idx : 0);
     }
@@ -771,76 +1424,89 @@
       const streamUrl = `${API_BASE}/stream/${item.chat_id}/${item.msg_id}`;
 
       const vStage = document.getElementById("video-stage");
-      const vPlayer = document.getElementById("videoPlayer");
-      const dock = document.getElementById("dockPlayer");
-      const aPlayer = document.getElementById("audioPlayer");
-
       if (item.type === "video") {
-        aPlayer.pause();
-        dock.style.display = "none";
+        audioEl.pause();
         vStage.style.display = "block";
         document.getElementById("videoTitle").innerText = item.title;
-        vPlayer.src = streamUrl;
-        vPlayer.play();
+        document.getElementById("videoBufBadge").innerText = "Loading...";
+        videoEl.src = streamUrl;
+        videoEl.play();
       } else {
-        vPlayer.pause();
+        initAudioDSP();
+        videoEl.pause();
         vStage.style.display = "none";
-        dock.style.display = "flex";
         document.getElementById("dockTitle").innerText = item.title;
         document.getElementById("dockSub").innerText = `${item.artist || "Audio"} • ${formatSize(item.size)}`;
-        aPlayer.src = streamUrl;
-        aPlayer.play();
+        document.getElementById("audioBufBadge").innerText = "Loading...";
+        document.getElementById("bufferBar").style.width = "0%";
+        document.getElementById("playedBar").style.width = "0%";
+        audioEl.src = streamUrl;
+        audioEl.play();
         document.getElementById("playPauseBtn").innerText = "⏸";
       }
       renderView();
     }
 
+    function enterVideoFullscreen() {
+      if (videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
+      else if (videoEl.requestFullscreen) videoEl.requestFullscreen();
+    }
+
+    function closeVideo() {
+      videoEl.pause();
+      document.getElementById("video-stage").style.display = "none";
+    }
+
     function playNext() {
       if (!queue.length) return;
       if (isShuffle && queue.length > 1) {
-        let nextIdx;
-        do { nextIdx = Math.floor(Math.random() * queue.length); } while (nextIdx === currentIndex);
-        playFromQueue(nextIdx);
-        return;
+        let n;
+        do { n = Math.floor(Math.random() * queue.length); } while (n === currentIndex);
+        return playFromQueue(n);
       }
-      if (currentIndex + 1 < queue.length) {
-        playFromQueue(currentIndex + 1);
-      } else if (isRepeat) {
-        playFromQueue(0);
-      }
+      if (currentIndex + 1 < queue.length) playFromQueue(currentIndex + 1);
+      else if (isRepeat) playFromQueue(0);
     }
 
     function playPrev() {
       if (!queue.length) return;
-      const aPlayer = document.getElementById("audioPlayer");
-      if (!aPlayer.paused && aPlayer.currentTime > 4) {
-        aPlayer.currentTime = 0;
-        return;
-      }
-      if (currentIndex - 1 >= 0) {
-        playFromQueue(currentIndex - 1);
-      } else {
-        playFromQueue(queue.length - 1);
-      }
+      if (!audioEl.paused && audioEl.currentTime > 4) { audioEl.currentTime = 0; return; }
+      playFromQueue(currentIndex - 1 >= 0 ? currentIndex - 1 : queue.length - 1);
     }
 
-    // Audio Controls & Auto-Next
-    const audioEl = document.getElementById("audioPlayer");
-    const videoEl = document.getElementById("videoPlayer");
+    function updateBufferUI(mediaEl, badgeId, barId = null) {
+      if (!mediaEl.duration || isNaN(mediaEl.duration) || !mediaEl.buffered.length) return;
+      const end = mediaEl.buffered.end(mediaEl.buffered.length - 1);
+      const pct = Math.min(100, Math.round((end / mediaEl.duration) * 100));
+      document.getElementById(badgeId).innerText = pct >= 100 ? "100% Loaded ✓" : `Loaded ${pct}%`;
+      if (barId) document.getElementById(barId).style.width = pct + "%";
+    }
 
+    audioEl.addEventListener("progress", () => updateBufferUI(audioEl, "audioBufBadge", "bufferBar"));
+    audioEl.addEventListener("loadeddata", () => updateBufferUI(audioEl, "audioBufBadge", "bufferBar"));
+    audioEl.addEventListener("waiting", () => document.getElementById("audioBufBadge").innerText = "Buffering...");
     audioEl.addEventListener("ended", playNext);
+
+    videoEl.addEventListener("progress", () => updateBufferUI(videoEl, "videoBufBadge"));
+    videoEl.addEventListener("loadeddata", () => updateBufferUI(videoEl, "videoBufBadge"));
+    videoEl.addEventListener("waiting", () => document.getElementById("videoBufBadge").innerText = "Buffering...");
     videoEl.addEventListener("ended", playNext);
 
     audioEl.addEventListener("timeupdate", () => {
       document.getElementById("curTime").innerText = formatTime(audioEl.currentTime);
       document.getElementById("durTime").innerText = formatTime(audioEl.duration);
+      updateBufferUI(audioEl, "audioBufBadge", "bufferBar");
       if (audioEl.duration) {
-        document.getElementById("seekSlider").value = (audioEl.currentTime / audioEl.duration) * 100;
+        const pct = (audioEl.currentTime / audioEl.duration) * 100;
+        document.getElementById("seekSlider").value = pct;
+        document.getElementById("playedBar").style.width = pct + "%";
       }
     });
 
     function togglePlayPause() {
+      initAudioDSP();
       if (audioEl.paused) {
+        if (!audioEl.src && queue.length) return playFromQueue(0);
         audioEl.play();
         document.getElementById("playPauseBtn").innerText = "⏸";
       } else {
@@ -852,6 +1518,7 @@
     function seekAudio(val) {
       if (audioEl.duration) {
         audioEl.currentTime = (val / 100) * audioEl.duration;
+        document.getElementById("playedBar").style.width = val + "%";
       }
     }
 
@@ -865,125 +1532,82 @@
       document.getElementById("repeatBtn").classList.toggle("toggled", isRepeat);
     }
 
-    function closeAudio() {
-      audioEl.pause();
-      document.getElementById("dockPlayer").style.display = "none";
-      currentIndex = -1;
-      renderView();
-    }
-
-    function closeVideo() {
-      videoEl.pause();
-      document.getElementById("video-stage").style.display = "none";
-      currentIndex = -1;
-      renderView();
-    }
-
-    // Queue Functions
+    // Queue & Playlist Helpers
     function addToQueue(id) {
       const item = allMedia.find(m => m.id === id);
-      if (!item) return;
-      queue.push(item);
-      updateQueueBadge();
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+      if (item) { queue.push(item); renderView(); }
     }
-
     function removeFromQueue(idx) {
       queue.splice(idx, 1);
       if (idx < currentIndex) currentIndex--;
-      updateQueueBadge();
       renderView();
     }
+    function clearQueue() { queue = []; currentIndex = -1; renderView(); }
 
-    function clearQueue() {
-      queue = [];
-      currentIndex = -1;
-      updateQueueBadge();
-      renderView();
-    }
-
-    // Playlist Functions
     function createPlaylist(fromModal = false) {
-      const name = prompt("Enter new playlist name:");
+      const name = prompt("New playlist name:");
       if (!name || !name.trim()) return;
       const clean = name.trim();
       if (!playlists[clean]) playlists[clean] = [];
-      savePlaylists();
+      localStorage.setItem("cloud_playlists", JSON.stringify(playlists));
       activePlaylistName = clean;
       if (fromModal && pendingPlaylistItemId) {
         addItemToPlaylist(clean, pendingPlaylistItemId);
-        closePlModal();
+        closeDrawers();
       } else {
         switchTab("playlists", document.querySelector('[data-tab="playlists"]'));
       }
     }
-
-    function openPlaylist(name) {
-      activePlaylistName = name;
-      renderView();
-    }
-
+    function openPlaylist(name) { activePlaylistName = name; renderView(); }
     function playPlaylist(name) {
-      const ids = playlists[name] || [];
-      const items = ids.map(id => allMedia.find(m => m.id === id)).filter(Boolean);
-      if (!items.length) return;
-      queue = items;
-      updateQueueBadge();
-      playFromQueue(0);
+      const items = (playlists[name] || []).map(id => allMedia.find(m => m.id === id)).filter(Boolean);
+      if (items.length) { queue = items; playFromQueue(0); }
     }
-
     function deletePlaylist(name) {
-      if (!confirm(`Delete playlist "${name}"?`)) return;
+      if (!confirm(`Delete "${name}"?`)) return;
       delete playlists[name];
-      savePlaylists();
-      activePlaylistName = Object.keys(playlists)[0] || null;
+      localStorage.setItem("cloud_playlists", JSON.stringify(playlists));
+      activePlaylistName = null;
       renderView();
     }
-
     function openPlModal(itemId) {
       pendingPlaylistItemId = itemId;
       const names = Object.keys(playlists);
-      const listEl = document.getElementById("plModalList");
-      if (!names.length) {
-        listEl.innerHTML = `<div class="empty-msg">No playlists yet. Tap <b>+ New</b> above.</div>`;
-      } else {
-        listEl.innerHTML = names.map(name => `
-          <div class="media-card" onclick="addItemToPlaylist('${name.replace(/'/g, "\\'")}', '${itemId}'); closePlModal();">
-            <div class="media-main">
-              <div class="media-icon">📁</div>
-              <div class="media-info">
-                <div class="media-title">${name}</div>
-                <div class="media-meta">${playlists[name].length} items</div>
-              </div>
-            </div>
-          </div>
-        `).join("");
-      }
-      document.getElementById("plModal").style.display = "flex";
+      document.getElementById("plModalList").innerHTML = names.length
+        ? names.map(n => `<div class="media-card" onclick="addItemToPlaylist('${n.replace(/'/g, "\\'")}', '${itemId}'); closeDrawers();">📁 ${n} (${playlists[n].length})</div>`).join("")
+        : `<div class="empty-msg">No playlists yet. Tap <b>+ New</b> above.</div>`;
+      openDrawer("plModal");
     }
-
-    function closePlModal() {
-      document.getElementById("plModal").style.display = "none";
-      pendingPlaylistItemId = null;
+    function addItemToPlaylist(name, id) {
+      if (!playlists[name].includes(id)) playlists[name].push(id);
+      localStorage.setItem("cloud_playlists", JSON.stringify(playlists));
     }
-
-    function addItemToPlaylist(name, itemId) {
-      if (!playlists[name]) playlists[name] = [];
-      if (!playlists[name].includes(itemId)) {
-        playlists[name].push(itemId);
-        savePlaylists();
-      }
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
-    }
-
-    function removeFromCurrentPlaylist(itemId) {
-      if (!activePlaylistName || !playlists[activePlaylistName]) return;
-      playlists[activePlaylistName] = playlists[activePlaylistName].filter(id => id !== itemId);
-      savePlaylists();
+    function removeFromCurrentPlaylist(id) {
+      playlists[activePlaylistName] = playlists[activePlaylistName].filter(x => x !== id);
+      localStorage.setItem("cloud_playlists", JSON.stringify(playlists));
       renderView();
     }
 
-    loadLibrary();
+    function openDrawer(id) {
+      if (id === "vizDrawer") renderVizList(currentVizFilter);
+      document.getElementById(id).style.display = "flex";
+    }
+    function closeDrawers() {
+      document.querySelectorAll(".drawer-backdrop").forEach(d => d.style.display = "none");
+    }
+
+    // Boot Saved Theme, Wallpaper & Auto-Sync
+    setTheme(localStorage.getItem("app_theme") || "default");
+    const savedWall = localStorage.getItem("custom_wallpaper");
+    if (savedWall) document.getElementById("wallpaperLayer").style.backgroundImage = `url(${savedWall})`;
+    setWallStyle("dim", localStorage.getItem("wall_dim") || "0.72");
+    setWallStyle("blur", localStorage.getItem("wall_blur") || "12");
+    document.getElementById("curVizNum").innerText = `#${currentVizStyle}`;
+    document.getElementById("vizReactSlider").value = vizReactivity;
+    document.getElementById("vizReactVal").innerText = `${vizReactivity}x`;
+
+    loadLibrary(true);
+    syncChannel(true); // Automatically checks for new channel files on startup
   </script>
 </body>
 </html>
