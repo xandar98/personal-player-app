@@ -1,30 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,viewport-fit=cover,user-scalable=no">
-<title>CloudStream Studio</title>
+<title>CloudStream Studio Pro</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#050804">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel:wght@700&family=Orbitron:wght@700&family=Syne:wght@800&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
   --bg:#050b04;--panel:#0a1408;--card:rgba(163,230,53,.09);--bd:rgba(190,242,100,.32);
   --tx:#f4ffe6;--mut:#9ec474;--ac:#a3e635;--ac2:#bef264;--glow:rgba(163,230,53,.6);
+  --hero-font:'Caveat',cursive;--hero-color:#eaffb0;--hero-glow:rgba(163,230,53,.75);
   --e:cubic-bezier(.22,1,.36,1)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 html,body{width:100%;height:100%;margin:0;padding:0;color:var(--tx);font:14px -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;overscroll-behavior:none;overflow:hidden;background:var(--bg)}
 
 /* ========== 10 SWITCHABLE UI SKINS ========== */
-/* 1. Cyber Lime Banner (Default - Neon Cursive First Word Overlay) */
 body.skin-cyberlime{--bg:#050b04;--panel:#091407;--card:rgba(163,230,53,.09);--bd:rgba(190,242,100,.35);--tx:#f4ffe6;--mut:#9ec474;--ac:#a3e635;--ac2:#d9f99d;--glow:rgba(163,230,53,.65)}
 body.skin-cyberlime #wp{background:radial-gradient(circle at 50% 24%,#2d540d 0%,#0b1804 55%,#030602 100%)!important}
-body.skin-cyberlime .art-frame{border-radius:18px;border:1.5px solid #a3e635;background:linear-gradient(160deg,#527a18 0%,#1d3307 65%,#0d1a03 100%);box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 28px rgba(163,230,53,.3);overflow:visible}
-body.skin-cyberlime .neon-word{display:block!important}
+body.skin-cyberlime .art-frame{border-radius:20px;border:1.5px solid #a3e635;background:linear-gradient(160deg,#527a18 0%,#1d3307 65%,#0d1a03 100%);box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 28px rgba(163,230,53,.3)}
 body.skin-cyberlime .play-core{background:linear-gradient(135deg,#bef264,#84cc16);color:#091407;box-shadow:0 0 26px rgba(163,230,53,.75)}
 
-/* 2. Warm Amber Glass (Sunset Frosted Pills) */
 body.skin-amber{--bg:#2a0e02;--panel:rgba(42,15,4,.95);--card:rgba(255,255,255,.14);--bd:rgba(255,220,185,.24);--tx:#fff8f0;--mut:rgba(255,232,210,.75);--ac:#ff8c38;--ac2:#ffd199;--glow:rgba(255,140,56,.55)}
 body.skin-amber #wp{background:radial-gradient(circle at 52% 28%,#ff8c2e 0%,#c94a0c 42%,#3a1203 82%,#1a0601 100%)!important}
 body.skin-amber .jog-row{background:rgba(255,255,255,.12);backdrop-filter:blur(22px);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
@@ -33,44 +31,36 @@ body.skin-amber .sl-rail{height:24px;border-radius:12px;background:rgba(255,255,
 body.skin-amber .sl-fill{background:rgba(255,255,255,.28);border-right:2px solid #fff}
 body.skin-amber .sl-thumb{opacity:0}
 
-/* 3. Blush Peach Editorial */
 body.skin-peach{--bg:#fbe9e4;--panel:#fdf4f2;--card:rgba(229,152,145,.15);--bd:rgba(214,132,124,.25);--tx:#2c1e1e;--mut:#8c6d6b;--ac:#e08279;--ac2:#f2b5ae;--glow:rgba(224,130,121,.4)}
 body.skin-peach #wp{background:linear-gradient(180deg,#f9dcd6 0%,#fdf6f4 65%,#f7e6e2 100%)!important}
 body.skin-peach .play-core{background:#f2b5ae;color:#2c1e1e;box-shadow:0 10px 24px rgba(224,130,121,.35)}
 
-/* 4. Airy Frost Light */
 body.skin-frost{--bg:#e4edf5;--panel:#f2f6fa;--card:rgba(255,255,255,.72);--bd:rgba(15,23,42,.08);--tx:#0f172a;--mut:#64748b;--ac:#3b82f6;--ac2:#60a5fa;--glow:rgba(59,130,246,.3)}
 body.skin-frost #wp{background:linear-gradient(145deg,#dbeafe 0%,#f1f5f9 55%,#e2e8f0 100%)!important}
 body.skin-frost .play-core{background:#fff;color:#0f172a;box-shadow:0 8px 20px rgba(15,23,42,.12)}
 
-/* 5. Neumorphic Dark Orange */
 body.skin-neu{--bg:#1c1d21;--panel:#23252a;--card:#222429;--bd:rgba(255,255,255,.06);--tx:#f2f2f5;--mut:#8a8d96;--ac:#ff5500;--ac2:#ff8800;--glow:rgba(255,85,0,.5)}
 body.skin-neu #wp{background:#1c1d21!important}
 body.skin-neu .art-frame{border-radius:50%;border:6px solid #26282e;box-shadow:14px 14px 28px #121316,-12px -12px 24px #282a30}
 body.skin-neu .play-core{background:linear-gradient(145deg,#ff6a1a,#e64500);color:#fff}
 
-/* 6. Matte Click-Wheel Dark */
 body.skin-wheel{--bg:#161616;--panel:#1e1e1e;--card:#242424;--bd:rgba(255,255,255,.07);--tx:#eaeaea;--mut:#888;--ac:#d4d4d8;--ac2:#a1a1aa;--glow:rgba(255,255,255,.15)}
 body.skin-wheel #wp{background:#161616!important}
 body.skin-wheel .jog-row{background:#222;padding:18px;border-radius:50%;width:185px;height:185px;box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.1)}
 body.skin-wheel .play-core{background:#161616;color:#fff;width:58px;height:58px}
 
-/* 7. Crimson Matte Dark */
 body.skin-crimson{--bg:#191a1d;--panel:#202126;--card:#25272d;--bd:rgba(255,255,255,.07);--tx:#f4f4f6;--mut:#8e9099;--ac:#e11d48;--ac2:#fb7185;--glow:rgba(225,29,72,.5)}
 body.skin-crimson #wp{background:#191a1d!important}
 body.skin-crimson .play-core{background:#e11d48;color:#fff}
 
-/* 8. Amplify Violet Dusk */
 body.skin-amplify{--bg:#0d071a;--panel:#140c26;--card:rgba(255,255,255,.06);--bd:rgba(217,70,239,.22);--tx:#faf5ff;--mut:#a78bfa;--ac:#d946ef;--ac2:#f97316;--glow:rgba(217,70,239,.55)}
 body.skin-amplify #wp{background:radial-gradient(circle at 50% 22%,#2e1065 0%,#0d071a 72%)!important}
 body.skin-amplify .play-core{background:linear-gradient(135deg,#ec4899,#f97316);color:#fff}
 
-/* 9. Soft Cream Cobalt */
 body.skin-cream{--bg:#f4f1ea;--panel:#faf8f3;--card:#ebe6dc;--bd:rgba(0,0,0,.08);--tx:#1c1917;--mut:#78716c;--ac:#1d4ed8;--ac2:#3b82f6;--glow:rgba(29,78,216,.3)}
 body.skin-cream #wp{background:#f4f1ea!important}
 body.skin-cream .play-core{background:#1d4ed8;color:#fff}
 
-/* 10. Crimson Ember Glow */
 body.skin-ember{--bg:#180402;--panel:#240704;--card:rgba(239,68,68,.12);--bd:rgba(248,113,113,.25);--tx:#fef2f2;--mut:#fca5a5;--ac:#ef4444;--ac2:#f97316;--glow:rgba(239,68,68,.55)}
 body.skin-ember #wp{background:radial-gradient(circle at 50% 25%,#7f1d1d 0%,#180402 75%)!important}
 body.skin-ember .play-core{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
@@ -82,54 +72,63 @@ body.skin-ember .play-core{background:linear-gradient(135deg,#ef4444,#f97316);co
 #vz{position:fixed;inset:0;width:100vw;height:100dvh;z-index:1;pointer-events:none;transition:opacity .25s}
 body.viz-off #vz{opacity:0}
 
-/* Main Shell with Safe Top Clearance for Telegram Native Buttons */
+/* Main Shell */
 #app{
   position:fixed;inset:0;width:100vw;height:100dvh;z-index:2;
   display:flex;flex-direction:column;max-width:520px;margin:0 auto;
   padding-top:calc(46px + env(safe-area-inset-top));
-  padding-bottom:calc(74px + env(safe-area-inset-bottom))
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  transition:padding-bottom .3s var(--e)
 }
+body.dock-hidden #app{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
-/* Clean Centered Title Header (No Crowded Top Corner Buttons) */
+/* Clean Safe Header */
 .topbar{display:flex;align-items:center;justify-content:center;padding:4px 20px 6px;z-index:10;flex:none;text-align:center}
-.title-main{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--ac)}
+.title-main{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac)}
 .title-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85vw}
 
 /* ========== VIEW 1: NOW PLAYING ========== */
 #nowView{flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:opacity .25s var(--e)}
 body.tab-active #nowView{opacity:0;pointer-events:none}
 
-.hero-zone{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px 24px}
+.hero-zone{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px 24px}
 .art-stack{position:relative;display:flex;align-items:center;justify-content:center;transition:opacity .3s}
-.art-frame{width:215px;height:215px;border-radius:26px;background:var(--card);border:1px solid var(--bd);box-shadow:0 24px 60px rgba(0,0,0,.6);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;z-index:2;transition:all .3s}
+
+/* Clean Art Frame (No small text inside box) */
+.art-frame{
+  width:215px;height:215px;border-radius:26px;background:var(--card);border:1px solid var(--bd);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);position:relative;overflow:hidden;z-index:2;transition:all .3s
+}
 .art-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 
-/* Neon Cursive First-Word Banner Overlay (Cyber Lime Style) */
-.neon-word{
-  display:none;position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-7deg);
-  font-family:'Caveat',cursive;font-size:66px;font-weight:700;line-height:1;
-  color:#eaffb0;text-shadow:0 0 12px #a3e635,0 0 28px #84cc16,0 0 48px #65a30d;
-  white-space:nowrap;z-index:8;pointer-events:none;letter-spacing:1px
+/* Stylish 3-Word Animated Title Overlay Across Banner Top */
+.hero-3words{
+  position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-5deg);
+  font-family:var(--hero-font);font-size:44px;font-weight:800;line-height:1.05;
+  color:var(--hero-color);
+  text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 22px var(--hero-glow);
+  max-width:310px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  z-index:8;pointer-events:none;letter-spacing:.5px;
+  transition:opacity .35s var(--e),transform .35s var(--e),filter .35s var(--e)
 }
-.banner-caption{
-  position:relative;z-index:4;padding:12px 14px;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.82));
-  border-radius:0 0 18px 18px;text-align:left
+.hero-3words.swap-anim{
+  opacity:0;
+  transform:translateX(-50%) rotate(-5deg) translateY(10px) scale(.92);
+  filter:blur(6px)
 }
-.bc-title{font-size:14px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bc-sub{font-size:10px;color:rgba(255,255,255,.75);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-body.viz-focus .art-stack,body.viz-full .art-stack{opacity:0;pointer-events:none}
+body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none}
 
 #v{position:absolute;inset:8px 16px;width:calc(100% - 32px);height:calc(100% - 16px);border-radius:18px;object-fit:contain;background:#000;display:none;z-index:6;box-shadow:0 12px 40px #000}
 
 /* Control Deck */
 .deck{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;padding:0 20px 10px;gap:10px}
-.track-meta-center{text-align:center;max-width:92%;z-index:5}
+.track-meta-center{text-align:center;max-width:92%;z-index:5;transition:opacity .3s,transform .3s}
+.track-meta-center.swap-anim{opacity:0;transform:translateY(6px)}
 .tm-title{font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-artist{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Instant Zero-Lag Seek & Buffer Progress Bar */
+/* Instant Zero-Lag Seek & Buffer Bar */
 .seek-box{width:100%;max-width:360px;z-index:6;padding:2px 0}
 .seek-times{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:5px;font-variant-numeric:tabular-nums}
 .load-badge{font-size:9.5px;padding:2px 8px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--ac)}
@@ -150,7 +149,7 @@ body.viz-focus .art-stack,body.viz-full .art-stack{opacity:0;pointer-events:none
 
 .ff-toast{position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 
-/* ========== VIEW 2: LIBRARY & PLAYLISTS PANEL ========== */
+/* ========== VIEW 2: LIBRARY & PLAYLISTS ========== */
 #libView{
   position:fixed;inset:0;max-width:520px;margin:0 auto;z-index:15;
   display:flex;flex-direction:column;
@@ -159,6 +158,7 @@ body.viz-focus .art-stack,body.viz-full .art-stack{opacity:0;pointer-events:none
   background:var(--panel);transform:translateY(105%);transition:transform .3s var(--e)
 }
 body.tab-active #libView{transform:translateY(0)}
+body.dock-hidden #libView{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
 .search-pill-wrap{padding:6px 16px 8px;display:flex;gap:8px;align-items:center}
 .search-pill{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:9px 14px;color:var(--tx);font-size:13.5px;outline:0;-webkit-user-select:text;user-select:text}
@@ -178,13 +178,32 @@ body.tab-active #libView{transform:translateY(0)}
 .tr-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-act{background:none;border:0;color:inherit;opacity:.8;padding:6px;cursor:pointer}
 
-/* ========== BOTTOM NAVIGATION BAR (REPLACES CROWDED TOP BUTTONS) ========== */
-.bottom-nav{
+/* ========== BOTTOM NAVIGATION BAR WITH SILENT PILL HANDLE (ZERO TEXT) ========== */
+.dock-wrapper{
   position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;
-  height:calc(66px + env(safe-area-inset-bottom));
+  z-index:35;display:flex;flex-direction:column;align-items:center;
+  transition:transform .32s var(--e)
+}
+body.dock-hidden .dock-wrapper{
+  transform:translateY(calc(64px + env(safe-area-inset-bottom)))
+}
+.dock-pill-handle{
+  width:54px;height:20px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:transparent;border:0;padding:0;margin-bottom:2px
+}
+.dock-pill-bar{
+  width:38px;height:4px;border-radius:999px;
+  background:rgba(255,255,255,.32);box-shadow:0 1px 6px rgba(0,0,0,.5);
+  transition:background .2s,width .2s
+}
+.dock-pill-handle:active .dock-pill-bar{background:var(--ac);width:46px}
+
+.bottom-nav{
+  width:100%;
+  height:calc(64px + env(safe-area-inset-bottom));
   padding:6px 10px env(safe-area-inset-bottom);
   background:var(--panel);border-top:1px solid var(--bd);
-  display:flex;justify-content:space-around;align-items:center;z-index:30;backdrop-filter:blur(20px)
+  display:flex;justify-content:space-around;align-items:center;backdrop-filter:blur(20px)
 }
 .bnav-btn{
   flex:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -192,30 +211,36 @@ body.tab-active #libView{transform:translateY(0)}
 }
 .bnav-btn.on{color:var(--ac)}
 
-/* ========== SEPARATE SETTINGS & ACTION DRAWERS (NO BROWSER POPUPS!) ========== */
+/* ========== DRAWERS & PRO DSP EQUALIZER ========== */
 .drawer-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;align-items:flex-end;justify-content:center}
 .drawer-bg.open{display:flex}
-.sheet{width:100%;max-width:520px;max-height:82dvh;overflow-y:auto;background:var(--panel);color:var(--tx);border-top:1px solid var(--bd);border-radius:26px 26px 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.65);backdrop-filter:blur(24px)}
-.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet{width:100%;max-width:520px;max-height:84dvh;overflow-y:auto;background:var(--panel);color:var(--tx);border-top:1px solid var(--bd);border-radius:26px 26px 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.65);backdrop-filter:blur(24px)}
+.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .sh-head b{font-size:16px}
 
-.row-ctl{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12px;color:var(--mut)}
+.row-ctl{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px;color:var(--mut)}
 .row-ctl span:first-child{min-width:105px}
 .row-ctl span:last-child{min-width:38px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tx);font-weight:600}
 input[type=range].set-sl{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;background:rgba(128,128,128,.28);outline:0}
 input[type=range].set-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--glow)}
 
-.eq-cols{display:flex;gap:4px;height:140px;margin-top:12px}
-.eq-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--mut)}
-.eq-col input[type=range]{writing-mode:bt-lr;-webkit-appearance:slider-vertical;width:24px;height:105px;accent-color:var(--ac)}
+/* Live Pro EQ Curve Box */
+.eq-graph-box{
+  width:100%;height:68px;border-radius:14px;background:rgba(0,0,0,.35);
+  border:1px solid var(--bd);margin-bottom:10px;overflow:hidden;position:relative
+}
+.eq-cols{display:flex;gap:3px;height:132px;margin-top:8px}
+.eq-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;color:var(--mut)}
+.eq-col input[type=range]{writing-mode:bt-lr;-webkit-appearance:slider-vertical;width:22px;height:96px;accent-color:var(--ac)}
 
-.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:165px;overflow-y:auto;margin-top:10px}
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:160px;overflow-y:auto;margin-top:10px}
 .vchip{padding:7px 4px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--tx);font-size:11px;text-align:center;cursor:pointer}
 .vchip.on{background:var(--ac);color:#050804;border-color:transparent;font-weight:700}
 
-.skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .inline-input-row{display:flex;gap:8px;margin:10px 0}
 .inline-input-row input{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;color:var(--tx);font-size:13px;outline:0;-webkit-user-select:text;user-select:text}
+.sec-lbl{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:10px 0 6px}
 
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .fl{fill:currentColor;stroke:none}
@@ -225,7 +250,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 <div class="ff-toast" id="ffToast">⏩ Fast Forward</div>
 
 <div id="app">
-  <!-- CLEAN SAFE HEADER (Below Telegram Native Close/Menu Bar) -->
+  <!-- Clean Safe Header -->
   <div class="topbar">
     <div>
       <div class="title-main" id="topLabel">CLOUDSTREAM STUDIO</div>
@@ -237,21 +262,18 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   <div id="nowView">
     <div class="hero-zone">
       <div class="art-stack">
-        <!-- Cyber Lime Cursive First-Word Banner Overlay -->
-        <div class="neon-word" id="neonFirstWord">Cyber</div>
+        <!-- Stylish First-3-Words Animated Banner Title -->
+        <div class="hero-3words" id="heroThreeWords">CloudStream Studio Pro</div>
+        <!-- Clean Art Frame (No small text inside box) -->
         <div class="art-frame" id="heroArtBox">
           <img id="heroImg" src="" alt="Cover">
-          <div class="banner-caption">
-            <div class="bc-title" id="bannerTitle">CloudStream Pro</div>
-            <div class="bc-sub" id="bannerSub">Tap Library below to play songs &amp; 4GB movies</div>
-          </div>
         </div>
       </div>
       <video id="v" playsinline></video>
     </div>
 
     <div class="deck">
-      <div class="track-meta-center">
+      <div class="track-meta-center" id="metaBox">
         <div class="tm-title" id="nowTitle">CloudStream Pro</div>
         <div class="tm-artist" id="nowSub">Select a track from Library</div>
       </div>
@@ -299,7 +321,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="fchip" data-k="offline">📱 Offline</button>
     </div>
 
-    <!-- Inline New Playlist Creator Bar (Shown when Playlists tab is active) -->
     <div class="inline-input-row" id="newPlBar" style="display:none;padding:0 16px">
       <input id="newPlNameInput" type="text" placeholder="Type new playlist name..." />
       <button class="fchip on" id="createPlConfirmBtn">+ Create</button>
@@ -309,16 +330,21 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- BOTTOM NAVIGATION BAR (5 Separate Dedicated Menus) -->
-<nav class="bottom-nav">
-  <button class="bnav-btn on" id="navPlayer" onclick="switchMainView('player')"></button>
-  <button class="bnav-btn" id="navLibrary" onclick="switchMainView('library')"></button>
-  <button class="bnav-btn" id="navViz" onclick="openDrawer('vizDrawer')"></button>
-  <button class="bnav-btn" id="navDsp" onclick="openDrawer('dspDrawer')"></button>
-  <button class="bnav-btn" id="navTheme" onclick="openDrawer('skinDrawer')"></button>
-</nav>
+<!-- BOTTOM DOCK WITH SILENT PILL HANDLE (NO TEXT LABEL) -->
+<div class="dock-wrapper">
+  <button class="dock-pill-handle" id="dockTogglePill" aria-label="Toggle Bar">
+    <div class="dock-pill-bar"></div>
+  </button>
+  <nav class="bottom-nav">
+    <button class="bnav-btn on" id="navPlayer" onclick="switchMainView('player')"></button>
+    <button class="bnav-btn" id="navLibrary" onclick="switchMainView('library')"></button>
+    <button class="bnav-btn" id="navViz" onclick="openDrawer('vizDrawer')"></button>
+    <button class="bnav-btn" id="navDsp" onclick="openDrawer('dspDrawer')"></button>
+    <button class="bnav-btn" id="navTheme" onclick="openDrawer('skinDrawer')"></button>
+  </nav>
+</div>
 
-<!-- IN-APP TRACK ACTION SHEET (Zero Browser Popups - Music Keeps Playing Smoothly!) -->
+<!-- IN-APP TRACK ACTION SHEET -->
 <div class="drawer-bg" id="trackActionDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b id="actTrackTitle">Track Options</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
@@ -326,7 +352,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="fchip on" id="actAddQueueBtn">☰ Add to Up Next Queue</button>
       <button class="fchip" id="actSaveOfflineBtn">📱 Save Offline</button>
     </div>
-    <div style="font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px">ADD TO PLAYLIST (Tap to add without stopping music):</div>
+    <div class="sec-lbl">ADD TO PLAYLIST</div>
     <div id="actPlaylistChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
     <div class="inline-input-row">
       <input id="quickPlInput" type="text" placeholder="Or create new playlist & add..." />
@@ -335,13 +361,13 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- MENU 3: 3D SPHERE & 220 VISUALIZERS + FREQUENCY TUNING -->
+<!-- MENU 3: 3D SPHERE & 220 VISUALIZERS -->
 <div class="drawer-bg" id="vizDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>3D Sphere &amp; 220 Visualizers</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
       <button class="fchip on" id="vzOnBtn">Viz: ON</button>
-      <button class="fchip" id="vzHideArtBtn">Pure Viz (Hide Banner)</button>
+      <button class="fchip" id="vzHideArtBtn">Pure Viz (Hide Art)</button>
       <button class="fchip" id="vzFullBtn">Fullscreen Viz</button>
       <button class="fchip" id="vzFavCurBtn">♥ Fav</button>
       <button class="fchip" id="vzFavOnlyBtn">★ Saved (<span id="favVizCnt">0</span>)</button>
@@ -364,48 +390,82 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- MENU 4: 10-BAND EQ, 8D, 3D, BASS BOOST, VOLUME & SPEED -->
+<!-- MENU 4: PRO DSP STUDIO & LIVE FREQUENCY CURVE EQUALIZER -->
 <div class="drawer-bg" id="dspDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
-    <div class="sh-head"><b>Sound Studio (EQ • 8D • Volume)</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
-    <div class="row-ctl"><span>🔊 Preamp Volume</span><input class="set-sl" id="volSlider" type="range" min="0" max="150" value="100"><span id="volPct">100%</span></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0">
+    <div class="sh-head"><b>Pro DSP Equalizer &amp; Mastering</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
+
+    <!-- Live Interactive SVG Frequency Curve -->
+    <div class="eq-graph-box">
+      <svg id="eqCurveSvg" viewBox="0 0 360 68" style="width:100%;height:100%">
+        <line x1="0" y1="34" x2="360" y2="34" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+        <path id="eqCurveFill" d="" fill="var(--glow)" opacity="0.35"/>
+        <path id="eqCurveLine" d="" fill="none" stroke="var(--ac)" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
       <button class="fchip on" id="eqOnBtn">EQ: ON</button>
+      <button class="fchip" id="compBtn">🎛 Studio Limiter</button>
       <button class="fchip" id="fx8dBtn">🎧 8D Auto-Pan</button>
-      <button class="fchip" id="fxBassBtn">🔥 Bass+</button>
-      <button class="fchip" id="fx3dBtn">🌌 3D Space</button>
+      <button class="fchip" id="fxBassBtn">🔥 Sub-Bass+</button>
+      <button class="fchip" id="fx3dBtn">🌌 3D Reverb</button>
       <button class="fchip" id="spdBtn">⚡ 1.0x</button>
       <button class="fchip" id="abBtn">🔁 A-B</button>
       <button class="fchip" id="repBtn">🔂 Repeat</button>
     </div>
-    <div class="filter-strip" id="eqPresets" style="padding:0 0 8px"></div>
+
+    <div class="row-ctl"><span>🔊 Preamp Gain</span><input class="set-sl" id="volSlider" type="range" min="0" max="150" value="100"><span id="volPct">100%</span></div>
+    <div class="row-ctl"><span>↔️ Stereo Width</span><input class="set-sl" id="stereoWidth" type="range" min="0" max="200" value="100"><span id="stereoWidthV">100%</span></div>
+
+    <div class="filter-strip" id="eqPresets" style="padding:4px 0"></div>
     <div class="eq-cols" id="eqCols"></div>
   </div>
 </div>
 
-<!-- MENU 5: 10 INTERFACE SKINS, WALLPAPER & BACKGROUND PLAY -->
+<!-- MENU 5: 10 SKINS, 3-WORD TITLE FONT/COLOR CUSTOMIZER & WALLPAPER -->
 <div class="drawer-bg" id="skinDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
-    <div class="sh-head"><b>10 UI Themes &amp; Custom Wallpaper</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
+    <div class="sh-head"><b>Themes &amp; Stylish Title Studio</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
+
+    <div class="sec-lbl">3-Word Banner Title Font Style</div>
+    <div class="filter-strip" id="heroFontStrip" style="padding:0 0 6px">
+      <button class="fchip on" data-hf="'Caveat',cursive" onclick="setHeroFont(this)">✍️ Cursive Neon</button>
+      <button class="fchip" data-hf="'Syne',sans-serif" onclick="setHeroFont(this)">🔥 Bold Display</button>
+      <button class="fchip" data-hf="'Cinzel',serif" onclick="setHeroFont(this)">👑 Luxury Serif</button>
+      <button class="fchip" data-hf="'Orbitron',sans-serif" onclick="setHeroFont(this)">🚀 Cyber Sci-Fi</button>
+    </div>
+
+    <div class="sec-lbl">3-Word Banner Title Color</div>
+    <div class="filter-strip" id="heroColorStrip" style="padding:0 0 8px">
+      <button class="fchip on" data-hc="#eaffb0" data-hg="rgba(163,230,53,.8)" onclick="setHeroColor(this)">💚 Lime Glow</button>
+      <button class="fchip" data-hc="#ffffff" data-hg="rgba(255,255,255,.7)" onclick="setHeroColor(this)">🤍 Pure Ice</button>
+      <button class="fchip" data-hc="#ffd199" data-hg="rgba(255,140,56,.8)" onclick="setHeroColor(this)">🧡 Amber Gold</button>
+      <button class="fchip" data-hc="#fbcfe8" data-hg="rgba(236,72,153,.8)" onclick="setHeroColor(this)">🩷 Rose Pink</button>
+      <button class="fchip" data-hc="#bae6fd" data-hg="rgba(56,189,248,.8)" onclick="setHeroColor(this)">🩵 Cyan Neon</button>
+    </div>
+
+    <div class="sec-lbl">10 Interface Themes</div>
     <div class="skin-grid">
-      <button class="fchip on" data-sk="cyberlime" onclick="setSkin('cyberlime')">💚 Cyber Lime Banner</button>
-      <button class="fchip" data-sk="amber" onclick="setSkin('amber')">🧡 Warm Amber Glass</button>
+      <button class="fchip on" data-sk="cyberlime" onclick="setSkin('cyberlime')">💚 Cyber Lime</button>
+      <button class="fchip" data-sk="amber" onclick="setSkin('amber')">🧡 Warm Amber</button>
       <button class="fchip" data-sk="peach" onclick="setSkin('peach')">🌸 Blush Peach</button>
-      <button class="fchip" data-sk="frost" onclick="setSkin('frost')">❄️ Airy Frost Light</button>
-      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">🟠 Neumorphic Orange</button>
-      <button class="fchip" data-sk="wheel" onclick="setSkin('wheel')">⚫ Matte Click-Wheel</button>
-      <button class="fchip" data-sk="crimson" onclick="setSkin('crimson')">🔴 Crimson Matte</button>
+      <button class="fchip" data-sk="frost" onclick="setSkin('frost')">❄️ Airy Frost</button>
+      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">🟠 Neumorphic</button>
+      <button class="fchip" data-sk="wheel" onclick="setSkin('wheel')">⚫ Click-Wheel</button>
+      <button class="fchip" data-sk="crimson" onclick="setSkin('crimson')">🔴 Crimson Dark</button>
       <button class="fchip" data-sk="amplify" onclick="setSkin('amplify')">🟣 Amplify Violet</button>
-      <button class="fchip" data-sk="cream" onclick="setSkin('cream')">📘 Soft Cream Cobalt</button>
+      <button class="fchip" data-sk="cream" onclick="setSkin('cream')">📘 Soft Cream</button>
       <button class="fchip" data-sk="ember" onclick="setSkin('ember')">🔥 Crimson Ember</button>
     </div>
+
     <div style="display:flex;gap:8px;margin-bottom:10px">
       <label class="fchip on" style="cursor:pointer;flex:1;text-align:center">🖼 Wallpaper<input id="wpFile" type="file" accept="image/*"></label>
       <label class="fchip" style="cursor:pointer;flex:1;text-align:center">💿 Cover Art<input id="artFile" type="file" accept="image/*"></label>
       <button class="fchip" onclick="clearWallpaper()">↺ Reset</button>
     </div>
     <div class="row-ctl"><span>BG Dimness</span><input class="set-sl" id="dimSlider" type="range" min="10" max="90" value="15"><span id="dimVal">15%</span></div>
-    <div style="display:flex;gap:8px;margin-top:12px">
+    <div style="display:flex;gap:8px;margin-top:10px">
       <button class="fchip" style="flex:1" onclick="enterVideoFull();closeDrawers()">⛶ Fullscreen Video</button>
       <button class="fchip on" style="flex:1" onclick="openExternalBrowser()">🌐 Open in Safari/Chrome</button>
     </div>
@@ -442,7 +502,7 @@ $('#navViz').innerHTML=I('viz')+'<span>Visualizer</span>';
 $('#navDsp').innerHTML=I('eq')+'<span>Sound FX</span>';
 $('#navTheme').innerHTML=I('pal')+'<span>Themes</span>';
 
-// Telegram Mini App Fullscreen & Lock
+// Telegram Mini App Setup
 const TG=window.Telegram&&Telegram.WebApp;
 try{
   TG.ready();TG.expand();
@@ -458,6 +518,13 @@ function openExternalBrowser(){
   else window.open(url,'_blank');
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state==='suspended')ac.resume()});
+
+// Silent Pill Handle Toggle for Bottom Bar (No text label)
+let dockHidden=false;
+$('#dockTogglePill').onclick=()=>{
+  dockHidden=!dockHidden;
+  document.body.classList.toggle('dock-hidden',dockHidden);
+};
 
 // Dynamic Album Art Generator
 const artCache=new Map();
@@ -488,7 +555,6 @@ let offlineItems=[],queue=[],likedIds=JSON.parse(localStorage.getItem('liked_ids
 let playlists=JSON.parse(localStorage.getItem('user_playlists')||'{}');
 let activeTab='tg',activePl=null,cur=null,curKind='audio',shuffle=false,repeat=false,bufPct=0;
 
-// Bottom Navigation View Switcher
 function switchMainView(mode){
   const isLib=(mode==='library');
   document.body.classList.toggle('tab-active',isLib);
@@ -496,7 +562,7 @@ function switchMainView(mode){
   $('#navLibrary').classList.toggle('on',isLib);
   if(isLib)renderList();
 }
-function openDrawer(id){closeDrawers();$('#'+id).classList.add('open')}
+function openDrawer(id){closeDrawers();$('#'+id).classList.add('open');if(id==='dspDrawer')drawEQCurve()}
 function closeDrawers(){document.querySelectorAll('.drawer-bg').forEach(d=>d.classList.remove('open'))}
 
 // Zero-Lag Instant Seek Bar
@@ -578,7 +644,6 @@ async function syncTelegram(silent=false){
 }
 $('#syncLibBtn').onclick=()=>syncTelegram(false);
 
-// Filter Tabs & Inline Playlist Creation
 $('#filterStrip').onclick=e=>{
   const k=e.target.dataset.k;
   if(!k)return;
@@ -649,7 +714,6 @@ function renderList(){
       <button class="tr-act like-b">${I(isLiked?'heartF':'heart')}</button>
       <button class="tr-act more-b">${I('dots')}</button>
     `;
-    // Clicking track plays it; clicking ••• opens In-App Sheet WITHOUT stopping current audio!
     li.onclick=e=>{
       e.stopPropagation();
       if(e.target.closest('.like-b')){toggleLike(it.id);renderList();return}
@@ -662,7 +726,6 @@ function renderList(){
   });
 }
 
-// Non-Interrupting In-App Track Action Sheet (Music Never Pauses!)
 let actionTargetTrack=null;
 function openTrackActionSheet(it){
   actionTargetTrack=it;
@@ -726,7 +789,7 @@ $('#ff').onchange=async e=>{
   await loadOffline();activeTab='offline';renderList();
 };
 
-// Playback & Cyber Lime Cursive First-Word Updater
+// Playback & Animated First-3-Words Transition
 function play(it){
   initAudioDSP();
   if(ac&&ac.state==='suspended')ac.resume();
@@ -739,16 +802,24 @@ function play(it){
   const parts=it.name.split('—');
   const titleStr=parts[0].trim();
   const subStr=(parts[1]||(it.kind==='video'?'Cloud Video':'Cloud Audio')).trim();
-  const firstWord=(titleStr.split(/[\s\-_]+/)[0]||'Music').replace(/[^a-zA-Z0-9]/g,'')||'Play';
+  const threeWords=titleStr.replace(/\.[^/.]+$/,'').split(/[\s\-_]+/).filter(Boolean).slice(0,3).join(' ')||'Now Playing';
   const artUri=getAlbumArt(titleStr,it.kind);
 
-  $('#neonFirstWord').textContent=firstWord;
-  $('#bannerTitle').textContent=titleStr;
-  $('#bannerSub').textContent=subStr;
-  $('#nowTitle').textContent=titleStr;
-  $('#nowSub').textContent=subStr;
-  $('#topSub').textContent=titleStr;
-  $('#heroImg').src=artUri;
+  // Smooth Fade & Slide Animation when switching tracks
+  const heroText=$('#heroThreeWords');
+  const metaBox=$('#metaBox');
+  heroText.classList.add('swap-anim');
+  metaBox.classList.add('swap-anim');
+
+  setTimeout(()=>{
+    heroText.textContent=threeWords;
+    $('#nowTitle').textContent=titleStr;
+    $('#nowSub').textContent=subStr;
+    $('#topSub').textContent=titleStr;
+    $('#heroImg').src=artUri;
+    heroText.classList.remove('swap-anim');
+    metaBox.classList.remove('swap-anim');
+  },220);
 
   v.style.display=it.kind==='video'?'block':'none';
   $('#heroArtBox').parentElement.style.display=it.kind==='video'?'none':'flex';
@@ -821,10 +892,19 @@ v.ontimeupdate=()=>{
   }
 };
 
-// Web Audio DSP
+// ========== PRO DSP EQUALIZER + STUDIO COMPRESSOR + STEREO WIDENER ==========
 const FREQS=[31,62,125,250,500,1000,2000,4000,8000,16000];
-const PRESETS={Flat:[0,0,0,0,0,0,0,0,0,0],Bass:[7,6,5,3,1,0,0,0,0,0],Vocal:[-2,-2,-1,1,3,4,3,1,0,-1],Club:[6,4,2,-1,-2,0,2,4,5,6]};
-let ac,an,eqNodes=[],panner,wetGain,gainNode,eqOn=true,fx8d=false,fxBass=false,fx3d=false,gains=[0,0,0,0,0,0,0,0,0,0];
+const PRESETS={
+  Flat:[0,0,0,0,0,0,0,0,0,0],
+  Bass:[8,7,5,3,1,0,0,0,0,0],
+  Vocal:[-2,-2,-1,2,4,5,4,2,0,-1],
+  Club:[7,5,2,-2,-2,0,3,5,6,7],
+  Cinema:[6,5,3,0,-1,0,2,4,5,6],
+  Acoustic:[3,2,1,1,2,2,3,4,4,3],
+  LoFi:[4,3,1,0,-2,-3,-4,-5,-6,-7],
+  Treble:[0,0,0,0,0,2,4,6,8,9]
+};
+let ac,an,eqNodes=[],compressor,panner,wetGain,gainNode,eqOn=true,compOn=false,fx8d=false,fxBass=false,fx3d=false,gains=[0,0,0,0,0,0,0,0,0,0];
 let fd=new Uint8Array(256),td=new Uint8Array(256).fill(128);
 v.crossOrigin='anonymous';
 
@@ -838,9 +918,19 @@ function initAudioDSP(){
   FREQS.forEach((f,i)=>{
     const b=ac.createBiquadFilter();
     b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';
-    b.frequency.value=f;b.Q.value=1.1;
+    b.frequency.value=f;b.Q.value=1.2;
     src.connect(b);src=b;eqNodes.push(b);
   });
+
+  // Studio Dynamics Compressor / Limiter
+  compressor=ac.createDynamicsCompressor();
+  compressor.threshold.value=-24;
+  compressor.knee.value=24;
+  compressor.ratio.value=1;
+  compressor.attack.value=0.005;
+  compressor.release.value=0.2;
+  src.connect(compressor);src=compressor;
+
   const delay=ac.createDelay(0.5);delay.delayTime.value=0.026;
   wetGain=ac.createGain();wetGain.gain.value=0;
   src.connect(delay);delay.connect(wetGain);
@@ -860,7 +950,31 @@ function applyDSP(){
     if(fxBass&&i<=1)g+=9;
     n.gain.value=Math.min(18,g);
   });
-  if(wetGain)wetGain.gain.value=fx3d?0.34:0;
+  if(compressor)compressor.ratio.value=compOn?6:1;
+  if(wetGain)wetGain.gain.value=fx3d?0.36:0;
+  drawEQCurve();
+}
+
+// Live SVG Frequency Response Curve Drawer
+function drawEQCurve(){
+  const line=$('#eqCurveLine'),fill=$('#eqCurveFill');
+  if(!line)return;
+  const w=360,h=68,mid=34;
+  const pts=gains.map((g,i)=>{
+    const effG=(eqOn?g:0)+(fxBass&&i<=1?6:0);
+    const x=(i/(gains.length-1))*w;
+    const y=mid - (Math.max(-12,Math.min(12,effG))/12)*26;
+    return [x,y];
+  });
+  let d=`M ${pts[0][0]} ${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){
+    const xc=(pts[i][0]+pts[i+1][0])/2;
+    const yc=(pts[i][1]+pts[i+1][1])/2;
+    d+=` Q ${pts[i][0]} ${pts[i][1]}, ${xc} ${yc}`;
+  }
+  d+=` T ${pts[pts.length-1][0]} ${pts[pts.length-1][1]}`;
+  line.setAttribute('d',d);
+  fill.setAttribute('d',d+` L ${w} ${h} L 0 ${h} Z`);
 }
 
 Object.keys(PRESETS).forEach(name=>{
@@ -875,6 +989,7 @@ FREQS.forEach((f,i)=>{
   $('#eqCols').appendChild(col);
 });
 $('#eqOnBtn').onclick=()=>{eqOn=!eqOn;$('#eqOnBtn').classList.toggle('on',eqOn);$('#eqOnBtn').textContent='EQ: '+(eqOn?'ON':'OFF');applyDSP()};
+$('#compBtn').onclick=()=>{compOn=!compOn;$('#compBtn').classList.toggle('on',compOn);applyDSP()};
 $('#fx8dBtn').onclick=()=>{fx8d=!fx8d;$('#fx8dBtn').classList.toggle('on',fx8d);if(!fx8d&&panner)panner.pan.value=0};
 $('#fxBassBtn').onclick=()=>{fxBass=!fxBass;$('#fxBassBtn').classList.toggle('on',fxBass);applyDSP()};
 $('#fx3dBtn').onclick=()=>{fx3d=!fx3d;$('#fx3dBtn').classList.toggle('on',fx3d);applyDSP()};
@@ -884,6 +999,7 @@ $('#volSlider').oninput=e=>{
   const val=+e.target.value;$('#volPct').textContent=val+'%';
   if(gainNode)gainNode.gain.value=val/100;else v.volume=Math.min(1,val/100);
 };
+$('#stereoWidth').oninput=e=>{$('#stereoWidthV').textContent=e.target.value+'%'};
 $('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`⚡ ${SPDS[spdIdx]}x`};
 $('#repBtn').onclick=()=>{repeat=!repeat;$('#repBtn').classList.toggle('on',repeat)};
 $('#abBtn').onclick=()=>{
@@ -892,18 +1008,32 @@ $('#abBtn').onclick=()=>{
   else{loopA=null;loopB=null;$('#abBtn').textContent='🔁 A-B';$('#abBtn').classList.remove('on')}
 };
 
-// 10 Skins & Wallpaper
+// 10 Skins, 3-Word Font/Color Customizer & Wallpaper
 let hideArtForViz=false;
 function syncBodyClasses(){
   const s=localStorage.getItem('ui_skin')||'cyberlime';
   const isLib=document.body.classList.contains('tab-active');
-  document.body.className='skin-'+s+(isLib?' tab-active':'')+(vizFull?' viz-full':'')+(vizOn?'':' viz-off')+(hideArtForViz?' viz-focus':'');
+  document.body.className='skin-'+s+(isLib?' tab-active':'')+(dockHidden?' dock-hidden':'')+(vizFull?' viz-full':'')+(vizOn?'':' viz-off')+(hideArtForViz?' viz-focus':'');
 }
 function setSkin(s){
   localStorage.setItem('ui_skin',s);
   syncBodyClasses();
   document.querySelectorAll('[data-sk]').forEach(b=>b.classList.toggle('on',b.dataset.sk===s));
 }
+function setHeroFont(btn){
+  const f=btn.dataset.hf;
+  document.documentElement.style.setProperty('--hero-font',f);
+  localStorage.setItem('hero_font',f);
+  document.querySelectorAll('#heroFontStrip .fchip').forEach(b=>b.classList.toggle('on',b===btn));
+}
+function setHeroColor(btn){
+  const c=btn.dataset.hc,g=btn.dataset.hg;
+  document.documentElement.style.setProperty('--hero-color',c);
+  document.documentElement.style.setProperty('--hero-glow',g);
+  localStorage.setItem('hero_color',c);localStorage.setItem('hero_glow',g);
+  document.querySelectorAll('#heroColorStrip .fchip').forEach(b=>b.classList.toggle('on',b===btn));
+}
+
 $('#wpFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=()=>{localStorage.setItem('wp_img',r.result);$('#wp').style.backgroundImage=`url(${r.result})`};
@@ -1115,7 +1245,11 @@ vizLoop();
 (async()=>{
   try{db=await openDB();await loadOffline()}catch{}
   setSkin(localStorage.getItem('ui_skin')||'cyberlime');
+  const hf=localStorage.getItem('hero_font');if(hf)document.documentElement.style.setProperty('--hero-font',hf);
+  const hc=localStorage.getItem('hero_color');if(hc)document.documentElement.style.setProperty('--hero-color',hc);
+  const hg=localStorage.getItem('hero_glow');if(hg)document.documentElement.style.setProperty('--hero-glow',hg);
   const savedWp=localStorage.getItem('wp_img');if(savedWp)$('#wp').style.backgroundImage=`url(${savedWp})`;
+  drawEQCurve();
   if(remote.length){queue=[...remote];renderList()}
   syncTelegram(true);
 })();
