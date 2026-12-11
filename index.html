@@ -25,27 +25,16 @@ body.skin-cyberlime #wp{background:radial-gradient(circle at 50% 24%,#2d540d 0%,
 body.skin-cyberlime .art-frame{border-radius:20px;border:1.5px solid #a3e635;background:linear-gradient(160deg,#527a18 0%,#1d3307 65%,#0d1a03 100%);box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 28px rgba(163,230,53,.3)}
 body.skin-cyberlime .play-core{background:linear-gradient(135deg,#bef264,#84cc16);color:#091407;box-shadow:0 0 26px rgba(163,230,53,.75)}
 
-/* New Skin 11: Frosted Glass Card (From User Reference Screenshot) */
 body.skin-glasscard{--bg:#191d2b;--panel:rgba(24,28,42,.92);--card:rgba(255,255,255,.12);--bd:rgba(255,255,255,.22);--tx:#ffffff;--mut:rgba(255,255,255,.72);--ac:#ffffff;--ac2:#cbd5e1;--glow:rgba(255,255,255,.35)}
 body.skin-glasscard #wp{background:radial-gradient(circle at 25% 20%,#8c6d53 0%,#262d42 48%,#111521 100%)}
-body.skin-glasscard #nowView{
-  margin:14px 20px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(20,24,36,.78) 100%);
-  border:1px solid rgba(255,255,255,.22);
-  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  box-shadow:0 24px 60px rgba(0,0,0,.65)
-}
-body.skin-glasscard .art-frame{width:136px;height:136px;border-radius:50%;border:2px solid rgba(255,255,255,.28);box-shadow:0 14px 32px rgba(0,0,0,.45)}
-body.skin-glasscard .play-core{background:#ffffff;color:#141824;width:56px;height:56px}
-body.skin-glasscard .mid-ctl,body.skin-glasscard .side-ctl{background:transparent;border:0;color:#fff}
-body.skin-glasscard .sl-rail{height:2px}
-body.skin-glasscard .sl-thumb{width:10px;height:10px;margin-left:-5px;border:0;background:#fff}
+body.skin-glasscard .art-frame{width:146px;height:146px;border-radius:50%;border:2px solid rgba(255,255,255,.28);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+body.skin-glasscard .play-core{background:#ffffff;color:#141824}
+body.skin-glasscard .mid-ctl,body.skin-glasscard .side-ctl{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff}
 
 body.skin-amber{--bg:#2a0e02;--panel:rgba(42,15,4,.95);--card:rgba(255,255,255,.14);--bd:rgba(255,220,185,.24);--tx:#fff8f0;--mut:rgba(255,232,210,.75);--ac:#ff8c38;--ac2:#ffd199;--glow:rgba(255,140,56,.55)}
 body.skin-amber #wp{background:radial-gradient(circle at 52% 28%,#ff8c2e 0%,#c94a0c 42%,#3a1203 82%,#1a0601 100%)}
-body.skin-amber .jog-row{background:rgba(255,255,255,.12);backdrop-filter:blur(22px);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
 body.skin-amber .play-core{background:#fff;color:#4a1a04}
-body.skin-amber .sl-rail{height:24px;border-radius:12px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22)}
+body.skin-amber .sl-rail{height:22px;border-radius:11px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22)}
 body.skin-amber .sl-fill{background:rgba(255,255,255,.28);border-right:2px solid #fff}
 body.skin-amber .sl-thumb{opacity:0}
 
@@ -64,8 +53,7 @@ body.skin-neu .play-core{background:linear-gradient(145deg,#ff6a1a,#e64500);colo
 
 body.skin-wheel{--bg:#161616;--panel:#1e1e1e;--card:#242424;--bd:rgba(255,255,255,.07);--tx:#eaeaea;--mut:#888;--ac:#d4d4d8;--ac2:#a1a1aa;--glow:rgba(255,255,255,.15)}
 body.skin-wheel #wp{background:#161616}
-body.skin-wheel .jog-row{background:#222;padding:18px;border-radius:50%;width:185px;height:185px;box-shadow:0 16px 36px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.1)}
-body.skin-wheel .play-core{background:#161616;color:#fff;width:58px;height:58px}
+body.skin-wheel .play-core{background:#2a2a2e;color:#fff;border:1px solid rgba(255,255,255,.14)}
 
 body.skin-crimson{--bg:#191a1d;--panel:#202126;--card:#25272d;--bd:rgba(255,255,255,.07);--tx:#f4f4f6;--mut:#8e9099;--ac:#e11d48;--ac2:#fb7185;--glow:rgba(225,29,72,.5)}
 body.skin-crimson #wp{background:#191a1d}
@@ -111,7 +99,143 @@ body.dock-hidden #app{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 .title-main{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac)}
 .title-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85vw}
 
-/* ========== VIEW 1: NOW PLAYING ========== */
+/* ========== INLINE MINI-APP VIDEO THEATRE (PLAYS INSIDE BOT FIRST, EXPANDS ON FULLSCREEN) ========== */
+#inlineVideoSlot{
+  display:none;flex:none;margin:4px 14px 6px;
+  border-radius:18px;overflow:hidden;background:#000;
+  border:1px solid var(--bd);box-shadow:0 14px 36px rgba(0,0,0,.65);
+  position:relative;aspect-ratio:16/9;z-index:20
+}
+#inlineVideoSlot.active{display:block}
+
+#videoTheatre{
+  position:absolute;inset:0;width:100%;height:100%;
+  background:#000;overflow:hidden;touch-action:none
+}
+
+/* Fullscreen Portrait / Landscape Expansion */
+#videoTheatre.is-fullscreen{
+  position:fixed;inset:0;width:100vw;height:100dvh;
+  z-index:90;border-radius:0
+}
+#videoTheatre.is-fullscreen.landscape-mode{
+  width:100dvh;height:100vw;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(90deg)
+}
+
+#v{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;background:#000;transition:object-fit .2s,transform .2s
+}
+#v.crop-fill{object-fit:cover}
+#v.crop-zoom{object-fit:cover;transform:scale(1.25)}
+#v.crop-stretch{object-fit:fill}
+
+/* Swipe Seek OSD Indicator */
+#vidSwipeHud{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.22);
+  color:#fff;padding:10px 18px;border-radius:14px;text-align:center;
+  font-size:16px;font-weight:800;z-index:95;
+  opacity:0;pointer-events:none;transition:opacity .15s;backdrop-filter:blur(10px)
+}
+#vidSwipeHud small{display:block;font-size:11px;color:var(--ac);margin-top:2px}
+
+/* Video HUD Overlays (Tap to Toggle - Never Auto-Hides!) */
+.vid-hud-top,.vid-hud-bot{
+  position:absolute;left:0;right:0;z-index:92;
+  transition:opacity .22s ease,transform .22s ease
+}
+.vid-hud-top{
+  top:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px 10px 14px;
+  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,transparent 100%)
+}
+#videoTheatre.is-fullscreen .vid-hud-top{
+  padding-top:calc(14px + env(safe-area-inset-top))
+}
+.vid-hud-bot{
+  bottom:0;display:flex;flex-direction:column;gap:6px;
+  padding:14px 12px 8px;
+  background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,transparent 100%)
+}
+#videoTheatre.is-fullscreen .vid-hud-bot{
+  padding-bottom:calc(16px + env(safe-area-inset-bottom))
+}
+#videoTheatre.hud-hidden .vid-hud-top{opacity:0;pointer-events:none;transform:translateY(-12px)}
+#videoTheatre.hud-hidden .vid-hud-bot{opacity:0;pointer-events:none;transform:translateY(12px)}
+
+.vh-title{flex:1;min-width:0;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vh-icon-btn{
+  height:28px;padding:0 8px;border-radius:9px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  color:#fff;font-size:10.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;backdrop-filter:blur(10px);white-space:nowrap
+}
+.vh-icon-btn svg{width:14px;height:14px}
+.vh-icon-btn:active{transform:scale(.92)}
+.vh-close{background:rgba(225,29,72,.88);border-color:transparent;width:28px;padding:0}
+
+.vid-time-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;font-weight:700;color:#e2e8f0;font-variant-numeric:tabular-nums
+}
+.vid-seek-track{position:relative;width:100%;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+
+/* Strictly Centered Video Transport Row (Portrait & Landscape) */
+.vid-controls-grid{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%
+}
+.vid-left-tools{display:flex;align-items:center;gap:6px;justify-self:start}
+.vid-center-transport{display:flex;align-items:center;justify-content:center;gap:10px;justify-self:center}
+.vid-right-tools{display:flex;align-items:center;gap:6px;justify-self:end}
+
+.vc-btn{
+  width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.22);color:#fff;
+  display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)
+}
+.vc-btn svg{width:15px;height:15px}
+.vc-btn:active{transform:scale(.9)}
+.vc-play{width:40px;height:40px;background:#fff;color:#050814;border:0}
+.vc-play svg{width:18px;height:18px}
+#videoTheatre.is-fullscreen .vc-btn{width:40px;height:40px}
+#videoTheatre.is-fullscreen .vc-play{width:50px;height:50px}
+
+/* Right-Side Blurred Video-Only Drawer */
+#vidSideDrawer{
+  position:absolute;top:0;right:0;bottom:0;width:230px;max-width:74%;
+  background:rgba(8,12,22,.78);
+  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+  border-left:1px solid rgba(255,255,255,.18);
+  z-index:96;display:flex;flex-direction:column;
+  padding:12px 10px;
+  transform:translateX(105%);transition:transform .28s var(--e)
+}
+#videoTheatre.is-fullscreen #vidSideDrawer{
+  padding-top:calc(16px + env(safe-area-inset-top));
+  padding-bottom:calc(16px + env(safe-area-inset-bottom))
+}
+#vidSideDrawer.open{transform:translateX(0)}
+.vsd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:800;color:#fff}
+.vsd-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.vsd-item{
+  display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;
+  background:rgba(255,255,255,.08);border:1px solid transparent;cursor:pointer
+}
+.vsd-item.cur{border-color:var(--ac);background:rgba(163,230,53,.2)}
+.vsd-thumb{
+  width:62px;height:36px;border-radius:6px;overflow:hidden;flex:none;
+  background:#111;border:1px solid rgba(255,255,255,.18)
+}
+.vsd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vsd-info{flex:1;min-width:0}
+.vsd-t{font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsd-s{font-size:9.5px;color:rgba(255,255,255,.65);margin-top:2px}
+
+/* ========== VIEW 1: NOW PLAYING (AUDIO STUDIO) ========== */
 #nowView{flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:all .28s var(--e)}
 body.tab-active #nowView{opacity:0;pointer-events:none}
 
@@ -155,115 +279,20 @@ body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none
 .sl-fill{position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
 .sl-thumb{position:absolute;left:0%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 0 12px var(--glow);pointer-events:none}
 
-/* Transport Controls */
-.jog-row{display:flex;align-items:center;justify-content:center;gap:14px;z-index:6}
-.side-ctl{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--mut);display:grid;place-items:center;cursor:pointer}
+/* Strictly Centered Symmetric Audio Transport Controls */
+.jog-grid{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  width:100%;max-width:340px;z-index:6;margin:2px auto 0
+}
+.jog-left{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-right:14px}
+.jog-right{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding-left:14px}
+
+.side-ctl{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--mut);display:grid;place-items:center;cursor:pointer}
 .side-ctl.on{color:#fff;background:var(--ac);border-color:transparent}
-.mid-ctl{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+.mid-ctl{width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);display:grid;place-items:center;cursor:pointer}
 .mid-ctl:active,.side-ctl:active{transform:scale(.9)}
-.play-core{width:60px;height:60px;border-radius:50%;background:var(--ac);color:#060914;border:0;display:grid;place-items:center;box-shadow:0 0 26px var(--glow);cursor:pointer;transition:transform .14s}
+.play-core{width:62px;height:62px;border-radius:50%;background:var(--ac);color:#060914;border:0;display:grid;place-items:center;box-shadow:0 0 26px var(--glow);cursor:pointer;transition:transform .14s}
 .play-core:active{transform:scale(.92)}
-
-/* ========== FULLSCREEN MX-PLAYER STYLE VIDEO THEATRE ========== */
-#videoTheatre{
-  display:none;position:fixed;inset:0;width:100vw;height:100dvh;
-  background:#000;z-index:80;overflow:hidden;touch-action:none
-}
-#videoTheatre.active{display:block}
-
-/* Landscape Rotation Mode for Mobile Cinema */
-#videoTheatre.landscape-mode{
-  width:100dvh;height:100vw;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%) rotate(90deg);
-}
-
-#v{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain;background:#000;transition:object-fit .2s,transform .2s
-}
-#v.crop-fill{object-fit:cover}
-#v.crop-zoom{object-fit:cover;transform:scale(1.25)}
-#v.crop-stretch{object-fit:fill}
-
-/* Swipe Seek OSD Indicator (MX Player Style) */
-#vidSwipeHud{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.22);
-  color:#fff;padding:12px 22px;border-radius:16px;text-align:center;
-  font-size:18px;font-weight:800;letter-spacing:.4px;z-index:92;
-  opacity:0;pointer-events:none;transition:opacity .15s;backdrop-filter:blur(12px)
-}
-#vidSwipeHud small{display:block;font-size:11.5px;color:#a3e635;margin-top:3px;font-weight:600}
-
-/* Top & Bottom Video HUD Overlays */
-.vid-hud-top,.vid-hud-bot{
-  position:absolute;left:0;right:0;z-index:90;
-  transition:opacity .25s ease,transform .25s ease
-}
-.vid-hud-top{
-  top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:calc(14px + env(safe-area-inset-top)) 16px 18px;
-  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,transparent 100%)
-}
-.vid-hud-bot{
-  bottom:0;display:flex;flex-direction:column;gap:10px;
-  padding:22px 16px calc(16px + env(safe-area-inset-bottom));
-  background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,transparent 100%)
-}
-#videoTheatre.hud-hidden .vid-hud-top{opacity:0;pointer-events:none;transform:translateY(-16px)}
-#videoTheatre.hud-hidden .vid-hud-bot{opacity:0;pointer-events:none;transform:translateY(16px)}
-
-.vh-title{flex:1;min-width:0;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vh-pill{
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  color:#fff;padding:6px 10px;border-radius:12px;font-size:11px;font-weight:700;
-  cursor:pointer;backdrop-filter:blur(10px);white-space:nowrap
-}
-.vh-pill:active{transform:scale(.92)}
-.vh-close{background:rgba(225,29,72,.85);border-color:transparent}
-
-.vid-time-row{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;font-weight:700;color:#e2e8f0;font-variant-numeric:tabular-nums
-}
-.vid-seek-track{position:relative;width:100%;height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}
-.vid-controls-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.vid-main-btns{display:flex;align-items:center;gap:14px}
-.vc-btn{
-  width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:800;
-  display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)
-}
-.vc-play{width:50px;height:50px;background:#fff;color:#000;border:0}
-
-/* Right-Side Blurred Video-Only Drawer (While Video Keeps Playing) */
-#vidSideDrawer{
-  position:absolute;top:0;right:0;bottom:0;width:255px;max-width:75%;
-  background:rgba(10,14,24,.72);
-  backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  border-left:1px solid rgba(255,255,255,.18);
-  z-index:95;display:flex;flex-direction:column;
-  padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
-  transform:translateX(105%);transition:transform .28s var(--e)
-}
-#vidSideDrawer.open{transform:translateX(0)}
-.vsd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800;color:#fff}
-.vsd-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.vsd-item{
-  display:flex;align-items:center;gap:9px;padding:7px;border-radius:12px;
-  background:rgba(255,255,255,.08);border:1px solid transparent;cursor:pointer
-}
-.vsd-item.cur{border-color:#a3e635;background:rgba(163,230,53,.2)}
-/* Compact Landscape Thumbnail inside Right Video Drawer */
-.vsd-thumb{
-  width:68px;height:40px;border-radius:7px;overflow:hidden;flex:none;position:relative;
-  background:#111;border:1px solid rgba(255,255,255,.18)
-}
-.vsd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vsd-info{flex:1;min-width:0}
-.vsd-t{font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vsd-s{font-size:10px;color:rgba(255,255,255,.65);margin-top:2px}
 
 .ff-toast{position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 
@@ -359,7 +388,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 <div id="wp"></div>
 <div id="customWpLayer"></div>
 <canvas id="vz"></canvas>
-<div class="ff-toast" id="ffToast">⏩ Fast Forward</div>
+<div class="ff-toast" id="ffToast">Fast Forward</div>
 
 <div id="app">
   <div class="topbar">
@@ -369,7 +398,70 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     </div>
   </div>
 
-  <!-- VIEW 1: NOW PLAYING -->
+  <!-- INLINE BOT VIDEO BOX (PLAYS INSIDE MINI APP FIRST, EXPANDS ON FULLSCREEN TAP) -->
+  <div id="inlineVideoSlot">
+    <div id="videoTheatre">
+      <video id="v" playsinline></video>
+
+      <!-- Horizontal Swipe-to-Seek OSD -->
+      <div id="vidSwipeHud">
+        <span id="vidSwipeTarget">00:00</span>
+        <small id="vidSwipeDelta">+00:00</small>
+      </div>
+
+      <!-- Top Video HUD (Zero Emojis - Crisp Vector Icons) -->
+      <div class="vid-hud-top" id="vidHudTop">
+        <div class="vh-title" id="vidTitle">Video</div>
+        <span class="vh-icon-btn" id="vidBufPill">0%</span>
+        <button class="vh-icon-btn" id="vidNativeBtn" title="iPhone Native Player"></button>
+        <button class="vh-icon-btn" id="vidRotateBtn" title="Landscape / Portrait"></button>
+        <button class="vh-icon-btn" id="vidCropBtn" title="Crop / Aspect"></button>
+        <button class="vh-icon-btn" id="vidFullBtn" title="Fullscreen"></button>
+        <button class="vh-icon-btn" id="vidListToggleBtn" title="Video List"></button>
+        <button class="vh-icon-btn vh-close" id="vidCloseBtn" title="Close Video"></button>
+      </div>
+
+      <!-- Right-Side Blurred Video-Only Drawer -->
+      <div id="vidSideDrawer">
+        <div class="vsd-head">
+          <span>Videos (<span id="vidCountBadge">0</span>)</span>
+          <button class="vh-icon-btn" id="vidDrawerCloseBtn">✕</button>
+        </div>
+        <div class="vsd-list" id="vidSideList"></div>
+      </div>
+
+      <!-- Bottom Video HUD (Strictly Centered Transport) -->
+      <div class="vid-hud-bot" id="vidHudBot">
+        <div class="vid-time-row">
+          <span id="vtElapsed">00:00</span>
+          <span id="vtRemain">-00:00</span>
+        </div>
+        <div class="vid-seek-track" id="vidSeekTrack">
+          <div class="sl-rail">
+            <div class="sl-buf" id="vSlBuf"></div>
+            <div class="sl-fill" id="vSlFill"></div>
+          </div>
+          <div class="sl-thumb" id="vSlThumb"></div>
+        </div>
+        <div class="vid-controls-grid">
+          <div class="vid-left-tools">
+            <button class="vh-icon-btn" id="vidDlBtn" title="Download Offline"></button>
+            <button class="vh-icon-btn" id="vidShareBtn" title="Share"></button>
+          </div>
+          <div class="vid-center-transport">
+            <button class="vc-btn" id="vPrevBtn" title="Previous"></button>
+            <button class="vc-btn" id="vBack10Btn" title="-10s"></button>
+            <button class="vc-btn vc-play" id="vPlayBtn" title="Play / Pause"></button>
+            <button class="vc-btn" id="vFwd10Btn" title="+10s"></button>
+            <button class="vc-btn" id="vNextBtn" title="Next"></button>
+          </div>
+          <div class="vid-right-tools"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: NOW PLAYING (AUDIO STUDIO) -->
   <div id="nowView">
     <div class="hero-zone">
       <div class="art-stack">
@@ -401,13 +493,17 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
         </div>
       </div>
 
-      <div class="jog-row">
-        <button class="side-ctl" id="shufBtn" title="Shuffle"></button>
-        <button class="mid-ctl" id="prevBtn" title="Tap: Prev | Hold: Rewind"></button>
+      <!-- Strictly Centered Audio Controls (Play/Pause Dead-Center) -->
+      <div class="jog-grid">
+        <div class="jog-left">
+          <button class="side-ctl" id="shufBtn" title="Shuffle"></button>
+          <button class="mid-ctl" id="prevBtn" title="Tap: Prev | Hold: Rewind"></button>
+        </div>
         <button class="play-core" id="ppBtn" title="Play / Pause"></button>
-        <button class="mid-ctl" id="nextBtn" title="Tap: Next | Hold: Fast Forward"></button>
-        <button class="side-ctl" id="heartBtn" title="Favourite Track"></button>
-        <button class="side-ctl" id="shareAudioBtn" title="Share Track"></button>
+        <div class="jog-right">
+          <button class="mid-ctl" id="nextBtn" title="Tap: Next | Hold: Fast Forward"></button>
+          <button class="side-ctl" id="heartBtn" title="Favourite Track"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -416,16 +512,16 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   <div id="libView">
     <div class="search-pill-wrap">
       <input id="q" class="search-pill" type="search" placeholder="Search songs, movies, artists..." />
-      <button class="fchip on" id="syncLibBtn">↻ Sync</button>
+      <button class="fchip on" id="syncLibBtn">Sync</button>
       <label class="fchip" style="cursor:pointer">+ File<input id="ff" type="file" multiple accept="audio/*,video/*"></label>
     </div>
 
     <div class="filter-strip" id="filterStrip">
-      <button class="fchip on" data-k="tg">☁️ TG Cloud</button>
-      <button class="fchip" data-k="playlists">📁 Playlists</button>
-      <button class="fchip" data-k="fav">♥ Liked</button>
-      <button class="fchip" data-k="queue">☰ Queue (<span id="qcnt">0</span>)</button>
-      <button class="fchip" data-k="offline">📱 Offline</button>
+      <button class="fchip on" data-k="tg">TG Cloud</button>
+      <button class="fchip" data-k="playlists">Playlists</button>
+      <button class="fchip" data-k="fav">Liked</button>
+      <button class="fchip" data-k="queue">Queue (<span id="qcnt">0</span>)</button>
+      <button class="fchip" data-k="offline">Offline</button>
     </div>
 
     <div class="inline-input-row" id="newPlBar" style="display:none;padding:0 16px">
@@ -434,65 +530,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     </div>
 
     <ul id="list"></ul>
-  </div>
-</div>
-
-<!-- ========== FULLSCREEN MX-PLAYER STYLE VIDEO THEATRE ========== -->
-<div id="videoTheatre">
-  <video id="v" playsinline></video>
-
-  <!-- MX Player Horizontal Swipe-to-Seek OSD -->
-  <div id="vidSwipeHud">
-    <span id="vidSwipeTarget">00:00</span>
-    <small id="vidSwipeDelta">+00:00</small>
-  </div>
-
-  <!-- Top Video HUD -->
-  <div class="vid-hud-top" id="vidHudTop">
-    <div class="vh-title" id="vidTitle">Movie Title</div>
-    <span class="vh-pill" id="vidBufPill">Loaded 0%</span>
-    <button class="vh-pill" id="vidRotateBtn" title="Portrait / Landscape">🔄 Portrait</button>
-    <button class="vh-pill" id="vidCropBtn" title="Crop / Aspect Ratio">⛶ Fit</button>
-    <button class="vh-pill" id="vidListToggleBtn" title="Video List">🎬 Videos</button>
-    <button class="vh-pill vh-close" id="vidCloseBtn" title="Close Video">✕</button>
-  </div>
-
-  <!-- Right-Side Blurred Video-Only Drawer (While Video Keeps Playing) -->
-  <div id="vidSideDrawer">
-    <div class="vsd-head">
-      <span>🎬 Videos (<span id="vidCountBadge">0</span>)</span>
-      <button class="vh-pill" id="vidDrawerCloseBtn">✕</button>
-    </div>
-    <div class="vsd-list" id="vidSideList"></div>
-  </div>
-
-  <!-- Bottom Video HUD -->
-  <div class="vid-hud-bot" id="vidHudBot">
-    <div class="vid-time-row">
-      <span id="vtElapsed">00:00</span>
-      <span id="vtRemain">-00:00 left</span>
-    </div>
-    <div class="vid-seek-track" id="vidSeekTrack">
-      <div class="sl-rail">
-        <div class="sl-buf" id="vSlBuf"></div>
-        <div class="sl-fill" id="vSlFill"></div>
-      </div>
-      <div class="sl-thumb" id="vSlThumb"></div>
-    </div>
-    <div class="vid-controls-row">
-      <div style="display:flex;gap:6px">
-        <button class="vh-pill" id="vidDlBtn">⬇ Save</button>
-        <button class="vh-pill" id="vidShareBtn">🔗 Share</button>
-      </div>
-      <div class="vid-main-btns">
-        <button class="vc-btn" id="vPrevBtn">⏮</button>
-        <button class="vc-btn" id="vBack10Btn">-10s</button>
-        <button class="vc-btn vc-play" id="vPlayBtn">▶</button>
-        <button class="vc-btn" id="vFwd10Btn">+10s</button>
-        <button class="vc-btn" id="vNextBtn">⏭</button>
-      </div>
-      <div style="width:42px"></div>
-    </div>
   </div>
 </div>
 
@@ -515,9 +552,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   <div class="sheet">
     <div class="sh-head"><b id="actTrackTitle">Track Options</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-      <button class="fchip on" id="actAddQueueBtn">☰ Add to Up Next Queue</button>
-      <button class="fchip" id="actSaveOfflineBtn">📱 Save Offline</button>
-      <button class="fchip" id="actShareBtn">🔗 Share</button>
+      <button class="fchip on" id="actAddQueueBtn">Add to Queue</button>
+      <button class="fchip" id="actSaveOfflineBtn">Save Offline</button>
+      <button class="fchip" id="actShareBtn">Share Link</button>
     </div>
     <div class="sec-lbl">ADD TO PLAYLIST</div>
     <div id="actPlaylistChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
@@ -534,30 +571,30 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     <div class="sh-head"><b>3D Sphere &amp; 220 Visualizers</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
       <button class="fchip on" id="vzOnBtn">Viz: ON</button>
-      <button class="fchip" id="vzHideArtBtn">Pure Viz (Hide Art)</button>
+      <button class="fchip" id="vzHideArtBtn">Pure Viz</button>
       <button class="fchip" id="vzFullBtn">Fullscreen Viz</button>
-      <button class="fchip" id="vzFavCurBtn">♥ Fav</button>
-      <button class="fchip" id="vzFavOnlyBtn">★ Saved (<span id="favVizCnt">0</span>)</button>
+      <button class="fchip" id="vzFavCurBtn">Fav Style</button>
+      <button class="fchip" id="vzFavOnlyBtn">Saved (<span id="favVizCnt">0</span>)</button>
     </div>
 
     <div class="filter-strip" id="freqTargetStrip" style="padding:0 0 6px">
       <button class="fchip on" data-ft="all">All Frequencies</button>
-      <button class="fchip" data-ft="bass">Sub-Bass Only</button>
-      <button class="fchip" data-ft="mid">Vocals / Mid Only</button>
-      <button class="fchip" data-ft="high">Treble / Hi-Hat</button>
+      <button class="fchip" data-ft="bass">Sub-Bass</button>
+      <button class="fchip" data-ft="mid">Vocals / Mid</button>
+      <button class="fchip" data-ft="high">Treble / High</button>
     </div>
 
-    <div class="row-ctl"><span>🔥 Bass Size Scale</span><input class="set-sl" id="bassSens" type="range" min="0" max="300" value="150"><span id="bassSensV">1.5x</span></div>
-    <div class="row-ctl"><span>🎤 Mid Spin Speed</span><input class="set-sl" id="midSens" type="range" min="0" max="300" value="140"><span id="midSensV">1.4x</span></div>
-    <div class="row-ctl"><span>✨ High Dot Surge</span><input class="set-sl" id="highSens" type="range" min="0" max="300" value="150"><span id="highSensV">1.5x</span></div>
-    <div class="row-ctl"><span>⚪ Max Dot Count</span><input class="set-sl" id="dotDensity" type="range" min="250" max="1000" value="720"><span id="dotDensityV">720</span></div>
+    <div class="row-ctl"><span>Bass Size Scale</span><input class="set-sl" id="bassSens" type="range" min="0" max="300" value="150"><span id="bassSensV">1.5x</span></div>
+    <div class="row-ctl"><span>Mid Spin Speed</span><input class="set-sl" id="midSens" type="range" min="0" max="300" value="140"><span id="midSensV">1.4x</span></div>
+    <div class="row-ctl"><span>High Dot Surge</span><input class="set-sl" id="highSens" type="range" min="0" max="300" value="150"><span id="highSensV">1.5x</span></div>
+    <div class="row-ctl"><span>Max Dot Count</span><input class="set-sl" id="dotDensity" type="range" min="250" max="1000" value="720"><span id="dotDensityV">720</span></div>
 
     <div class="filter-strip" id="vizCatStrip" style="padding:6px 0"></div>
     <div class="vgrid" id="vgrid"></div>
   </div>
 </div>
 
-<!-- MENU 4: PRO DSP STUDIO & LIVE FREQUENCY CURVE EQUALIZER -->
+<!-- MENU 4: PRO DSP STUDIO -->
 <div class="drawer-bg" id="dspDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>Pro DSP Equalizer &amp; Mastering</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
@@ -572,75 +609,75 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
       <button class="fchip on" id="eqOnBtn">EQ: ON</button>
-      <button class="fchip" id="compBtn">🎛 Studio Limiter</button>
-      <button class="fchip" id="fx8dBtn">🎧 8D Auto-Pan</button>
-      <button class="fchip" id="fxBassBtn">🔥 Sub-Bass+</button>
-      <button class="fchip" id="fx3dBtn">🌌 3D Reverb</button>
-      <button class="fchip" id="spdBtn">⚡ 1.0x</button>
-      <button class="fchip" id="abBtn">🔁 A-B</button>
-      <button class="fchip" id="repBtn">🔂 Repeat</button>
+      <button class="fchip" id="compBtn">Limiter</button>
+      <button class="fchip" id="fx8dBtn">8D Auto-Pan</button>
+      <button class="fchip" id="fxBassBtn">Sub-Bass+</button>
+      <button class="fchip" id="fx3dBtn">3D Reverb</button>
+      <button class="fchip" id="spdBtn">1.0x</button>
+      <button class="fchip" id="abBtn">A-B Loop</button>
+      <button class="fchip" id="repBtn">Repeat</button>
     </div>
 
-    <div class="row-ctl"><span>🔊 Preamp Gain</span><input class="set-sl" id="volSlider" type="range" min="0" max="150" value="100"><span id="volPct">100%</span></div>
-    <div class="row-ctl"><span>↔️ Stereo Width</span><input class="set-sl" id="stereoWidth" type="range" min="0" max="200" value="100"><span id="stereoWidthV">100%</span></div>
+    <div class="row-ctl"><span>Preamp Gain</span><input class="set-sl" id="volSlider" type="range" min="0" max="150" value="100"><span id="volPct">100%</span></div>
+    <div class="row-ctl"><span>Stereo Width</span><input class="set-sl" id="stereoWidth" type="range" min="0" max="200" value="100"><span id="stereoWidthV">100%</span></div>
 
     <div class="filter-strip" id="eqPresets" style="padding:4px 0"></div>
     <div class="eq-cols" id="eqCols"></div>
   </div>
 </div>
 
-<!-- MENU 5: 11 SKINS, 3-WORD TITLE STUDIO & WALLPAPER STUDIO -->
+<!-- MENU 5: 11 SKINS, TITLE STUDIO & WALLPAPER STUDIO -->
 <div class="drawer-bg" id="skinDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>Themes, Title &amp; Wallpaper Studio</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">
       <span class="sec-lbl" style="margin:0">3-Word Banner Title Studio</span>
-      <button class="fchip on" id="toggleHeroTitleBtn">👁 Title: ON</button>
+      <button class="fchip on" id="toggleHeroTitleBtn">Title: ON</button>
     </div>
     <div class="filter-strip" id="heroFontStrip" style="padding:4px 0">
-      <button class="fchip on" data-hf="'Caveat',cursive" onclick="setHeroFont(this)">✍️ Cursive</button>
-      <button class="fchip" data-hf="'Syne',sans-serif" onclick="setHeroFont(this)">🔥 Bold</button>
-      <button class="fchip" data-hf="'Cinzel',serif" onclick="setHeroFont(this)">👑 Serif</button>
-      <button class="fchip" data-hf="'Orbitron',sans-serif" onclick="setHeroFont(this)">🚀 Sci-Fi</button>
+      <button class="fchip on" data-hf="'Caveat',cursive" onclick="setHeroFont(this)">Cursive</button>
+      <button class="fchip" data-hf="'Syne',sans-serif" onclick="setHeroFont(this)">Bold</button>
+      <button class="fchip" data-hf="'Cinzel',serif" onclick="setHeroFont(this)">Serif</button>
+      <button class="fchip" data-hf="'Orbitron',sans-serif" onclick="setHeroFont(this)">Sci-Fi</button>
     </div>
     <div class="filter-strip" id="heroColorStrip" style="padding:2px 0 6px">
-      <button class="fchip on" data-hc="#eaffb0" data-hg="rgba(163,230,53,.8)" onclick="setHeroColor(this)">💚 Lime</button>
-      <button class="fchip" data-hc="#ffffff" data-hg="rgba(255,255,255,.7)" onclick="setHeroColor(this)">🤍 White</button>
-      <button class="fchip" data-hc="#ffd199" data-hg="rgba(255,140,56,.8)" onclick="setHeroColor(this)">🧡 Amber</button>
-      <button class="fchip" data-hc="#fbcfe8" data-hg="rgba(236,72,153,.8)" onclick="setHeroColor(this)">🩷 Rose</button>
-      <button class="fchip" data-hc="#bae6fd" data-hg="rgba(56,189,248,.8)" onclick="setHeroColor(this)">🩵 Cyan</button>
+      <button class="fchip on" data-hc="#eaffb0" data-hg="rgba(163,230,53,.8)" onclick="setHeroColor(this)">Lime</button>
+      <button class="fchip" data-hc="#ffffff" data-hg="rgba(255,255,255,.7)" onclick="setHeroColor(this)">White</button>
+      <button class="fchip" data-hc="#ffd199" data-hg="rgba(255,140,56,.8)" onclick="setHeroColor(this)">Amber</button>
+      <button class="fchip" data-hc="#fbcfe8" data-hg="rgba(236,72,153,.8)" onclick="setHeroColor(this)">Rose</button>
+      <button class="fchip" data-hc="#bae6fd" data-hg="rgba(56,189,248,.8)" onclick="setHeroColor(this)">Cyan</button>
     </div>
-    <div class="row-ctl"><span>🔤 Title Size</span><input class="set-sl" id="heroSizeSlider" type="range" min="22" max="68" value="44"><span id="heroSizeVal">44px</span></div>
-    <div class="row-ctl"><span>📐 Title Tilt Angle</span><input class="set-sl" id="heroTiltSlider" type="range" min="-25" max="25" value="-5"><span id="heroTiltVal">-5°</span></div>
+    <div class="row-ctl"><span>Title Size</span><input class="set-sl" id="heroSizeSlider" type="range" min="22" max="68" value="44"><span id="heroSizeVal">44px</span></div>
+    <div class="row-ctl"><span>Title Tilt</span><input class="set-sl" id="heroTiltSlider" type="range" min="-25" max="25" value="-5"><span id="heroTiltVal">-5°</span></div>
 
-    <div class="sec-lbl">Wallpaper Studio (Blur • Opacity • Bright/Dark)</div>
+    <div class="sec-lbl">Wallpaper Studio</div>
     <div style="display:flex;gap:8px;margin-bottom:8px">
-      <label class="fchip on" style="cursor:pointer;flex:1;text-align:center">🖼 Upload Wallpaper<input id="wpFile" type="file" accept="image/*"></label>
-      <label class="fchip" style="cursor:pointer;flex:1;text-align:center">💿 Cover Art<input id="artFile" type="file" accept="image/*"></label>
-      <button class="fchip" onclick="clearWallpaper()">↺ Reset</button>
+      <label class="fchip on" style="cursor:pointer;flex:1;text-align:center">Wallpaper<input id="wpFile" type="file" accept="image/*"></label>
+      <label class="fchip" style="cursor:pointer;flex:1;text-align:center">Cover Art<input id="artFile" type="file" accept="image/*"></label>
+      <button class="fchip" onclick="clearWallpaper()">Reset</button>
     </div>
-    <div class="row-ctl"><span>💧 Wallpaper Blur</span><input class="set-sl" id="wpBlurSlider" type="range" min="0" max="28" value="0"><span id="wpBlurVal">0px</span></div>
-    <div class="row-ctl"><span>🌗 Opacity</span><input class="set-sl" id="wpOpSlider" type="range" min="10" max="100" value="100"><span id="wpOpVal">100%</span></div>
-    <div class="row-ctl"><span>☀️ Bright / Dark</span><input class="set-sl" id="wpBrightSlider" type="range" min="20" max="150" value="100"><span id="wpBrightVal">100%</span></div>
+    <div class="row-ctl"><span>Blur</span><input class="set-sl" id="wpBlurSlider" type="range" min="0" max="28" value="0"><span id="wpBlurVal">0px</span></div>
+    <div class="row-ctl"><span>Opacity</span><input class="set-sl" id="wpOpSlider" type="range" min="10" max="100" value="100"><span id="wpOpVal">100%</span></div>
+    <div class="row-ctl"><span>Brightness</span><input class="set-sl" id="wpBrightSlider" type="range" min="20" max="150" value="100"><span id="wpBrightVal">100%</span></div>
 
     <div class="sec-lbl">11 Interface Themes</div>
     <div class="skin-grid">
-      <button class="fchip on" data-sk="cyberlime" onclick="setSkin('cyberlime')">💚 Cyber Lime</button>
-      <button class="fchip" data-sk="glasscard" onclick="setSkin('glasscard')">🪟 Frosted Glass Card</button>
-      <button class="fchip" data-sk="amber" onclick="setSkin('amber')">🧡 Warm Amber</button>
-      <button class="fchip" data-sk="peach" onclick="setSkin('peach')">🌸 Blush Peach</button>
-      <button class="fchip" data-sk="frost" onclick="setSkin('frost')">❄️ Airy Frost</button>
-      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">🟠 Neumorphic</button>
-      <button class="fchip" data-sk="wheel" onclick="setSkin('wheel')">⚫ Click-Wheel</button>
-      <button class="fchip" data-sk="crimson" onclick="setSkin('crimson')">🔴 Crimson Dark</button>
-      <button class="fchip" data-sk="amplify" onclick="setSkin('amplify')">🟣 Amplify Violet</button>
-      <button class="fchip" data-sk="cream" onclick="setSkin('cream')">📘 Soft Cream</button>
-      <button class="fchip" data-sk="ember" onclick="setSkin('ember')">🔥 Crimson Ember</button>
+      <button class="fchip on" data-sk="cyberlime" onclick="setSkin('cyberlime')">Cyber Lime</button>
+      <button class="fchip" data-sk="glasscard" onclick="setSkin('glasscard')">Frosted Glass Card</button>
+      <button class="fchip" data-sk="amber" onclick="setSkin('amber')">Warm Amber</button>
+      <button class="fchip" data-sk="peach" onclick="setSkin('peach')">Blush Peach</button>
+      <button class="fchip" data-sk="frost" onclick="setSkin('frost')">Airy Frost</button>
+      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">Neumorphic</button>
+      <button class="fchip" data-sk="wheel" onclick="setSkin('wheel')">Click-Wheel</button>
+      <button class="fchip" data-sk="crimson" onclick="setSkin('crimson')">Crimson Dark</button>
+      <button class="fchip" data-sk="amplify" onclick="setSkin('amplify')">Amplify Violet</button>
+      <button class="fchip" data-sk="cream" onclick="setSkin('cream')">Soft Cream</button>
+      <button class="fchip" data-sk="ember" onclick="setSkin('ember')">Crimson Ember</button>
     </div>
 
     <div style="display:flex;gap:8px;margin-top:10px">
-      <button class="fchip on" style="flex:1" onclick="openExternalBrowser()">🌐 Open in Safari/Chrome</button>
+      <button class="fchip on" style="flex:1" onclick="openExternalBrowser()">Open in Safari / Chrome</button>
     </div>
   </div>
 </div>
@@ -650,15 +687,25 @@ const $=s=>document.querySelector(s),v=$('#v');
 const DEFAULT_SRV='https://personal-player-api.onrender.com';
 const DEFAULT_CH='-1005808978856';
 
+// Zero-Emoji Crisp Vector SVG Icons
 const P={
   play:'<path class="fl" d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/>',
   pause:'<rect class="fl" x="6.5" y="5" width="4" height="14" rx="1.5"/><rect class="fl" x="13.5" y="5" width="4" height="14" rx="1.5"/>',
   next:'<path class="fl" d="M6 6.5v11a.8.8 0 0 0 1.25.66l8-5.5a.8.8 0 0 0 0-1.32l-8-5.5A.8.8 0 0 0 6 6.5z"/><path d="M18 6v12"/>',
   prev:'<path class="fl" d="M18 6.5v11a.8.8 0 0 1-1.25.66l-8-5.5a.8.8 0 0 1 0-1.32l8-5.5A.8.8 0 0 1 18 6.5z"/><path d="M6 6v12"/>',
+  back10:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  fwd10:'<path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   shuf:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
   heartF:'<path class="fl" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
   share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+  dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  fs:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  min:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+  rotate:'<path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.36-2.64L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.36 2.64L21 8"/><path d="M21 3v5h-5"/>',
+  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  native:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
   music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   viz:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
@@ -668,8 +715,19 @@ const P={
 };
 const I=k=>'<svg viewBox="0 0 24 24">'+P[k]+'</svg>';
 
+// Inject Clean Vector Icons
 $('#ppBtn').innerHTML=I('play');$('#prevBtn').innerHTML=I('prev');$('#nextBtn').innerHTML=I('next');
-$('#shufBtn').innerHTML=I('shuf');$('#heartBtn').innerHTML=I('heart');$('#shareAudioBtn').innerHTML=I('share');
+$('#shufBtn').innerHTML=I('shuf');$('#heartBtn').innerHTML=I('heart');
+$('#vPlayBtn').innerHTML=I('play');$('#vPrevBtn').innerHTML=I('prev');$('#vNextBtn').innerHTML=I('next');
+$('#vBack10Btn').innerHTML=I('back10');$('#vFwd10Btn').innerHTML=I('fwd10');
+$('#vidDlBtn').innerHTML=I('dl');$('#vidShareBtn').innerHTML=I('share');
+$('#vidNativeBtn').innerHTML=I('native')+'<span>iOS</span>';
+$('#vidRotateBtn').innerHTML=I('rotate')+'<span>Portrait</span>';
+$('#vidCropBtn').innerHTML=I('crop')+'<span>Fit</span>';
+$('#vidFullBtn').innerHTML=I('fs');
+$('#vidListToggleBtn').innerHTML=I('list');
+$('#vidCloseBtn').innerHTML=I('x');
+
 $('#navPlayer').innerHTML=I('music')+'<span>Player</span>';
 $('#navLibrary').innerHTML=I('list')+'<span>Library</span>';
 $('#navViz').innerHTML=I('viz')+'<span>Visualizer</span>';
@@ -744,9 +802,8 @@ async function shareMediaItem(it){
   if(!it)return;
   const shareData={title:it.name,text:'Streaming via CloudStream Pro: '+it.name,url:it.remote?it.streamUrl:window.location.href};
   if(navigator.share){try{await navigator.share(shareData)}catch{}}
-  else if(navigator.clipboard){await navigator.clipboard.writeText(shareData.url);alert('Stream link copied to clipboard!')}
+  else if(navigator.clipboard){await navigator.clipboard.writeText(shareData.url);alert('Stream link copied!')}
 }
-$('#shareAudioBtn').onclick=()=>shareMediaItem(curItemObj);
 
 // Zero-Lag Audio Seek Bar
 const seekTrack=$('#seekTrack');
@@ -781,45 +838,69 @@ const commitSeek=()=>{
 seekTrack.addEventListener('pointerup',commitSeek);
 seekTrack.addEventListener('pointercancel',commitSeek);
 
-// ========== FULLSCREEN MX-PLAYER STYLE VIDEO THEATRE ENGINE ==========
+// ========== INLINE BOT VIDEO BOX + FULLSCREEN LANDSCAPE + NATIVE iOS PLAYER ==========
+const inlineSlot=$('#inlineVideoSlot');
 const theatre=$('#videoTheatre');
-let isLandscape=false,cropIdx=0,vidHudTimer=null;
-const CROP_MODES=[{cls:'',label:'⛶ Fit'},{cls:'crop-fill',label:'⛶ Fill'},{cls:'crop-zoom',label:'⛶ 1.25x'},{cls:'crop-stretch',label:'⛶ Stretch'}];
+let isVidFullscreen=false,isLandscape=false,cropIdx=0;
+const CROP_MODES=[{cls:'',label:'Fit'},{cls:'crop-fill',label:'Fill'},{cls:'crop-zoom',label:'1.25x'},{cls:'crop-stretch',label:'Stretch'}];
 
-function openVideoTheatre(it){
-  theatre.classList.add('active');
+function openInlineVideo(it){
+  inlineSlot.classList.add('active');
   theatre.classList.remove('hud-hidden');
   $('#vidTitle').textContent=it.name.split('—')[0].trim();
   renderVideoSideList();
-  resetVidHudAutoHide();
 }
 
 function closeVideoTheatre(){
   v.pause();
-  theatre.classList.remove('active','landscape-mode');
-  isLandscape=false;
-  $('#vidRotateBtn').textContent='🔄 Portrait';
+  inlineSlot.classList.remove('active');
+  theatre.classList.remove('is-fullscreen','landscape-mode','hud-hidden');
+  isVidFullscreen=false;isLandscape=false;
+  $('#vidFullBtn').innerHTML=I('fs');
+  $('#vidRotateBtn').innerHTML=I('rotate')+'<span>Portrait</span>';
   $('#vidSideDrawer').classList.remove('open');
 }
-$('#vidCloseBtn').onclick=closeVideoTheatre;
+$('#vidCloseBtn').onclick=e=>{e.stopPropagation();closeVideoTheatre()};
 
-function resetVidHudAutoHide(){
-  clearTimeout(vidHudTimer);
-  theatre.classList.remove('hud-hidden');
-  vidHudTimer=setTimeout(()=>{
-    if(!v.paused && !$('#vidSideDrawer').classList.contains('open')){
-      theatre.classList.add('hud-hidden');
-    }
-  },4000);
-}
+// Toggle Fullscreen & Automatic Landscape Orientation Option
+$('#vidFullBtn').onclick=e=>{
+  e.stopPropagation();
+  isVidFullscreen=!isVidFullscreen;
+  theatre.classList.toggle('is-fullscreen',isVidFullscreen);
+  $('#vidFullBtn').innerHTML=I(isVidFullscreen?'min':'fs');
+  if(isVidFullscreen){
+    // Automatically enter Landscape when Fullscreen is tapped
+    isLandscape=true;
+    theatre.classList.add('landscape-mode');
+    $('#vidRotateBtn').innerHTML=I('rotate')+'<span>Landscape</span>';
+  }else{
+    isLandscape=false;
+    theatre.classList.remove('landscape-mode');
+    $('#vidRotateBtn').innerHTML=I('rotate')+'<span>Portrait</span>';
+  }
+};
 
-// Portrait / Landscape Rotation Toggle
+// Switch Between Portrait & Landscape Manually in Fullscreen
 $('#vidRotateBtn').onclick=e=>{
   e.stopPropagation();
+  if(!isVidFullscreen){
+    isVidFullscreen=true;
+    theatre.classList.add('is-fullscreen');
+    $('#vidFullBtn').innerHTML=I('min');
+  }
   isLandscape=!isLandscape;
   theatre.classList.toggle('landscape-mode',isLandscape);
-  $('#vidRotateBtn').textContent=isLandscape?'🔄 Landscape':'🔄 Portrait';
-  resetVidHudAutoHide();
+  $('#vidRotateBtn').innerHTML=I('rotate')+(isLandscape?'<span>Landscape</span>':'<span>Portrait</span>');
+};
+
+// Launch iPhone Default Native Player (Supports iOS PiP, AirPlay & Native Landscape)
+$('#vidNativeBtn').onclick=e=>{
+  e.stopPropagation();
+  if(typeof v.webkitEnterFullscreen==='function'){
+    try{v.webkitEnterFullscreen()}catch{}
+  }else if(typeof v.requestFullscreen==='function'){
+    try{v.requestFullscreen()}catch{}
+  }
 };
 
 // Crop / Aspect Ratio Toggle
@@ -827,8 +908,7 @@ $('#vidCropBtn').onclick=e=>{
   e.stopPropagation();
   cropIdx=(cropIdx+1)%CROP_MODES.length;
   v.className=CROP_MODES[cropIdx].cls;
-  $('#vidCropBtn').textContent=CROP_MODES[cropIdx].label;
-  resetVidHudAutoHide();
+  $('#vidCropBtn').innerHTML=I('crop')+'<span>'+CROP_MODES[cropIdx].label+'</span>';
 };
 
 // Right-Side Blurred Video-Only List Toggle
@@ -869,11 +949,11 @@ function renderVideoSideList(){
 }
 
 // Video Transport, ±10s Skip, Download & Share
-$('#vPlayBtn').onclick=e=>{e.stopPropagation();v.paused?v.play():v.pause();resetVidHudAutoHide()};
-$('#vBack10Btn').onclick=e=>{e.stopPropagation();if(v.duration)v.currentTime=Math.max(0,v.currentTime-10);resetVidHudAutoHide()};
-$('#vFwd10Btn').onclick=e=>{e.stopPropagation();if(v.duration)v.currentTime=Math.min(v.duration,v.currentTime+10);resetVidHudAutoHide()};
-$('#vPrevBtn').onclick=e=>{e.stopPropagation();step(-1);resetVidHudAutoHide()};
-$('#vNextBtn').onclick=e=>{e.stopPropagation();step(1);resetVidHudAutoHide()};
+$('#vPlayBtn').onclick=e=>{e.stopPropagation();v.paused?v.play():v.pause()};
+$('#vBack10Btn').onclick=e=>{e.stopPropagation();if(v.duration)v.currentTime=Math.max(0,v.currentTime-10)};
+$('#vFwd10Btn').onclick=e=>{e.stopPropagation();if(v.duration)v.currentTime=Math.min(v.duration,v.currentTime+10)};
+$('#vPrevBtn').onclick=e=>{e.stopPropagation();step(-1)};
+$('#vNextBtn').onclick=e=>{e.stopPropagation();step(1)};
 $('#vidDlBtn').onclick=e=>{e.stopPropagation();if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#vidShareBtn').onclick=e=>{e.stopPropagation();shareMediaItem(curItemObj)};
 
@@ -887,9 +967,9 @@ vidSeekTrack.addEventListener('pointermove',e=>{
   if(!isDraggingSeek)return;e.stopPropagation();
   pendingSeekPct=getClientPct(vidSeekTrack,e.clientX);renderSeekPosition(pendingSeekPct,bufPct);
 });
-vidSeekTrack.addEventListener('pointerup',e=>{e.stopPropagation();commitSeek();resetVidHudAutoHide()});
+vidSeekTrack.addEventListener('pointerup',e=>{e.stopPropagation();commitSeek()});
 
-// MX Player Horizontal Swipe-to-Seek Gesture on Video Screen
+// Horizontal Swipe-to-Seek + Tap-Only Show/Hide Controls (Never Auto-Closes!)
 let vSwipeStartX=0,vSwipeStartY=0,vSwipeStartTime=0,vSwiping=false;
 theatre.addEventListener('pointerdown',e=>{
   if(e.target.closest('.vid-hud-top,.vid-hud-bot,#vidSideDrawer'))return;
@@ -901,7 +981,8 @@ theatre.addEventListener('pointermove',e=>{
   const dx=isLandscape?(e.clientY-vSwipeStartY):(e.clientX-vSwipeStartX);
   if(Math.abs(dx)>18){
     vSwiping=true;
-    const deltaSec=(dx/theatre.clientWidth)*90; // Full screen width = 90s scrub
+    const span=isLandscape?theatre.clientHeight:theatre.clientWidth;
+    const deltaSec=(dx/span)*90;
     const targetSec=Math.max(0,Math.min(v.duration,vSwipeStartTime+deltaSec));
     const sign=deltaSec>=0?'+':'-';
     $('#vidSwipeTarget').textContent=tm(targetSec);
@@ -917,8 +998,7 @@ theatre.addEventListener('pointerup',e=>{
     $('#vidSwipeHud').style.opacity=0;
   }else if(!e.target.closest('.vid-hud-top,.vid-hud-bot,#vidSideDrawer')){
     if($('#vidSideDrawer').classList.contains('open'))$('#vidSideDrawer').classList.remove('open');
-    else if(theatre.classList.contains('hud-hidden'))resetVidHudAutoHide();
-    else theatre.classList.add('hud-hidden');
+    else theatre.classList.toggle('hud-hidden');
   }
   vSwipeStartX=0;vSwiping=false;
 });
@@ -930,7 +1010,7 @@ function bindHoldControl(btn,dir){
     didHold=false;
     holdTimer=setTimeout(()=>{
       didHold=true;
-      const toast=$('#ffToast');toast.textContent=dir>0?'⏩ Fast Forwarding...':'⏪ Rewinding...';toast.style.opacity=1;
+      const toast=$('#ffToast');toast.textContent=dir>0?'Fast Forwarding...':'Rewinding...';toast.style.opacity=1;
       ffInterval=setInterval(()=>{if(v.duration&&isFinite(v.duration))v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+(dir*3)))},150);
     },380);
   };
@@ -966,7 +1046,7 @@ async function syncTelegram(silent=false){
     $('#loadStatus').textContent=remote.length+' FILES';
     renderList();
   }catch{if(!silent)$('#loadStatus').textContent='WAKING...'}
-  finally{$('#syncLibBtn').textContent='↻ Sync'}
+  finally{$('#syncLibBtn').textContent='Sync'}
 }
 $('#syncLibBtn').onclick=()=>syncTelegram(false);
 
@@ -1012,7 +1092,7 @@ function renderList(){
     bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px';
     names.forEach(pn=>{
       const b=document.createElement('button');b.className='fchip'+(activePl===pn?' on':'');
-      b.textContent='📁 '+pn+' ('+playlists[pn].length+')';
+      b.textContent=pn+' ('+playlists[pn].length+')';
       b.onclick=()=>{activePl=pn;renderList()};
       bar.appendChild(b);
     });
@@ -1095,12 +1175,12 @@ $('#quickPlCreateBtn').onclick=()=>{
 
 async function saveOffline(it){
   $('#loadStatus').textContent='SAVING...';
-  $('#vidBufPill').textContent='Downloading...';
+  $('#vidBufPill').textContent='Saving...';
   try{
     const r=await fetch(it.streamUrl);const b=await r.blob();
     await req(store('readwrite').put({id:it.id,name:it.name,size:b.size,kind:it.kind,blob:b}));
-    await loadOffline();$('#loadStatus').textContent='SAVED ✓';$('#vidBufPill').textContent='Saved ✓';
-  }catch{$('#loadStatus').textContent='ERROR';$('#vidBufPill').textContent='Failed'}
+    await loadOffline();$('#loadStatus').textContent='SAVED';$('#vidBufPill').textContent='Saved';
+  }catch{$('#loadStatus').textContent='ERROR';$('#vidBufPill').textContent='Error'}
 }
 
 $('#ff').onchange=async e=>{
@@ -1111,7 +1191,7 @@ $('#ff').onchange=async e=>{
   await loadOffline();activeTab='offline';renderList();
 };
 
-// Playback Engine (Routes Video to Fullscreen Theatre, Audio to Main Studio)
+// Playback Engine
 function play(it){
   initAudioDSP();
   if(ac&&ac.state==='suspended')ac.resume();
@@ -1144,7 +1224,7 @@ function play(it){
   },220);
 
   if(it.kind==='video'){
-    openVideoTheatre(it);
+    openInlineVideo(it);
   }else{
     closeVideoTheatre();
   }
@@ -1186,8 +1266,8 @@ $('#ppBtn').onclick=()=>{
   initAudioDSP();if(ac&&ac.state==='suspended')ac.resume();
   v.paused?v.play():v.pause();
 };
-v.onplay=()=>{$('#ppBtn').innerHTML=I('pause');$('#vPlayBtn').textContent='⏸'};
-v.onpause=()=>{$('#ppBtn').innerHTML=I('play');$('#vPlayBtn').textContent='▶'};
+v.onplay=()=>{$('#ppBtn').innerHTML=I('pause');$('#vPlayBtn').innerHTML=I('pause')};
+v.onpause=()=>{$('#ppBtn').innerHTML=I('play');$('#vPlayBtn').innerHTML=I('play')};
 v.onended=()=>repeat?(v.currentTime=0,v.play()):step(1);
 $('#shufBtn').onclick=()=>{shuffle=!shuffle;$('#shufBtn').classList.toggle('on',shuffle)};
 
@@ -1196,13 +1276,12 @@ function updateBuffer(){
   if(!v.duration||!isFinite(v.duration)||!v.buffered.length)return;
   const end=v.buffered.end(v.buffered.length-1);
   bufPct=Math.min(100,Math.round((end/v.duration)*100));
-  const txt=bufPct>=100?'LOADED 100%':`LOADED ${bufPct}%`;
-  $('#loadStatus').textContent=txt;
-  $('#vidBufPill').textContent=txt;
+  $('#loadStatus').textContent=bufPct>=100?'LOADED 100%':`LOADED ${bufPct}%`;
+  $('#vidBufPill').textContent=`${bufPct}%`;
 }
 v.addEventListener('progress',updateBuffer);
 v.addEventListener('loadeddata',updateBuffer);
-v.addEventListener('seeking',()=>{$('#loadStatus').textContent='SEEKING...';$('#vidBufPill').textContent='Seeking...'});
+v.addEventListener('seeking',()=>{$('#loadStatus').textContent='SEEKING...';$('#vidBufPill').textContent='...'});
 v.addEventListener('seeked',()=>updateBuffer());
 
 v.ontimeupdate=()=>{
@@ -1213,12 +1292,12 @@ v.ontimeupdate=()=>{
     $('#t1').textContent=tm(v.currentTime);
     $('#t2').textContent=tm(v.duration);
     $('#vtElapsed').textContent=tm(v.currentTime);
-    $('#vtRemain').textContent=`-${tm(rem)} left`;
+    $('#vtRemain').textContent=`-${tm(rem)}`;
     renderSeekPosition((v.currentTime/v.duration)*100,bufPct);
   }
 };
 
-// Pro DSP Equalizer + Studio Compressor
+// Pro DSP Equalizer
 const FREQS=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const PRESETS={
   Flat:[0,0,0,0,0,0,0,0,0,0],
@@ -1321,12 +1400,12 @@ $('#volSlider').oninput=e=>{
   if(gainNode)gainNode.gain.value=val/100;else v.volume=Math.min(1,val/100);
 };
 $('#stereoWidth').oninput=e=>{$('#stereoWidthV').textContent=e.target.value+'%'};
-$('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`⚡ ${SPDS[spdIdx]}x`};
+$('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`${SPDS[spdIdx]}x`};
 $('#repBtn').onclick=()=>{repeat=!repeat;$('#repBtn').classList.toggle('on',repeat)};
 $('#abBtn').onclick=()=>{
-  if(loopA===null){loopA=v.currentTime;$('#abBtn').textContent=`🔁 A:${tm(loopA)}`;$('#abBtn').classList.add('on')}
-  else if(loopB===null){loopB=Math.max(loopA+1,v.currentTime);$('#abBtn').textContent=`🔁 ${tm(loopA)}-${tm(loopB)}`}
-  else{loopA=null;loopB=null;$('#abBtn').textContent='🔁 A-B';$('#abBtn').classList.remove('on')}
+  if(loopA===null){loopA=v.currentTime;$('#abBtn').textContent=`A:${tm(loopA)}`;$('#abBtn').classList.add('on')}
+  else if(loopB===null){loopB=Math.max(loopA+1,v.currentTime);$('#abBtn').textContent=`${tm(loopA)}-${tm(loopB)}`}
+  else{loopA=null;loopB=null;$('#abBtn').textContent='A-B Loop';$('#abBtn').classList.remove('on')}
 };
 
 // Skins, 3-Word Title Studio & Wallpaper Studio
@@ -1359,7 +1438,7 @@ $('#toggleHeroTitleBtn').onclick=()=>{
   showHeroTitle=!showHeroTitle;
   $('#heroThreeWords').classList.toggle('hidden-title',!showHeroTitle);
   $('#toggleHeroTitleBtn').classList.toggle('on',showHeroTitle);
-  $('#toggleHeroTitleBtn').textContent=showHeroTitle?'👁 Title: ON':'🚫 Title: OFF';
+  $('#toggleHeroTitleBtn').textContent=showHeroTitle?'Title: ON':'Title: OFF';
   localStorage.setItem('show_hero_title',showHeroTitle?'1':'0');
 };
 $('#heroSizeSlider').oninput=e=>{
