@@ -108,35 +108,35 @@ body.video-active #app{opacity:0;pointer-events:none}
 .title-main{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac)}
 .title-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85vw}
 
-/* ========== APPLE MUSIC / iOS VIDEO PLAYER LAYOUT (SAFE-AREA PADDED FOR TG BOT HEADER) ========== */
+/* ========== APPLE MUSIC / iOS VIDEO PLAYER LAYOUT ========== */
 #videoTheatre{
   display:none;position:fixed;inset:0;width:100vw;height:100dvh;
   max-width:520px;margin:0 auto;
   background:var(--bg);color:var(--tx);
   z-index:85;flex-direction:column;justify-content:space-between;
-  /* Extra top clearance so Telegram Bot's top-left Close & top-right Minimize/Reload never block controls */
-  padding-top:calc(52px + env(safe-area-inset-top));
+  padding-top:calc(12px + env(safe-area-inset-top));
   padding-bottom:calc(16px + env(safe-area-inset-bottom));
   overflow:hidden
 }
 body.video-active #videoTheatre{display:flex}
 
-/* Top Bar: Collapse Left | PLAYING FROM Center | Video-Only Queue Right */
+/* Top Bar: Positioned right next to TG's top-left Close (padding-left: 88px) & top-right Minimize/Reload (padding-right: 92px) */
 .vp-top-bar{
   display:flex;align-items:center;justify-content:space-between;
-  padding:4px 16px 10px;flex:none;z-index:5
+  padding:2px 92px 10px 88px;flex:none;z-index:5;min-height:42px
 }
 .vp-icon-btn{
-  width:38px;height:38px;border-radius:50%;
+  width:34px;height:34px;border-radius:50%;flex:none;
   background:var(--card);border:1px solid var(--bd);
   color:var(--tx);display:grid;place-items:center;cursor:pointer
 }
+.vp-icon-btn svg{width:17px;height:17px}
 .vp-icon-btn:active{transform:scale(.9)}
-.vp-from-box{text-align:center;flex:1;min-width:0;padding:0 8px}
-.vp-from-lbl{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
-.vp-from-name{font-size:13px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.vp-from-box{text-align:center;flex:1;min-width:0;padding:0 6px}
+.vp-from-lbl{font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.vp-from-name{font-size:12.5px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-/* Wide Edge-to-Edge Video Box with Auto-Hiding Top-Right Fullscreen Icon & Double-Tap Seek */
+/* Wide Edge-to-Edge Video Box (Original Position) */
 .vp-stage{
   position:relative;width:100%;aspect-ratio:16/9;max-height:36dvh;
   background:#000;flex:none;overflow:hidden;touch-action:manipulation;
@@ -158,7 +158,7 @@ body.video-active #videoTheatre{display:flex}
 .vp-fs-corner.auto-hidden{opacity:0;pointer-events:none;transform:scale(.88)}
 .vp-fs-corner:active{transform:scale(.9)}
 
-/* Double-Tap -10s / +10s Visual Ripple Badge */
+/* Double-Tap -5s / +5s Visual Ripple Badge */
 .vp-dtap-badge{
   position:absolute;top:50%;transform:translateY(-50%);
   background:rgba(15,15,20,.82);border:1px solid rgba(255,255,255,.24);
@@ -173,25 +173,42 @@ body.video-active #videoTheatre{display:flex}
 /* Lower Control Body */
 .vp-body{
   flex:1;display:flex;flex-direction:column;justify-content:space-between;
-  padding:10px 20px 6px;min-height:0
+  padding:10px 20px 6px;min-height:0;position:relative
 }
 
-/* Seek Bar + Elapsed & Negative Remaining Time + Smart Buffer Pill */
-.vp-seek-wrap{width:100%}
-.vid-seek-track{position:relative;width:100%;height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+/* Seek Bar + Floating Mini Video Preview Thumbnail While Swiping */
+.vp-seek-wrap{width:100%;position:relative}
+.vid-seek-track{position:relative;width:100%;height:28px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+
+/* Live Mini Video Preview Box that follows finger during time-bar swipe */
+#scrubPreviewBox{
+  position:absolute;bottom:34px;left:0%;transform:translateX(-50%);
+  width:116px;height:66px;border-radius:10px;overflow:hidden;
+  background:#000;border:1.5px solid var(--ac);
+  box-shadow:0 8px 24px rgba(0,0,0,.78);
+  pointer-events:none;opacity:0;z-index:30;
+  transition:opacity .12s ease
+}
+#scrubPreviewBox.show{opacity:1}
+#scrubPreviewVid{width:100%;height:100%;object-fit:cover;display:block}
+#scrubPreviewTime{
+  position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,.78);color:#fff;
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;
+  font-variant-numeric:tabular-nums
+}
+
 .vp-seek-times{
   display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;
   color:var(--mut);font-variant-numeric:tabular-nums;margin-top:1px
 }
-/* Small Buffer Indicator directly below the time bar (Visible ONLY while buffering/loading) */
+/* Clean Borderless Buffer Text (Matches "PLAYING FROM" font style, zero background/border) */
 .vp-buf-status{
-  font-size:10px;font-weight:700;letter-spacing:.4px;
-  color:var(--ac);background:var(--card);border:1px solid var(--bd);
-  padding:1px 8px;border-radius:999px;
-  opacity:0;transform:translateY(-2px);pointer-events:none;
-  transition:opacity .2s ease,transform .2s ease
+  font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--mut);background:transparent;border:none;padding:0;
+  opacity:0;pointer-events:none;transition:opacity .2s ease
 }
-.vp-buf-status.show{opacity:1;transform:translateY(0)}
+.vp-buf-status.show{opacity:1}
 
 /* Title & Theme-Colored Heart Row */
 .vp-title-row{
@@ -212,23 +229,24 @@ body.video-active #videoTheatre{display:flex}
 }
 .vp-heart-btn svg{width:24px;height:24px}
 
-/* Theme-Styled Transport Controls: [-10s] [Prev] [Play] [Next] [+10s] (Next/Prev right beside Play) */
+/* Exact Transport Layout: [Shuffle] [-10s] [Prev] [Play/Pause] [Next] [+10s] [Repeat] */
 .vp-transport{
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  width:100%;max-width:380px;margin:2px auto
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:400px;margin:2px auto
 }
 .vp-ctl{
-  width:42px;height:42px;border-radius:50%;
+  width:36px;height:36px;border-radius:50%;
   background:var(--card);border:1px solid var(--bd);
   color:var(--tx);display:flex;align-items:center;justify-content:center;
   cursor:pointer;position:relative;flex:none
 }
-.vp-ctl.skip10{width:38px;height:38px}
+.vp-ctl.on{background:var(--ac);color:#050804;border-color:transparent}
+.vp-ctl svg{width:17px;height:17px}
 .vp-ctl.skip10 svg{width:19px;height:19px}
 .vp-ctl.skip10 span{position:absolute;font-size:7.5px;font-weight:900;margin-top:1px}
 .vp-ctl:active{transform:scale(.9)}
 .vp-play-main{
-  width:66px;height:66px;border-radius:50%;border:0;
+  width:64px;height:64px;border-radius:50%;border:0;
   background:var(--ac);color:#050804;
   box-shadow:0 0 26px var(--glow);
   display:grid;place-items:center;cursor:pointer;flex:none
@@ -246,7 +264,7 @@ body.video-active #videoTheatre{display:flex}
 .vp-vol-fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--ac)}
 .vp-vol-thumb{position:absolute;left:100%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2.5px solid var(--ac);box-shadow:0 0 10px var(--glow);pointer-events:none}
 
-/* Bottom Utility Row (+ Playlist, EQ, Video Queue, Download, Share — "iOS Player" text removed) */
+/* Bottom Utility Row (+ Playlist, DSP EQ, iOS Player, Videos, Save, Share) */
 .vp-util-row{
   display:flex;align-items:center;justify-content:space-around;
   padding-top:6px;border-top:1px solid var(--bd)
@@ -254,12 +272,12 @@ body.video-active #videoTheatre{display:flex}
 .vp-util-btn{
   background:none;border:0;color:var(--mut);
   display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-size:10px;font-weight:600;cursor:pointer;padding:4px 8px
+  font-size:9.5px;font-weight:600;cursor:pointer;padding:4px 4px
 }
-.vp-util-btn svg{width:20px;height:20px}
+.vp-util-btn svg{width:19px;height:19px}
 .vp-util-btn:active,.vp-util-btn.on{color:var(--ac)}
 
-/* Video-Only Queue Drawer (Centered Close Option so TG Top Buttons Never Block It) */
+/* Video-Only Queue Drawer (Centered Close Button) */
 #vidQueueDrawer{
   position:absolute;inset:0;background:var(--panel);z-index:96;
   display:flex;flex-direction:column;
@@ -329,7 +347,7 @@ body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none
 /* Seek Bar */
 .seek-box{width:100%;max-width:360px;z-index:6;padding:2px 0}
 .seek-times{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:5px;font-variant-numeric:tabular-nums}
-.load-badge{font-size:9.5px;padding:2px 8px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--ac);opacity:0;transition:opacity .2s}
+.load-badge{font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);background:transparent;border:none;padding:0;opacity:0;transition:opacity .2s}
 .load-badge.show{opacity:1}
 .slider-track{position:relative;width:100%;height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}
 .sl-rail{position:relative;width:100%;height:5px;border-radius:4px;background:rgba(128,128,128,.24);overflow:hidden;pointer-events:none}
@@ -352,7 +370,7 @@ body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none
 .play-core{width:62px;height:62px;border-radius:50%;background:var(--ac);color:#060914;border:0;display:grid;place-items:center;box-shadow:0 0 26px var(--glow);cursor:pointer;transition:transform .14s}
 .play-core:active{transform:scale(.92)}
 
-/* Separate Download & Share Row (Distinct from Bottom Navigation Bar) */
+/* Separate Download & Share Row */
 .audio-quick-actions{
   display:flex;align-items:center;justify-content:flex-end;gap:8px;
   width:100%;max-width:360px;margin-top:4px;z-index:6
@@ -464,9 +482,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 <canvas id="vz"></canvas>
 <div class="ff-toast" id="ffToast">Fast Forward</div>
 
-<!-- ========== APPLE MUSIC STYLE VIDEO PLAYER (THEME-STYLED, ZERO ADS) ========== -->
+<!-- ========== APPLE MUSIC STYLE VIDEO PLAYER ========== -->
 <div id="videoTheatre">
-  <!-- Top Header: Collapse Left | PLAYING FROM Center | Video-Only Queue Right -->
+  <!-- Top Header: Collapse right next to TG Close | PLAYING FROM | Video List right next to TG Minimize -->
   <div class="vp-top-bar">
     <button class="vp-icon-btn" id="vidCloseBtn" title="Back to Library"></button>
     <div class="vp-from-box">
@@ -476,18 +494,23 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     <button class="vp-icon-btn" id="vidQueueBtn" title="Video Queue"></button>
   </div>
 
-  <!-- Wide Edge-to-Edge Video Box with Auto-Hiding Fullscreen Icon (5s) & Double-Tap Seek -->
+  <!-- Wide Edge-to-Edge Video Box (Original Position) -->
   <div class="vp-stage" id="vpStage">
     <video id="v" playsinline preload="auto"></video>
     <button class="vp-fs-corner" id="vpFsCornerBtn" title="iPhone Default Fullscreen Player"></button>
-    <div class="vp-dtap-badge left" id="dtapLeftBadge">-10s</div>
-    <div class="vp-dtap-badge right" id="dtapRightBadge">+10s</div>
+    <div class="vp-dtap-badge left" id="dtapLeftBadge">-5s</div>
+    <div class="vp-dtap-badge right" id="dtapRightBadge">+5s</div>
   </div>
 
-  <!-- Theme-Styled Lower Control Deck (No Ads) -->
+  <!-- Theme-Styled Lower Control Deck -->
   <div class="vp-body">
-    <!-- Seek Bar + Smart Buffer Pill Directly Below Time Bar -->
+    <!-- Seek Bar + Floating Mini Video Preview Thumbnail While Swiping + Clean Borderless Buffer Text -->
     <div class="vp-seek-wrap">
+      <div id="scrubPreviewBox">
+        <video id="scrubPreviewVid" muted playsinline preload="metadata"></video>
+        <div id="scrubPreviewTime">0:00</div>
+      </div>
+
       <div class="vid-seek-track" id="vidSeekTrack">
         <div class="sl-rail">
           <div class="sl-buf" id="vSlBuf"></div>
@@ -497,7 +520,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       </div>
       <div class="vp-seek-times">
         <span id="vtElapsed">0:00</span>
-        <span class="vp-buf-status" id="vpBufStatus">Buffering 0%</span>
+        <span class="vp-buf-status" id="vpBufStatus">BUFFERING 0%</span>
         <span id="vtRemain">-0:00</span>
       </div>
     </div>
@@ -511,13 +534,15 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="vp-heart-btn" id="vpHeartBtn" title="Favourite Video"></button>
     </div>
 
-    <!-- Transport Controls: [-10s] [Prev] [Play] [Next] [+10s] (Next/Prev right beside Play) -->
+    <!-- Exact Transport Order: [Shuffle] [-10s] [Prev] [Play] [Next] [+10s] [Repeat] -->
     <div class="vp-transport">
+      <button class="vp-ctl" id="vpShufBtn" title="Shuffle"></button>
       <button class="vp-ctl skip10" id="vpBack10Btn" title="Rewind 10s"></button>
       <button class="vp-ctl" id="vpPrevBtn" title="Previous Video"></button>
       <button class="vp-play-main" id="vPlayBtn" title="Play / Pause"></button>
       <button class="vp-ctl" id="vpNextBtn" title="Next Video"></button>
       <button class="vp-ctl skip10" id="vpFwd10Btn" title="Forward 10s"></button>
+      <button class="vp-ctl" id="vpRepBtn" title="Repeat"></button>
     </div>
 
     <!-- Bottom Volume Slider -->
@@ -532,17 +557,18 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <span id="vpVolHighIcon"></span>
     </div>
 
-    <!-- Bottom Utility Row (+ Playlist, DSP EQ, Video Queue, Download, Share — "iOS Player" removed) -->
+    <!-- Bottom Utility Row (+ Playlist, DSP EQ, iOS Player, Videos, Save, Share) -->
     <div class="vp-util-row">
       <button class="vp-util-btn" id="vpAddPlBtn"></button>
       <button class="vp-util-btn" id="vpEqBtn"></button>
+      <button class="vp-util-btn" id="vpNativeBtn"></button>
       <button class="vp-util-btn" id="vpQueueUtilBtn"></button>
       <button class="vp-util-btn" id="vpDlBtn"></button>
       <button class="vp-util-btn" id="vpShareBtn"></button>
     </div>
   </div>
 
-  <!-- Video-Only Queue Drawer (Centered Close Button so TG Top Controls Never Block It) -->
+  <!-- Video-Only Queue Drawer (Centered Close Button) -->
   <div id="vidQueueDrawer">
     <div class="vq-head">
       <b>Videos (<span id="vidCountBadge">0</span>)</b>
@@ -607,7 +633,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
         </div>
       </div>
 
-      <!-- Separate Download & Share Buttons (Distinct from Bottom Nav) -->
+      <!-- Separate Download & Share Buttons -->
       <div class="audio-quick-actions">
         <button class="aq-pill" id="audioDlBtn"></button>
         <button class="aq-pill" id="audioShareBtn"></button>
@@ -791,7 +817,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 </div>
 
 <script>
-const $=s=>document.querySelector(s),v=$('#v');
+const $=s=>document.querySelector(s),v=$('#v'),previewVid=$('#scrubPreviewVid');
 const DEFAULT_SRV='https://personal-player-api.onrender.com';
 const DEFAULT_CH='-1005808978856';
 
@@ -803,6 +829,7 @@ const P={
   back10:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   fwd10:'<path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   shuf:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  rep:'<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
   heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
   heartF:'<path class="fl" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
   share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>',
@@ -812,6 +839,7 @@ const P={
   plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
   volLow:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" class="fl"/>',
   volHigh:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" class="fl"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  airplay:'<path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15" class="fl"/>',
   music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   viz:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
@@ -832,15 +860,18 @@ $('#vidCloseBtn').innerHTML=I('chevDown');
 $('#vidQueueBtn').innerHTML=I('list');
 $('#vpFsCornerBtn').innerHTML=I('fs');
 $('#vpHeartBtn').innerHTML=I('heart');
+$('#vpShufBtn').innerHTML=I('shuf');
 $('#vpBack10Btn').innerHTML=I('back10')+'<span>10</span>';
 $('#vpPrevBtn').innerHTML=I('prev');
 $('#vPlayBtn').innerHTML=I('play');
 $('#vpNextBtn').innerHTML=I('next');
 $('#vpFwd10Btn').innerHTML=I('fwd10')+'<span>10</span>';
+$('#vpRepBtn').innerHTML=I('rep');
 $('#vpVolLowIcon').innerHTML=I('volLow');
 $('#vpVolHighIcon').innerHTML=I('volHigh');
 $('#vpAddPlBtn').innerHTML=I('plus')+'<span>Playlist</span>';
 $('#vpEqBtn').innerHTML=I('eq')+'<span>DSP EQ</span>';
+$('#vpNativeBtn').innerHTML=I('airplay')+'<span>iOS Player</span>';
 $('#vpQueueUtilBtn').innerHTML=I('list')+'<span>Videos</span>';
 $('#vpDlBtn').innerHTML=I('dl')+'<span>Save</span>';
 $('#vpShareBtn').innerHTML=I('share')+'<span>Share</span>';
@@ -903,6 +934,7 @@ let remote=JSON.parse(localStorage.getItem('tg_cache')||'[]');
 let offlineItems=[],queue=[],likedIds=JSON.parse(localStorage.getItem('liked_ids')||'[]');
 let playlists=JSON.parse(localStorage.getItem('user_playlists')||'{}');
 let activeTab='tg',activePl=null,cur=null,curItemObj=null,curKind='audio',shuffle=false,repeat=false,bufPct=0;
+let userManuallyPaused=false;
 
 function switchMainView(mode){
   const isLib=(mode==='library');
@@ -925,9 +957,9 @@ async function shareMediaItem(it){
 $('#audioDlBtn').onclick=()=>{if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#audioShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
 
-// ========== 60FPS SMOOTH & ACCURATE SEEK BAR + CLEAN JUMP (NO REPEATED DIALOGUE) ==========
+// ========== 100% ACCURATE SEEK BAR + LIVE MINI VIDEO PREVIEW THUMBNAIL + NO REPEATED DIALOGUE ==========
 const seekTrack=$('#seekTrack'),vidSeekTrack=$('#vidSeekTrack');
-let isDraggingSeek=false,pendingSeekPct=0;
+let isDraggingSeek=false,pendingSeekPct=0,seekLock=false;
 
 function renderSeekPosition(progPct,bufP){
   const p=Math.max(0,Math.min(100,progPct));
@@ -941,78 +973,126 @@ function getClientPct(el,clientX){
   return Math.max(0,Math.min(100,((clientX-rect.left)/rect.width)*100));
 }
 
-// Accurate & Clean Seek Helper (Prevents WebAudio / Video Buffer Overlap & Repeated Dialogue)
+// Accurate & Clean Seek Helper (Prevents Repeated Dialogue / Audio Overlap)
 function accurateJumpTo(targetSec){
-  if(!v.duration||!isFinite(v.duration))return;
+  if(!v.duration||!isFinite(v.duration)||seekLock)return;
+  seekLock=true;
   const clamped=Math.max(0,Math.min(v.duration-0.05,targetSec));
-  const wasPlaying=!v.paused;
-  if(wasPlaying)v.pause();
+  const shouldPlay=!userManuallyPaused;
+
+  // Flush audio pipeline momentarily so WebAudio buffer never repeats prior dialogue
+  if(gainNode&&ac)gainNode.gain.setValueAtTime(0,ac.currentTime);
+  v.pause();
   v.currentTime=clamped;
+
   const pct=(clamped/v.duration)*100;
   renderSeekPosition(pct,bufPct);
   $('#t1').textContent=tm(clamped);
   $('#vtElapsed').textContent=tm(clamped);
   $('#vtRemain').textContent=`-${tm(Math.max(0,v.duration-clamped))}`;
-  if(wasPlaying){
-    const onSeekDone=()=>{
-      v.removeEventListener('seeked',onSeekDone);
+
+  const finishSeek=()=>{
+    v.removeEventListener('seeked',finishSeek);
+    seekLock=false;
+    if(gainNode&&ac){
+      const userVol=(+$('#volSlider').value)/100;
+      gainNode.gain.setValueAtTime(userVol,ac.currentTime);
+    }
+    if(shouldPlay){
       v.play().catch(()=>{});
-    };
-    v.addEventListener('seeked',onSeekDone,{once:true});
+    }
+  };
+  v.addEventListener('seeked',finishSeek,{once:true});
+  setTimeout(()=>{seekLock=false},600);
+}
+
+// Audio Seek Bar Dragging
+seekTrack.addEventListener('pointerdown',e=>{
+  e.stopPropagation();
+  isDraggingSeek=true;seekTrack.setPointerCapture(e.pointerId);
+  pendingSeekPct=getClientPct(seekTrack,e.clientX);
+  renderSeekPosition(pendingSeekPct,bufPct);
+  if(v.duration&&isFinite(v.duration))$('#t1').textContent=tm((pendingSeekPct/100)*v.duration);
+});
+seekTrack.addEventListener('pointermove',e=>{
+  if(!isDraggingSeek)return;
+  e.stopPropagation();
+  pendingSeekPct=getClientPct(seekTrack,e.clientX);
+  renderSeekPosition(pendingSeekPct,bufPct);
+  if(v.duration&&isFinite(v.duration))$('#t1').textContent=tm((pendingSeekPct/100)*v.duration);
+});
+seekTrack.addEventListener('pointerup',e=>{
+  if(!isDraggingSeek)return;
+  e.stopPropagation();isDraggingSeek=false;
+  if(v.duration&&isFinite(v.duration))accurateJumpTo((pendingSeekPct/100)*v.duration);
+});
+seekTrack.addEventListener('pointercancel',()=>{isDraggingSeek=false});
+
+// Video Seek Bar Dragging WITH Floating Mini Video Thumbnail Preview Following Finger
+const previewBox=$('#scrubPreviewBox');
+let lastPreviewSeekTime=0;
+function updateMiniScrubPreview(pct){
+  if(!v.duration||!isFinite(v.duration))return;
+  const targetSec=(pct/100)*v.duration;
+  // Clamp left position so mini box stays nicely inside screen edges
+  const clampedLeft=Math.max(16,Math.min(84,pct));
+  previewBox.style.left=clampedLeft+'%';
+  previewBox.classList.add('show');
+  $('#scrubPreviewTime').textContent=tm(targetSec);
+  $('#vtElapsed').textContent=tm(targetSec);
+  $('#vtRemain').textContent=`-${tm(Math.max(0,v.duration-targetSec))}`;
+
+  const now=Date.now();
+  if(now-lastPreviewSeekTime>70){
+    lastPreviewSeekTime=now;
+    try{previewVid.currentTime=targetSec}catch{}
   }
 }
 
-function bindSmoothSeek(trackEl){
-  trackEl.addEventListener('pointerdown',e=>{
-    e.stopPropagation();
-    isDraggingSeek=true;
-    trackEl.setPointerCapture(e.pointerId);
-    pendingSeekPct=getClientPct(trackEl,e.clientX);
-    renderSeekPosition(pendingSeekPct,bufPct);
-    if(v.duration&&isFinite(v.duration)){
-      const previewSec=(pendingSeekPct/100)*v.duration;
-      $('#t1').textContent=tm(previewSec);
-      $('#vtElapsed').textContent=tm(previewSec);
-      $('#vtRemain').textContent=`-${tm(Math.max(0,v.duration-previewSec))}`;
-    }
-  });
-  trackEl.addEventListener('pointermove',e=>{
-    if(!isDraggingSeek)return;
-    e.stopPropagation();
-    pendingSeekPct=getClientPct(trackEl,e.clientX);
-    renderSeekPosition(pendingSeekPct,bufPct);
-    if(v.duration&&isFinite(v.duration)){
-      const previewSec=(pendingSeekPct/100)*v.duration;
-      $('#t1').textContent=tm(previewSec);
-      $('#vtElapsed').textContent=tm(previewSec);
-      $('#vtRemain').textContent=`-${tm(Math.max(0,v.duration-previewSec))}`;
-    }
-  });
-  const endDrag=e=>{
-    if(!isDraggingSeek)return;
-    e.stopPropagation();
-    isDraggingSeek=false;
-    if(v.duration&&isFinite(v.duration)){
-      accurateJumpTo((pendingSeekPct/100)*v.duration);
-    }
-  };
-  trackEl.addEventListener('pointerup',endDrag);
-  trackEl.addEventListener('pointercancel',endDrag);
-}
-bindSmoothSeek(seekTrack);
-bindSmoothSeek(vidSeekTrack);
+vidSeekTrack.addEventListener('pointerdown',e=>{
+  e.stopPropagation();
+  isDraggingSeek=true;vidSeekTrack.setPointerCapture(e.pointerId);
+  pendingSeekPct=getClientPct(vidSeekTrack,e.clientX);
+  renderSeekPosition(pendingSeekPct,bufPct);
+  updateMiniScrubPreview(pendingSeekPct);
+});
+vidSeekTrack.addEventListener('pointermove',e=>{
+  if(!isDraggingSeek)return;
+  e.stopPropagation();
+  pendingSeekPct=getClientPct(vidSeekTrack,e.clientX);
+  renderSeekPosition(pendingSeekPct,bufPct);
+  updateMiniScrubPreview(pendingSeekPct);
+});
+const endVidScrub=e=>{
+  if(!isDraggingSeek)return;
+  e.stopPropagation();
+  isDraggingSeek=false;
+  previewBox.classList.remove('show');
+  if(v.duration&&isFinite(v.duration)){
+    accurateJumpTo((pendingSeekPct/100)*v.duration);
+  }
+};
+vidSeekTrack.addEventListener('pointerup',endVidScrub);
+vidSeekTrack.addEventListener('pointercancel',()=>{isDraggingSeek=false;previewBox.classList.remove('show')});
 
-// 60fps Smooth Progress Loop
+// 60fps Accurate Progress Sync
 function smoothProgressLoop(){
   requestAnimationFrame(smoothProgressLoop);
   if(!isDraggingSeek&&v.duration&&isFinite(v.duration)){
-    const pct=(v.currentTime/v.duration)*100;
+    const curT=v.currentTime;
+    const durT=v.duration;
+    const pct=(curT/durT)*100;
     renderSeekPosition(pct,bufPct);
+    const rem=Math.max(0,durT-curT);
+    $('#t1').textContent=tm(curT);
+    $('#t2').textContent=tm(durT);
+    $('#vtElapsed').textContent=tm(curT);
+    $('#vtRemain').textContent=`-${tm(rem)}`;
   }
 }
 smoothProgressLoop();
 
-// ========== APPLE MUSIC VIDEO PLAYER LOGIC ==========
+// ========== APPLE MUSIC VIDEO PLAYER + SEAMLESS NATIVE PLAYER RETURN ==========
 let fsHideTimer=null;
 function showFsCornerBtn(){
   const btn=$('#vpFsCornerBtn');
@@ -1029,10 +1109,23 @@ function launchNativeIosPlayer(){
   }
 }
 
+// Keep playing seamlessly when iPhone default native fullscreen player is closed (unless user manually paused)
+v.addEventListener('webkitendfullscreen',()=>{
+  if(!userManuallyPaused&&curKind==='video'){
+    setTimeout(()=>{if(!userManuallyPaused)v.play().catch(()=>{})},80);
+  }
+});
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement&&!userManuallyPaused&&curKind==='video'){
+    setTimeout(()=>{if(!userManuallyPaused)v.play().catch(()=>{})},80);
+  }
+});
+
 $('#vpFsCornerBtn').onclick=e=>{
   e.stopPropagation();
   launchNativeIosPlayer();
 };
+$('#vpNativeBtn').onclick=()=>launchNativeIosPlayer();
 
 function openVideoStudio(it,titleStr,subStr){
   document.body.classList.add('video-active');
@@ -1044,6 +1137,7 @@ function openVideoStudio(it,titleStr,subStr){
 }
 
 function closeVideoStudio(){
+  userManuallyPaused=true;
   v.pause();
   clearTimeout(fsHideTimer);
   document.body.classList.remove('video-active');
@@ -1051,7 +1145,7 @@ function closeVideoStudio(){
 }
 $('#vidCloseBtn').onclick=()=>closeVideoStudio();
 
-// Single Tap -> Shows Fullscreen Icon for 5s | Double Tap Left/Right -> Accurate -10s / +10s
+// Single Tap -> Shows Fullscreen Icon for 5s | Double Tap Right -> +5s Forward, Left -> -5s Backward
 let lastTapTime=0,singleTapTimer=null;
 $('#vpStage').addEventListener('pointerdown',e=>{
   if(e.target.closest('#vpFsCornerBtn'))return;
@@ -1063,11 +1157,11 @@ $('#vpStage').addEventListener('pointerdown',e=>{
     clearTimeout(singleTapTimer);
     lastTapTime=0;
     if(relX<rect.width*0.5){
-      accurateJumpTo(v.currentTime-10);
+      accurateJumpTo(v.currentTime-5);
       $('#dtapLeftBadge').classList.add('show');
       setTimeout(()=>$('#dtapLeftBadge').classList.remove('show'),550);
     }else{
-      accurateJumpTo(v.currentTime+10);
+      accurateJumpTo(v.currentTime+5);
       $('#dtapRightBadge').classList.add('show');
       setTimeout(()=>$('#dtapRightBadge').classList.remove('show'),550);
     }
@@ -1077,12 +1171,25 @@ $('#vpStage').addEventListener('pointerdown',e=>{
   }
 });
 
-// Video Navigation Controls: [-10s] [Prev] [Play] [Next] [+10s]
-$('#vPlayBtn').onclick=()=>v.paused?v.play():v.pause();
+// Exact Transport Controls: [Shuffle] [-10s] [Prev] [Play] [Next] [+10s] [Repeat]
+$('#vPlayBtn').onclick=()=>{
+  if(v.paused){userManuallyPaused=false;v.play()}
+  else{userManuallyPaused=true;v.pause()}
+};
 $('#vpBack10Btn').onclick=()=>accurateJumpTo(v.currentTime-10);
 $('#vpFwd10Btn').onclick=()=>accurateJumpTo(v.currentTime+10);
 $('#vpPrevBtn').onclick=()=>stepVideo(-1);
 $('#vpNextBtn').onclick=()=>stepVideo(1);
+$('#vpShufBtn').onclick=()=>{
+  shuffle=!shuffle;
+  $('#shufBtn').classList.toggle('on',shuffle);
+  $('#vpShufBtn').classList.toggle('on',shuffle);
+};
+$('#vpRepBtn').onclick=()=>{
+  repeat=!repeat;
+  $('#repBtn').classList.toggle('on',repeat);
+  $('#vpRepBtn').classList.toggle('on',repeat);
+};
 $('#vpHeartBtn').onclick=()=>cur&&toggleLike(cur.id);
 
 // Bottom Utility Row Actions
@@ -1091,7 +1198,7 @@ $('#vpEqBtn').onclick=()=>openDrawer('dspDrawer');
 $('#vpDlBtn').onclick=()=>{if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#vpShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
 
-// Video-Only Queue Drawer (Strictly Videos Only — Zero Audio Tracks)
+// Video-Only Queue Drawer
 function getOnlyVideos(){
   return allPool().filter(x=>x.kind==='video');
 }
@@ -1352,9 +1459,14 @@ function play(it){
   const url=it.remote?it.streamUrl:URL.createObjectURL(it.blob);
   cur={id:it.id,url,remote:!!it.remote};
   curItemObj=it;
-  curKind=it.kind;bufPct=0;isBufferingNow=true;renderSeekPosition(0,0);
+  curKind=it.kind;bufPct=0;isBufferingNow=true;userManuallyPaused=false;
+  renderSeekPosition(0,0);
   showBufferIndicator(0);
+
   v.src=url;v.playbackRate=SPDS[spdIdx];v.play().catch(()=>{});
+  if(it.kind==='video'){
+    previewVid.src=url;
+  }
 
   const parts=it.name.split('—');
   const titleStr=parts[0].trim();
@@ -1381,6 +1493,7 @@ function play(it){
     openVideoStudio(it,titleStr,subStr);
   }else{
     closeVideoStudio();
+    userManuallyPaused=false;
   }
   updateHeartUI();renderList();
 
@@ -1389,8 +1502,8 @@ function play(it){
       title:titleStr,artist:subStr,album:'CloudStream Studio',
       artwork:[{src:artUri,sizes:'240x240',type:'image/svg+xml'}]
     });
-    navigator.mediaSession.setActionHandler('play',()=>v.play());
-    navigator.mediaSession.setActionHandler('pause',()=>v.pause());
+    navigator.mediaSession.setActionHandler('play',()=>{userManuallyPaused=false;v.play()});
+    navigator.mediaSession.setActionHandler('pause',()=>{userManuallyPaused=true;v.pause()});
     navigator.mediaSession.setActionHandler('previoustrack',()=>curKind==='video'?stepVideo(-1):step(-1));
     navigator.mediaSession.setActionHandler('nexttrack',()=>curKind==='video'?stepVideo(1):step(1));
   }
@@ -1421,18 +1534,19 @@ function step(dir){
 $('#ppBtn').onclick=()=>{
   if(!cur){const pool=queue.length?queue:remote;if(pool.length)play(pool[0]);return}
   initAudioDSP();if(ac&&ac.state==='suspended')ac.resume();
-  v.paused?v.play():v.pause();
+  if(v.paused){userManuallyPaused=false;v.play()}
+  else{userManuallyPaused=true;v.pause()}
 };
 v.onplay=()=>{$('#ppBtn').innerHTML=I('pause');$('#vPlayBtn').innerHTML=I('pause');hideBufferIndicator()};
 v.onpause=()=>{$('#ppBtn').innerHTML=I('play');$('#vPlayBtn').innerHTML=I('play')};
 v.onended=()=>repeat?(v.currentTime=0,v.play()):(curKind==='video'?stepVideo(1):step(1));
-$('#shufBtn').onclick=()=>{shuffle=!shuffle;$('#shufBtn').classList.toggle('on',shuffle)};
+$('#shufBtn').onclick=()=>{shuffle=!shuffle;$('#shufBtn').classList.toggle('on',shuffle);$('#vpShufBtn').classList.toggle('on',shuffle)};
 
-// ========== SMART BUFFER INDICATOR (SHOWS ONLY DURING BUFFERING/LOADING, HIDES IMMEDIATELY ON PLAY OR 100%) ==========
+// ========== CLEAN BORDERLESS BUFFER INDICATOR ==========
 let isBufferingNow=false;
 function showBufferIndicator(pct){
   if(pct>=100){hideBufferIndicator();return}
-  $('#vpBufStatus').textContent=`Buffering ${pct}%`;
+  $('#vpBufStatus').textContent=`BUFFERING ${pct}%`;
   $('#vpBufStatus').classList.add('show');
   $('#loadStatus').textContent=`BUFFERING ${pct}%`;
   $('#loadStatus').classList.add('show');
@@ -1465,13 +1579,6 @@ v.addEventListener('seeked',()=>{if(!v.paused)hideBufferIndicator()});
 v.ontimeupdate=()=>{
   updateBuffer();
   if(loopA!==null&&loopB!==null&&v.currentTime>=loopB)v.currentTime=loopA;
-  if(!isDraggingSeek&&v.duration&&isFinite(v.duration)){
-    const rem=Math.max(0,v.duration-v.currentTime);
-    $('#t1').textContent=tm(v.currentTime);
-    $('#t2').textContent=tm(v.duration);
-    $('#vtElapsed').textContent=tm(v.currentTime);
-    $('#vtRemain').textContent=`-${tm(rem)}`;
-  }
 };
 
 // Pro DSP Equalizer
@@ -1581,7 +1688,7 @@ $('#volSlider').oninput=e=>{
 };
 $('#stereoWidth').oninput=e=>{$('#stereoWidthV').textContent=e.target.value+'%'};
 $('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`${SPDS[spdIdx]}x`};
-$('#repBtn').onclick=()=>{repeat=!repeat;$('#repBtn').classList.toggle('on',repeat)};
+$('#repBtn').onclick=()=>{repeat=!repeat;$('#repBtn').classList.toggle('on',repeat);$('#vpRepBtn').classList.toggle('on',repeat)};
 $('#abBtn').onclick=()=>{
   if(loopA===null){loopA=v.currentTime;$('#abBtn').textContent=`A:${tm(loopA)}`;$('#abBtn').classList.add('on')}
   else if(loopB===null){loopB=Math.max(loopA+1,v.currentTime);$('#abBtn').textContent=`${tm(loopA)}-${tm(loopB)}`}
