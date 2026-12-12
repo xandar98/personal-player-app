@@ -19,24 +19,58 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 html,body{width:100%;height:100%;margin:0;padding:0;color:var(--tx);font:14px -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;overscroll-behavior:none;overflow:hidden;background:var(--bg)}
 
-/* ========== 11 SWITCHABLE UI SKINS ========== */
+/* ========== 15 SWITCHABLE UI SKINS (EXISTING + 6 SCREENSHOT SKINS) ========== */
 body.skin-cyberlime{--bg:#050b04;--panel:#091407;--card:rgba(163,230,53,.09);--bd:rgba(190,242,100,.35);--tx:#f4ffe6;--mut:#9ec474;--ac:#a3e635;--ac2:#d9f99d;--glow:rgba(163,230,53,.65)}
 body.skin-cyberlime #wp{background:radial-gradient(circle at 50% 24%,#2d540d 0%,#0b1804 55%,#030602 100%)}
 body.skin-cyberlime .art-frame{border-radius:20px;border:1.5px solid #a3e635;background:linear-gradient(160deg,#527a18 0%,#1d3307 65%,#0d1a03 100%);box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 28px rgba(163,230,53,.3)}
 body.skin-cyberlime .play-core{background:linear-gradient(135deg,#bef264,#84cc16);color:#091407;box-shadow:0 0 26px rgba(163,230,53,.75)}
 
+/* Screenshot 1: Amplify Neon */
+body.skin-amplify{--bg:#0a0710;--panel:rgba(16,12,24,.94);--card:rgba(255,255,255,.06);--bd:rgba(236,72,153,.24);--tx:#ffffff;--mut:#9ca3af;--ac:#ec4899;--ac2:#f97316;--glow:rgba(236,72,153,.55)}
+body.skin-amplify #wp{background:radial-gradient(circle at 50% 18%,#311042 0%,#110b1d 55%,#08060c 100%)}
+body.skin-amplify .art-frame{width:236px;height:236px;border-radius:22px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 55px rgba(168,85,247,.32)}
+body.skin-amplify .play-core{background:linear-gradient(135deg,#ec4899 0%,#f97316 100%);color:#fff;box-shadow:0 10px 28px rgba(236,72,153,.55)}
+body.skin-amplify .sl-fill{background:linear-gradient(90deg,#ec4899,#f97316)}
+
+/* Screenshot 2: Neumorphic Matte Charcoal */
+body.skin-neu{--bg:#1c1d21;--panel:#222429;--card:#23252a;--bd:rgba(255,255,255,.05);--tx:#f2f2f5;--mut:#8a8d96;--ac:#ff5500;--ac2:#ff8800;--glow:rgba(255,85,0,.55)}
+body.skin-neu #wp{background:#1c1d21}
+body.skin-neu .art-frame{width:224px;height:224px;border-radius:50%;border:7px solid #26282e;box-shadow:16px 16px 32px #111215,-14px -14px 28px #282a30}
+body.skin-neu .mid-ctl,body.skin-neu .side-ctl{background:#222429;border:1px solid rgba(255,255,255,.04);box-shadow:6px 6px 14px #121316,-5px -5px 12px #2b2d34}
+body.skin-neu .play-core{background:linear-gradient(145deg,#ff6a1a,#e64500);color:#fff;box-shadow:0 10px 26px rgba(255,85,0,.55),inset 0 1px 2px rgba(255,255,255,.35)}
+
+/* Screenshot 3: Deep Violet Minimal */
+body.skin-deepviolet{--bg:#16082c;--panel:rgba(28,11,54,.95);--card:rgba(255,255,255,.08);--bd:rgba(236,72,153,.28);--tx:#ffffff;--mut:#b8a3d8;--ac:#ff1f8f;--ac2:#c026d3;--glow:rgba(255,31,143,.5)}
+body.skin-deepviolet #wp{background:linear-gradient(180deg,#230d45 0%,#140629 100%)}
+body.skin-deepviolet .art-frame{width:228px;height:228px;border-radius:24px;border:1.5px solid rgba(255,255,255,.15);box-shadow:0 20px 48px rgba(0,0,0,.6)}
+body.skin-deepviolet .play-core{background:#ffffff;color:#16082c;box-shadow:0 10px 26px rgba(255,31,143,.45)}
+
+/* Screenshot 4: Minimalist Vinyl Wave */
+body.skin-vinylwave{--bg:#f7f8f6;--panel:rgba(255,255,255,.96);--card:#ecefe9;--bd:rgba(0,0,0,.08);--tx:#1f2421;--mut:#7c857e;--ac:#829173;--ac2:#9cab8c;--glow:rgba(130,145,115,.45)}
+body.skin-vinylwave #wp{background:linear-gradient(180deg,#ffffff 0%,#f3f5f0 100%)}
+body.skin-vinylwave .art-frame{width:205px;height:205px;border-radius:24px;border:none;box-shadow:0 18px 38px rgba(0,0,0,.18);overflow:visible}
+body.skin-vinylwave .art-frame::after{content:'';position:absolute;top:14px;right:-34px;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle,#829173 0 18%,#1a1c1b 19% 68%,#2a2d2b 69% 71%,#141615 72% 100%);z-index:-1;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+body.skin-vinylwave .play-core{background:#829173;color:#fff;box-shadow:0 12px 26px rgba(130,145,115,.5)}
+
+/* Screenshot 5: Arc Dial Glass Blue */
+body.skin-arcdial{--bg:#04081a;--panel:rgba(7,14,40,.94);--card:rgba(59,130,246,.12);--bd:rgba(96,165,250,.28);--tx:#ffffff;--mut:#93c5fd;--ac:#3b82f6;--ac2:#60a5fa;--glow:rgba(59,130,246,.65)}
+body.skin-arcdial #wp{background:radial-gradient(circle at 50% 68%,#17328a 0%,#071136 52%,#02040d 100%)}
+body.skin-arcdial .art-frame{width:230px;height:230px;border-radius:28px;border:1px solid rgba(147,197,253,.22);box-shadow:0 22px 52px rgba(0,0,0,.75)}
+body.skin-arcdial .play-core{background:#ffffff;color:#0a1847;box-shadow:0 0 0 12px rgba(59,130,246,.22),0 0 32px rgba(96,165,250,.8)}
+
+/* Screenshot 6: Warm Frosted Pill */
+body.skin-warmpill{--bg:#260d03;--panel:rgba(44,16,5,.92);--card:rgba(255,255,255,.15);--bd:rgba(255,225,195,.26);--tx:#fff8f2;--mut:rgba(255,232,214,.78);--ac:#ff8c38;--ac2:#ffd199;--glow:rgba(255,140,56,.55)}
+body.skin-warmpill #wp{background:radial-gradient(circle at 52% 28%,#ff8c2e 0%,#c94a0c 42%,#3a1203 82%,#1a0601 100%)}
+body.skin-warmpill .art-frame{width:196px;height:196px;border-radius:30px;border:1.5px solid rgba(255,255,255,.28);backdrop-filter:blur(16px)}
+body.skin-warmpill .play-core{background:#ffffff;color:#3a1203;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+body.skin-warmpill .sl-rail{height:24px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(12px)}
+body.skin-warmpill .sl-fill{background:rgba(255,255,255,.32);border-right:2px solid #fff}
+body.skin-warmpill .sl-thumb{opacity:0}
+
 body.skin-glasscard{--bg:#191d2b;--panel:rgba(24,28,42,.92);--card:rgba(255,255,255,.12);--bd:rgba(255,255,255,.22);--tx:#ffffff;--mut:rgba(255,255,255,.72);--ac:#ffffff;--ac2:#cbd5e1;--glow:rgba(255,255,255,.35)}
 body.skin-glasscard #wp{background:radial-gradient(circle at 25% 20%,#8c6d53 0%,#262d42 48%,#111521 100%)}
-body.skin-glasscard .art-frame{width:146px;height:146px;border-radius:50%;border:2px solid rgba(255,255,255,.28);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+body.skin-glasscard .art-frame{width:154px;height:154px;border-radius:50%;border:2px solid rgba(255,255,255,.28);box-shadow:0 14px 32px rgba(0,0,0,.45)}
 body.skin-glasscard .play-core{background:#ffffff;color:#141824}
-body.skin-glasscard .mid-ctl,body.skin-glasscard .side-ctl{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff}
-
-body.skin-amber{--bg:#2a0e02;--panel:rgba(42,15,4,.95);--card:rgba(255,255,255,.14);--bd:rgba(255,220,185,.24);--tx:#fff8f0;--mut:rgba(255,232,210,.75);--ac:#ff8c38;--ac2:#ffd199;--glow:rgba(255,140,56,.55)}
-body.skin-amber #wp{background:radial-gradient(circle at 52% 28%,#ff8c2e 0%,#c94a0c 42%,#3a1203 82%,#1a0601 100%)}
-body.skin-amber .play-core{background:#fff;color:#4a1a04}
-body.skin-amber .sl-rail{height:22px;border-radius:11px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22)}
-body.skin-amber .sl-fill{background:rgba(255,255,255,.28);border-right:2px solid #fff}
-body.skin-amber .sl-thumb{opacity:0}
 
 body.skin-peach{--bg:#fbe9e4;--panel:#fdf4f2;--card:rgba(229,152,145,.15);--bd:rgba(214,132,124,.25);--tx:#2c1e1e;--mut:#8c6d6b;--ac:#e08279;--ac2:#f2b5ae;--glow:rgba(224,130,121,.4)}
 body.skin-peach #wp{background:linear-gradient(180deg,#f9dcd6 0%,#fdf6f4 65%,#f7e6e2 100%)}
@@ -46,11 +80,6 @@ body.skin-frost{--bg:#e4edf5;--panel:#f2f6fa;--card:rgba(255,255,255,.72);--bd:r
 body.skin-frost #wp{background:linear-gradient(145deg,#dbeafe 0%,#f1f5f9 55%,#e2e8f0 100%)}
 body.skin-frost .play-core{background:#fff;color:#0f172a;box-shadow:0 8px 20px rgba(15,23,42,.12)}
 
-body.skin-neu{--bg:#1c1d21;--panel:#23252a;--card:#222429;--bd:rgba(255,255,255,.06);--tx:#f2f2f5;--mut:#8a8d96;--ac:#ff5500;--ac2:#ff8800;--glow:rgba(255,85,0,.5)}
-body.skin-neu #wp{background:#1c1d21}
-body.skin-neu .art-frame{border-radius:50%;border:6px solid #26282e;box-shadow:14px 14px 28px #121316,-12px -12px 24px #282a30}
-body.skin-neu .play-core{background:linear-gradient(145deg,#ff6a1a,#e64500);color:#fff}
-
 body.skin-wheel{--bg:#161616;--panel:#1e1e1e;--card:#242424;--bd:rgba(255,255,255,.07);--tx:#eaeaea;--mut:#888;--ac:#d4d4d8;--ac2:#a1a1aa;--glow:rgba(255,255,255,.15)}
 body.skin-wheel #wp{background:#161616}
 body.skin-wheel .play-core{background:#2a2a2e;color:#fff;border:1px solid rgba(255,255,255,.14)}
@@ -58,18 +87,6 @@ body.skin-wheel .play-core{background:#2a2a2e;color:#fff;border:1px solid rgba(2
 body.skin-crimson{--bg:#191a1d;--panel:#202126;--card:#25272d;--bd:rgba(255,255,255,.07);--tx:#f4f4f6;--mut:#8e9099;--ac:#e11d48;--ac2:#fb7185;--glow:rgba(225,29,72,.5)}
 body.skin-crimson #wp{background:#191a1d}
 body.skin-crimson .play-core{background:#e11d48;color:#fff}
-
-body.skin-amplify{--bg:#0d071a;--panel:#140c26;--card:rgba(255,255,255,.06);--bd:rgba(217,70,239,.22);--tx:#faf5ff;--mut:#a78bfa;--ac:#d946ef;--ac2:#f97316;--glow:rgba(217,70,239,.55)}
-body.skin-amplify #wp{background:radial-gradient(circle at 50% 22%,#2e1065 0%,#0d071a 72%)}
-body.skin-amplify .play-core{background:linear-gradient(135deg,#ec4899,#f97316);color:#fff}
-
-body.skin-cream{--bg:#f4f1ea;--panel:#faf8f3;--card:#ebe6dc;--bd:rgba(0,0,0,.08);--tx:#1c1917;--mut:#78716c;--ac:#1d4ed8;--ac2:#3b82f6;--glow:rgba(29,78,216,.3)}
-body.skin-cream #wp{background:#f4f1ea}
-body.skin-cream .play-core{background:#1d4ed8;color:#fff}
-
-body.skin-ember{--bg:#180402;--panel:#240704;--card:rgba(239,68,68,.12);--bd:rgba(248,113,113,.25);--tx:#fef2f2;--mut:#fca5a5;--ac:#ef4444;--ac2:#f97316;--glow:rgba(239,68,68,.55)}
-body.skin-ember #wp{background:radial-gradient(circle at 50% 25%,#7f1d1d 0%,#180402 75%)}
-body.skin-ember .play-core{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
 
 /* Base & Custom Wallpaper Layers */
 #wp{position:fixed;inset:0;z-index:0;background:#050b04;transition:background .3s}
@@ -83,7 +100,7 @@ body.skin-ember .play-core{background:linear-gradient(135deg,#ef4444,#f97316);co
 
 /* 60fps Visualizer Canvas */
 #vz{position:fixed;inset:0;width:100vw;height:100dvh;z-index:1;pointer-events:none;transition:opacity .25s}
-body.viz-off #vz{opacity:0}
+body.viz-off #vz,body.video-active #vz{opacity:0}
 
 /* Main Shell */
 #app{
@@ -94,31 +111,21 @@ body.viz-off #vz{opacity:0}
   transition:padding-bottom .3s var(--e)
 }
 body.dock-hidden #app{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+body.video-active #app{opacity:0;pointer-events:none}
 
 .topbar{display:flex;align-items:center;justify-content:center;padding:4px 20px 6px;z-index:10;flex:none;text-align:center}
 .title-main{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ac)}
 .title-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85vw}
 
-/* ========== INLINE MINI-APP VIDEO THEATRE (PLAYS INSIDE BOT FIRST, EXPANDS ON FULLSCREEN) ========== */
-#inlineVideoSlot{
-  display:none;flex:none;margin:4px 14px 6px;
-  border-radius:18px;overflow:hidden;background:#000;
-  border:1px solid var(--bd);box-shadow:0 14px 36px rgba(0,0,0,.65);
-  position:relative;aspect-ratio:16/9;z-index:20
-}
-#inlineVideoSlot.active{display:block}
-
+/* ========== iPHONE DEFAULT FULL-SCREEN VIDEO PLAYER (NO BACKGROUND AUDIO UI) ========== */
 #videoTheatre{
-  position:absolute;inset:0;width:100%;height:100%;
-  background:#000;overflow:hidden;touch-action:none
+  display:none;position:fixed;inset:0;width:100vw;height:100dvh;
+  background:#000;z-index:85;overflow:hidden;touch-action:none
 }
+body.video-active #videoTheatre{display:block}
 
-/* Fullscreen Portrait / Landscape Expansion */
-#videoTheatre.is-fullscreen{
-  position:fixed;inset:0;width:100vw;height:100dvh;
-  z-index:90;border-radius:0
-}
-#videoTheatre.is-fullscreen.landscape-mode{
+/* Manual Landscape Override when user taps Rotate in Portrait lock */
+#videoTheatre.manual-landscape{
   width:100dvh;height:100vw;
   top:50%;left:50%;
   transform:translate(-50%,-50%) rotate(90deg)
@@ -132,108 +139,133 @@ body.dock-hidden #app{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 #v.crop-zoom{object-fit:cover;transform:scale(1.25)}
 #v.crop-stretch{object-fit:fill}
 
-/* Swipe Seek OSD Indicator */
+/* Swipe Seek OSD */
 #vidSwipeHud{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.22);
-  color:#fff;padding:10px 18px;border-radius:14px;text-align:center;
-  font-size:16px;font-weight:800;z-index:95;
-  opacity:0;pointer-events:none;transition:opacity .15s;backdrop-filter:blur(10px)
+  background:rgba(28,28,30,.85);border:1px solid rgba(255,255,255,.18);
+  color:#fff;padding:12px 20px;border-radius:16px;text-align:center;
+  font-size:18px;font-weight:800;z-index:95;
+  opacity:0;pointer-events:none;transition:opacity .15s;backdrop-filter:blur(14px)
 }
-#vidSwipeHud small{display:block;font-size:11px;color:var(--ac);margin-top:2px}
+#vidSwipeHud small{display:block;font-size:12px;color:#ffd60a;margin-top:2px}
 
-/* Video HUD Overlays (Tap to Toggle - Never Auto-Hides!) */
-.vid-hud-top,.vid-hud-bot{
-  position:absolute;left:0;right:0;z-index:92;
+/* iOS Native-Style Top Bar */
+.ios-vid-top{
+  position:absolute;top:0;left:0;right:0;z-index:92;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 16px;
+  background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,transparent 100%);
   transition:opacity .22s ease,transform .22s ease
 }
-.vid-hud-top{
-  top:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding:8px 10px 14px;
-  background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,transparent 100%)
+.ios-pill-btn{
+  height:36px;padding:0 12px;border-radius:999px;
+  background:rgba(44,44,46,.76);border:1px solid rgba(255,255,255,.14);
+  color:#fff;font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  cursor:pointer;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
 }
-#videoTheatre.is-fullscreen .vid-hud-top{
-  padding-top:calc(14px + env(safe-area-inset-top))
+.ios-pill-btn.circle{width:36px;padding:0}
+.ios-pill-btn:active{transform:scale(.92)}
+.ios-vid-title{
+  flex:1;min-width:0;text-align:center;font-size:13.5px;font-weight:600;
+  color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px
 }
-.vid-hud-bot{
-  bottom:0;display:flex;flex-direction:column;gap:6px;
-  padding:14px 12px 8px;
-  background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,transparent 100%)
-}
-#videoTheatre.is-fullscreen .vid-hud-bot{
-  padding-bottom:calc(16px + env(safe-area-inset-bottom))
-}
-#videoTheatre.hud-hidden .vid-hud-top{opacity:0;pointer-events:none;transform:translateY(-12px)}
-#videoTheatre.hud-hidden .vid-hud-bot{opacity:0;pointer-events:none;transform:translateY(12px)}
 
-.vh-title{flex:1;min-width:0;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vh-icon-btn{
-  height:28px;padding:0 8px;border-radius:9px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  color:#fff;font-size:10.5px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;
-  cursor:pointer;backdrop-filter:blur(10px);white-space:nowrap
+/* iOS Center Play & ±10s Translucent Circles (Matches Screenshot 7) */
+.ios-vid-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;gap:28px;
+  z-index:92;transition:opacity .22s ease,transform .22s ease
 }
-.vh-icon-btn svg{width:14px;height:14px}
-.vh-icon-btn:active{transform:scale(.92)}
-.vh-close{background:rgba(225,29,72,.88);border-color:transparent;width:28px;padding:0}
+.ios-skip-btn{
+  width:54px;height:54px;border-radius:50%;
+  background:rgba(44,44,46,.68);border:1px solid rgba(255,255,255,.15);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:relative
+}
+.ios-skip-btn svg{width:26px;height:26px}
+.ios-skip-btn span{position:absolute;font-size:9.5px;font-weight:800;margin-top:2px}
+.ios-play-btn{
+  width:74px;height:74px;border-radius:50%;
+  background:rgba(44,44,46,.74);border:1px solid rgba(255,255,255,.18);
+  color:#fff;display:grid;place-items:center;
+  cursor:pointer;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.ios-play-btn svg{width:32px;height:32px}
+.ios-skip-btn:active,.ios-play-btn:active{transform:scale(.91)}
 
-.vid-time-row{
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:10px;font-weight:700;color:#e2e8f0;font-variant-numeric:tabular-nums
+/* iOS Bottom Capsule Scrubber + Separate Bottom Action Row */
+.ios-vid-bot{
+  position:absolute;bottom:0;left:0;right:0;z-index:92;
+  display:flex;flex-direction:column;gap:12px;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,transparent 100%);
+  transition:opacity .22s ease,transform .22s ease
 }
-.vid-seek-track{position:relative;width:100%;height:20px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.ios-speed-row{display:flex;justify-content:flex-end}
+.ios-scrubber-capsule{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:16px;
+  background:rgba(44,44,46,.74);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.ios-time-txt{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums;min-width:38px}
+.ios-time-txt.right{text-align:right}
+.vid-seek-track{position:relative;flex:1;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.ios-scrubber-capsule .sl-rail{height:5px;border-radius:999px;background:rgba(255,255,255,.22)}
+.ios-scrubber-capsule .sl-fill{background:#ffffff}
+.ios-scrubber-capsule .sl-thumb{width:14px;height:14px;margin-left:-7px;background:#fff;border:none;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 
-/* Strictly Centered Video Transport Row (Portrait & Landscape) */
-.vid-controls-grid{
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%
+/* Bottom Video Tool Bar: Left (PiP / Crop / Rotate) & Right Separate (Download & Share) */
+.ios-bottom-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:8px
 }
-.vid-left-tools{display:flex;align-items:center;gap:6px;justify-self:start}
-.vid-center-transport{display:flex;align-items:center;justify-content:center;gap:10px;justify-self:center}
-.vid-right-tools{display:flex;align-items:center;gap:6px;justify-self:end}
+.ios-pill-group{
+  display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:14px;
+  background:rgba(44,44,46,.76);border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.ios-grp-btn{
+  height:34px;padding:0 11px;border-radius:10px;background:transparent;border:0;
+  color:#fff;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;cursor:pointer
+}
+.ios-grp-btn:active{background:rgba(255,255,255,.16)}
 
-.vc-btn{
-  width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.22);color:#fff;
-  display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)
+/* Hide HUD state on tap */
+#videoTheatre.hud-hidden .ios-vid-top{opacity:0;pointer-events:none;transform:translateY(-14px)}
+#videoTheatre.hud-hidden .ios-vid-center{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.92)}
+#videoTheatre.hud-hidden .ios-vid-bot{opacity:0;pointer-events:none;transform:translateY(14px)}
+
+/* Auto Landscape Responsive Adjustment when device rotates physically */
+@media (orientation: landscape) {
+  .ios-vid-top{padding:10px 24px 12px}
+  .ios-vid-bot{padding:10px 24px 14px;gap:8px}
+  .ios-vid-center{gap:44px}
 }
-.vc-btn svg{width:15px;height:15px}
-.vc-btn:active{transform:scale(.9)}
-.vc-play{width:40px;height:40px;background:#fff;color:#050814;border:0}
-.vc-play svg{width:18px;height:18px}
-#videoTheatre.is-fullscreen .vc-btn{width:40px;height:40px}
-#videoTheatre.is-fullscreen .vc-play{width:50px;height:50px}
 
 /* Right-Side Blurred Video-Only Drawer */
 #vidSideDrawer{
-  position:absolute;top:0;right:0;bottom:0;width:230px;max-width:74%;
-  background:rgba(8,12,22,.78);
+  position:absolute;top:0;right:0;bottom:0;width:250px;max-width:78%;
+  background:rgba(18,18,22,.84);
   backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
-  border-left:1px solid rgba(255,255,255,.18);
+  border-left:1px solid rgba(255,255,255,.16);
   z-index:96;display:flex;flex-direction:column;
-  padding:12px 10px;
+  padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
   transform:translateX(105%);transition:transform .28s var(--e)
 }
-#videoTheatre.is-fullscreen #vidSideDrawer{
-  padding-top:calc(16px + env(safe-area-inset-top));
-  padding-bottom:calc(16px + env(safe-area-inset-bottom))
-}
 #vidSideDrawer.open{transform:translateX(0)}
-.vsd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11.5px;font-weight:800;color:#fff}
-.vsd-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+.vsd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;font-weight:700;color:#fff}
+.vsd-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .vsd-item{
-  display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;
+  display:flex;align-items:center;gap:9px;padding:7px;border-radius:12px;
   background:rgba(255,255,255,.08);border:1px solid transparent;cursor:pointer
 }
-.vsd-item.cur{border-color:var(--ac);background:rgba(163,230,53,.2)}
-.vsd-thumb{
-  width:62px;height:36px;border-radius:6px;overflow:hidden;flex:none;
-  background:#111;border:1px solid rgba(255,255,255,.18)
-}
+.vsd-item.cur{border-color:#fff;background:rgba(255,255,255,.18)}
+.vsd-thumb{width:64px;height:38px;border-radius:7px;overflow:hidden;flex:none;background:#111}
 .vsd-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .vsd-info{flex:1;min-width:0}
-.vsd-t{font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vsd-s{font-size:9.5px;color:rgba(255,255,255,.65);margin-top:2px}
+.vsd-t{font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsd-s{font-size:10px;color:rgba(255,255,255,.65);margin-top:2px}
 
 /* ========== VIEW 1: NOW PLAYING (AUDIO STUDIO) ========== */
 #nowView{flex:1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:all .28s var(--e)}
@@ -294,6 +326,21 @@ body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none
 .play-core{width:62px;height:62px;border-radius:50%;background:var(--ac);color:#060914;border:0;display:grid;place-items:center;box-shadow:0 0 26px var(--glow);cursor:pointer;transition:transform .14s}
 .play-core:active{transform:scale(.92)}
 
+/* Separate Audio Download & Share Row (Completely Separate from Bottom Navigation Bar) */
+.audio-quick-actions{
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;
+  width:100%;max-width:360px;margin-top:4px;z-index:6
+}
+.aq-pill{
+  height:32px;padding:0 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--bd);
+  color:var(--tx);font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  backdrop-filter:blur(12px)
+}
+.aq-pill svg{width:14px;height:14px}
+.aq-pill:active{transform:scale(.94)}
+
 .ff-toast{position:fixed;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 
 /* ========== VIEW 2: LIBRARY & PLAYLISTS ========== */
@@ -325,13 +372,14 @@ body.dock-hidden #libView{padding-bottom:calc(22px + env(safe-area-inset-bottom)
 .tr-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-act{background:none;border:0;color:inherit;opacity:.8;padding:6px;cursor:pointer}
 
-/* ========== BOTTOM NAVIGATION BAR WITH SILENT PILL HANDLE ========== */
+/* ========== BOTTOM NAVIGATION BAR (NAVIGATION KEYS ONLY) ========== */
 .dock-wrapper{
   position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;
   z-index:35;display:flex;flex-direction:column;align-items:center;
   transition:transform .32s var(--e)
 }
 body.dock-hidden .dock-wrapper{transform:translateY(calc(64px + env(safe-area-inset-bottom)))}
+body.video-active .dock-wrapper{display:none}
 .dock-pill-handle{
   width:54px;height:20px;display:flex;align-items:center;justify-content:center;
   cursor:pointer;background:transparent;border:0;padding:0;margin-bottom:2px
@@ -390,74 +438,80 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 <canvas id="vz"></canvas>
 <div class="ff-toast" id="ffToast">Fast Forward</div>
 
+<!-- FULL-SCREEN iPHONE-STYLE VIDEO THEATRE (NO BACKGROUND AUDIO UI) -->
+<div id="videoTheatre">
+  <video id="v" playsinline></video>
+
+  <!-- Horizontal Swipe-to-Seek OSD -->
+  <div id="vidSwipeHud">
+    <span id="vidSwipeTarget">00:00</span>
+    <small id="vidSwipeDelta">+00:00</small>
+  </div>
+
+  <!-- iOS Top Controls -->
+  <div class="ios-vid-top" id="vidHudTop">
+    <button class="ios-pill-btn circle" id="vidCloseBtn" title="Close Video"></button>
+    <div class="ios-vid-title" id="vidTitle">Video</div>
+    <button class="ios-pill-btn" id="vidNativeBtn" title="Open in iPhone System Player"></button>
+    <button class="ios-pill-btn circle" id="vidListToggleBtn" title="Video Playlist"></button>
+  </div>
+
+  <!-- iOS Center Play & ±10s Translucent Circles -->
+  <div class="ios-vid-center" id="vidHudCenter">
+    <button class="ios-skip-btn" id="vBack10Btn" title="Rewind 10s"></button>
+    <button class="ios-play-btn" id="vPlayBtn" title="Play / Pause"></button>
+    <button class="ios-skip-btn" id="vFwd10Btn" title="Forward 10s"></button>
+  </div>
+
+  <!-- Right-Side Blurred Video-Only Drawer -->
+  <div id="vidSideDrawer">
+    <div class="vsd-head">
+      <span>Videos (<span id="vidCountBadge">0</span>)</span>
+      <button class="ios-pill-btn circle" id="vidDrawerCloseBtn" style="width:30px;height:30px">✕</button>
+    </div>
+    <div class="vsd-list" id="vidSideList"></div>
+  </div>
+
+  <!-- iOS Bottom Capsule Scrubber + Separate Bottom Action Row -->
+  <div class="ios-vid-bot" id="vidHudBot">
+    <div class="ios-speed-row">
+      <button class="ios-pill-btn circle" id="vidSpdBtn" title="Playback Speed" style="font-size:11px;font-weight:700">1x</button>
+    </div>
+
+    <div class="ios-scrubber-capsule">
+      <span class="ios-time-txt" id="vtElapsed">0:00</span>
+      <div class="vid-seek-track" id="vidSeekTrack">
+        <div class="sl-rail">
+          <div class="sl-buf" id="vSlBuf"></div>
+          <div class="sl-fill" id="vSlFill"></div>
+        </div>
+        <div class="sl-thumb" id="vSlThumb"></div>
+      </div>
+      <span class="ios-time-txt right" id="vtRemain">-0:00</span>
+    </div>
+
+    <!-- Bottom Row: Left Group (PiP / Aspect / Rotate) & Right Separate Group (Download & Share) -->
+    <div class="ios-bottom-actions">
+      <div class="ios-pill-group">
+        <button class="ios-grp-btn" id="vidPipBtn" title="Picture in Picture"></button>
+        <button class="ios-grp-btn" id="vidCropBtn" title="Aspect / Fit"></button>
+        <button class="ios-grp-btn" id="vidRotateBtn" title="Portrait / Landscape"></button>
+      </div>
+
+      <div class="ios-pill-group">
+        <button class="ios-grp-btn" id="vidDlBtn" title="Download Offline"></button>
+        <button class="ios-grp-btn" id="vidShareBtn" title="Share Video"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN AUDIO & LIBRARY SHELL -->
 <div id="app">
   <div class="topbar">
     <div>
       <div class="title-main" id="topLabel">CLOUDSTREAM STUDIO</div>
       <div class="title-sub" id="topSub">Ready to stream</div>
-    </div>
-  </div>
-
-  <!-- INLINE BOT VIDEO BOX (PLAYS INSIDE MINI APP FIRST, EXPANDS ON FULLSCREEN TAP) -->
-  <div id="inlineVideoSlot">
-    <div id="videoTheatre">
-      <video id="v" playsinline></video>
-
-      <!-- Horizontal Swipe-to-Seek OSD -->
-      <div id="vidSwipeHud">
-        <span id="vidSwipeTarget">00:00</span>
-        <small id="vidSwipeDelta">+00:00</small>
-      </div>
-
-      <!-- Top Video HUD (Zero Emojis - Crisp Vector Icons) -->
-      <div class="vid-hud-top" id="vidHudTop">
-        <div class="vh-title" id="vidTitle">Video</div>
-        <span class="vh-icon-btn" id="vidBufPill">0%</span>
-        <button class="vh-icon-btn" id="vidNativeBtn" title="iPhone Native Player"></button>
-        <button class="vh-icon-btn" id="vidRotateBtn" title="Landscape / Portrait"></button>
-        <button class="vh-icon-btn" id="vidCropBtn" title="Crop / Aspect"></button>
-        <button class="vh-icon-btn" id="vidFullBtn" title="Fullscreen"></button>
-        <button class="vh-icon-btn" id="vidListToggleBtn" title="Video List"></button>
-        <button class="vh-icon-btn vh-close" id="vidCloseBtn" title="Close Video"></button>
-      </div>
-
-      <!-- Right-Side Blurred Video-Only Drawer -->
-      <div id="vidSideDrawer">
-        <div class="vsd-head">
-          <span>Videos (<span id="vidCountBadge">0</span>)</span>
-          <button class="vh-icon-btn" id="vidDrawerCloseBtn">✕</button>
-        </div>
-        <div class="vsd-list" id="vidSideList"></div>
-      </div>
-
-      <!-- Bottom Video HUD (Strictly Centered Transport) -->
-      <div class="vid-hud-bot" id="vidHudBot">
-        <div class="vid-time-row">
-          <span id="vtElapsed">00:00</span>
-          <span id="vtRemain">-00:00</span>
-        </div>
-        <div class="vid-seek-track" id="vidSeekTrack">
-          <div class="sl-rail">
-            <div class="sl-buf" id="vSlBuf"></div>
-            <div class="sl-fill" id="vSlFill"></div>
-          </div>
-          <div class="sl-thumb" id="vSlThumb"></div>
-        </div>
-        <div class="vid-controls-grid">
-          <div class="vid-left-tools">
-            <button class="vh-icon-btn" id="vidDlBtn" title="Download Offline"></button>
-            <button class="vh-icon-btn" id="vidShareBtn" title="Share"></button>
-          </div>
-          <div class="vid-center-transport">
-            <button class="vc-btn" id="vPrevBtn" title="Previous"></button>
-            <button class="vc-btn" id="vBack10Btn" title="-10s"></button>
-            <button class="vc-btn vc-play" id="vPlayBtn" title="Play / Pause"></button>
-            <button class="vc-btn" id="vFwd10Btn" title="+10s"></button>
-            <button class="vc-btn" id="vNextBtn" title="Next"></button>
-          </div>
-          <div class="vid-right-tools"></div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -493,7 +547,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
         </div>
       </div>
 
-      <!-- Strictly Centered Audio Controls (Play/Pause Dead-Center) -->
+      <!-- Strictly Centered Audio Controls -->
       <div class="jog-grid">
         <div class="jog-left">
           <button class="side-ctl" id="shufBtn" title="Shuffle"></button>
@@ -504,6 +558,12 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
           <button class="mid-ctl" id="nextBtn" title="Tap: Next | Hold: Fast Forward"></button>
           <button class="side-ctl" id="heartBtn" title="Favourite Track"></button>
         </div>
+      </div>
+
+      <!-- Separate Download & Share Buttons (Distinct from Bottom Nav) -->
+      <div class="audio-quick-actions">
+        <button class="aq-pill" id="audioDlBtn"></button>
+        <button class="aq-pill" id="audioShareBtn"></button>
       </div>
     </div>
   </div>
@@ -533,7 +593,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- BOTTOM DOCK WITH SILENT PILL HANDLE -->
+<!-- BOTTOM DOCK (NAVIGATION KEYS ONLY) -->
 <div class="dock-wrapper">
   <button class="dock-pill-handle" id="dockTogglePill" aria-label="Toggle Bar">
     <div class="dock-pill-bar"></div>
@@ -626,7 +686,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- MENU 5: 11 SKINS, TITLE STUDIO & WALLPAPER STUDIO -->
+<!-- MENU 5: SKINS, TITLE STUDIO & WALLPAPER STUDIO -->
 <div class="drawer-bg" id="skinDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>Themes, Title &amp; Wallpaper Studio</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
@@ -661,19 +721,20 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     <div class="row-ctl"><span>Opacity</span><input class="set-sl" id="wpOpSlider" type="range" min="10" max="100" value="100"><span id="wpOpVal">100%</span></div>
     <div class="row-ctl"><span>Brightness</span><input class="set-sl" id="wpBrightSlider" type="range" min="20" max="150" value="100"><span id="wpBrightVal">100%</span></div>
 
-    <div class="sec-lbl">11 Interface Themes</div>
+    <div class="sec-lbl">Interface Themes (15 Skins)</div>
     <div class="skin-grid">
       <button class="fchip on" data-sk="cyberlime" onclick="setSkin('cyberlime')">Cyber Lime</button>
+      <button class="fchip" data-sk="amplify" onclick="setSkin('amplify')">Amplify Neon</button>
+      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">Neumorphic Matte</button>
+      <button class="fchip" data-sk="deepviolet" onclick="setSkin('deepviolet')">Deep Violet</button>
+      <button class="fchip" data-sk="vinylwave" onclick="setSkin('vinylwave')">Vinyl Wave</button>
+      <button class="fchip" data-sk="arcdial" onclick="setSkin('arcdial')">Arc Dial Blue</button>
+      <button class="fchip" data-sk="warmpill" onclick="setSkin('warmpill')">Warm Frosted Pill</button>
       <button class="fchip" data-sk="glasscard" onclick="setSkin('glasscard')">Frosted Glass Card</button>
-      <button class="fchip" data-sk="amber" onclick="setSkin('amber')">Warm Amber</button>
       <button class="fchip" data-sk="peach" onclick="setSkin('peach')">Blush Peach</button>
       <button class="fchip" data-sk="frost" onclick="setSkin('frost')">Airy Frost</button>
-      <button class="fchip" data-sk="neu" onclick="setSkin('neu')">Neumorphic</button>
       <button class="fchip" data-sk="wheel" onclick="setSkin('wheel')">Click-Wheel</button>
       <button class="fchip" data-sk="crimson" onclick="setSkin('crimson')">Crimson Dark</button>
-      <button class="fchip" data-sk="amplify" onclick="setSkin('amplify')">Amplify Violet</button>
-      <button class="fchip" data-sk="cream" onclick="setSkin('cream')">Soft Cream</button>
-      <button class="fchip" data-sk="ember" onclick="setSkin('ember')">Crimson Ember</button>
     </div>
 
     <div style="display:flex;gap:8px;margin-top:10px">
@@ -687,7 +748,6 @@ const $=s=>document.querySelector(s),v=$('#v');
 const DEFAULT_SRV='https://personal-player-api.onrender.com';
 const DEFAULT_CH='-1005808978856';
 
-// Zero-Emoji Crisp Vector SVG Icons
 const P={
   play:'<path class="fl" d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/>',
   pause:'<rect class="fl" x="6.5" y="5" width="4" height="14" rx="1.5"/><rect class="fl" x="13.5" y="5" width="4" height="14" rx="1.5"/>',
@@ -698,12 +758,11 @@ const P={
   shuf:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
   heartF:'<path class="fl" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
-  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>',
   dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
-  fs:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
-  min:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+  pip:'<rect x="2" y="4" width="20" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1" class="fl"/>',
   rotate:'<path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.36-2.64L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.36 2.64L21 8"/><path d="M21 3v5h-5"/>',
-  crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  crop:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 12h10"/>',
   native:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',
   x:'<path d="M6 6l12 12M18 6 6 18"/>',
   music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
@@ -715,16 +774,21 @@ const P={
 };
 const I=k=>'<svg viewBox="0 0 24 24">'+P[k]+'</svg>';
 
-// Inject Clean Vector Icons
+// Inject Vector Icons
 $('#ppBtn').innerHTML=I('play');$('#prevBtn').innerHTML=I('prev');$('#nextBtn').innerHTML=I('next');
 $('#shufBtn').innerHTML=I('shuf');$('#heartBtn').innerHTML=I('heart');
-$('#vPlayBtn').innerHTML=I('play');$('#vPrevBtn').innerHTML=I('prev');$('#vNextBtn').innerHTML=I('next');
-$('#vBack10Btn').innerHTML=I('back10');$('#vFwd10Btn').innerHTML=I('fwd10');
-$('#vidDlBtn').innerHTML=I('dl');$('#vidShareBtn').innerHTML=I('share');
-$('#vidNativeBtn').innerHTML=I('native')+'<span>iOS</span>';
-$('#vidRotateBtn').innerHTML=I('rotate')+'<span>Portrait</span>';
+$('#audioDlBtn').innerHTML=I('dl')+'<span>Download</span>';
+$('#audioShareBtn').innerHTML=I('share')+'<span>Share</span>';
+
+$('#vPlayBtn').innerHTML=I('play');
+$('#vBack10Btn').innerHTML=I('back10')+'<span>10</span>';
+$('#vFwd10Btn').innerHTML=I('fwd10')+'<span>10</span>';
+$('#vidPipBtn').innerHTML=I('pip');
 $('#vidCropBtn').innerHTML=I('crop')+'<span>Fit</span>';
-$('#vidFullBtn').innerHTML=I('fs');
+$('#vidRotateBtn').innerHTML=I('rotate');
+$('#vidDlBtn').innerHTML=I('dl')+'<span>Save</span>';
+$('#vidShareBtn').innerHTML=I('share');
+$('#vidNativeBtn').innerHTML=I('native')+'<span>iOS Player</span>';
 $('#vidListToggleBtn').innerHTML=I('list');
 $('#vidCloseBtn').innerHTML=I('x');
 
@@ -751,7 +815,6 @@ function openExternalBrowser(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state==='suspended')ac.resume()});
 
-// Silent Pill Handle Toggle for Bottom Bar
 let dockHidden=false;
 $('#dockTogglePill').onclick=()=>{
   dockHidden=!dockHidden;
@@ -805,7 +868,10 @@ async function shareMediaItem(it){
   else if(navigator.clipboard){await navigator.clipboard.writeText(shareData.url);alert('Stream link copied!')}
 }
 
-// Zero-Lag Audio Seek Bar
+$('#audioDlBtn').onclick=()=>{if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
+$('#audioShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
+
+// Audio Seek Bar
 const seekTrack=$('#seekTrack');
 let isDraggingSeek=false,pendingSeekPct=0;
 function renderSeekPosition(progPct,bufP){
@@ -838,62 +904,42 @@ const commitSeek=()=>{
 seekTrack.addEventListener('pointerup',commitSeek);
 seekTrack.addEventListener('pointercancel',commitSeek);
 
-// ========== INLINE BOT VIDEO BOX + FULLSCREEN LANDSCAPE + NATIVE iOS PLAYER ==========
-const inlineSlot=$('#inlineVideoSlot');
+// ========== FULL-SCREEN iPHONE-STYLE VIDEO THEATRE (NO AUDIO BACKGROUND) ==========
 const theatre=$('#videoTheatre');
-let isVidFullscreen=false,isLandscape=false,cropIdx=0;
-const CROP_MODES=[{cls:'',label:'Fit'},{cls:'crop-fill',label:'Fill'},{cls:'crop-zoom',label:'1.25x'},{cls:'crop-stretch',label:'Stretch'}];
+let isManualLandscape=false,cropIdx=0;
+const CROP_MODES=[{cls:'',label:'Fit'},{cls:'crop-fill',label:'Fill'},{cls:'crop-zoom',label:'Zoom'},{cls:'crop-stretch',label:'Stretch'}];
 
-function openInlineVideo(it){
-  inlineSlot.classList.add('active');
-  theatre.classList.remove('hud-hidden');
+function openFullVideoTheatre(it){
+  document.body.classList.add('video-active');
+  theatre.classList.remove('hud-hidden','manual-landscape');
+  isManualLandscape=false;
   $('#vidTitle').textContent=it.name.split('—')[0].trim();
   renderVideoSideList();
 }
 
 function closeVideoTheatre(){
   v.pause();
-  inlineSlot.classList.remove('active');
-  theatre.classList.remove('is-fullscreen','landscape-mode','hud-hidden');
-  isVidFullscreen=false;isLandscape=false;
-  $('#vidFullBtn').innerHTML=I('fs');
-  $('#vidRotateBtn').innerHTML=I('rotate')+'<span>Portrait</span>';
+  document.body.classList.remove('video-active');
+  theatre.classList.remove('manual-landscape','hud-hidden');
+  isManualLandscape=false;
   $('#vidSideDrawer').classList.remove('open');
 }
 $('#vidCloseBtn').onclick=e=>{e.stopPropagation();closeVideoTheatre()};
 
-// Toggle Fullscreen & Automatic Landscape Orientation Option
-$('#vidFullBtn').onclick=e=>{
-  e.stopPropagation();
-  isVidFullscreen=!isVidFullscreen;
-  theatre.classList.toggle('is-fullscreen',isVidFullscreen);
-  $('#vidFullBtn').innerHTML=I(isVidFullscreen?'min':'fs');
-  if(isVidFullscreen){
-    // Automatically enter Landscape when Fullscreen is tapped
-    isLandscape=true;
-    theatre.classList.add('landscape-mode');
-    $('#vidRotateBtn').innerHTML=I('rotate')+'<span>Landscape</span>';
-  }else{
-    isLandscape=false;
-    theatre.classList.remove('landscape-mode');
-    $('#vidRotateBtn').innerHTML=I('rotate')+'<span>Portrait</span>';
-  }
-};
+// Auto-reset manual rotation if user physically rotates iPhone to landscape/portrait
+window.addEventListener('orientationchange',()=>{
+  isManualLandscape=false;
+  theatre.classList.remove('manual-landscape');
+});
 
-// Switch Between Portrait & Landscape Manually in Fullscreen
+// Manual Portrait <-> Landscape Toggle Button
 $('#vidRotateBtn').onclick=e=>{
   e.stopPropagation();
-  if(!isVidFullscreen){
-    isVidFullscreen=true;
-    theatre.classList.add('is-fullscreen');
-    $('#vidFullBtn').innerHTML=I('min');
-  }
-  isLandscape=!isLandscape;
-  theatre.classList.toggle('landscape-mode',isLandscape);
-  $('#vidRotateBtn').innerHTML=I('rotate')+(isLandscape?'<span>Landscape</span>':'<span>Portrait</span>');
+  isManualLandscape=!isManualLandscape;
+  theatre.classList.toggle('manual-landscape',isManualLandscape);
 };
 
-// Launch iPhone Default Native Player (Supports iOS PiP, AirPlay & Native Landscape)
+// Launch iPhone Built-In Default Native System Player (Supports iOS PiP, AirPlay & Native Controls)
 $('#vidNativeBtn').onclick=e=>{
   e.stopPropagation();
   if(typeof v.webkitEnterFullscreen==='function'){
@@ -903,12 +949,31 @@ $('#vidNativeBtn').onclick=e=>{
   }
 };
 
-// Crop / Aspect Ratio Toggle
+// Picture-in-Picture Button
+$('#vidPipBtn').onclick=async e=>{
+  e.stopPropagation();
+  try{
+    if(document.pictureInPictureElement)await document.exitPictureInPicture();
+    else if(v.requestPictureInPicture)await v.requestPictureInPicture();
+    else if(typeof v.webkitSetPresentationMode==='function')v.webkitSetPresentationMode('picture-in-picture');
+  }catch{}
+};
+
+// Crop / Aspect Toggle
 $('#vidCropBtn').onclick=e=>{
   e.stopPropagation();
   cropIdx=(cropIdx+1)%CROP_MODES.length;
   v.className=CROP_MODES[cropIdx].cls;
   $('#vidCropBtn').innerHTML=I('crop')+'<span>'+CROP_MODES[cropIdx].label+'</span>';
+};
+
+// Video Speed Button
+$('#vidSpdBtn').onclick=e=>{
+  e.stopPropagation();
+  spdIdx=(spdIdx+1)%SPDS.length;
+  v.playbackRate=SPDS[spdIdx];
+  $('#vidSpdBtn').textContent=SPDS[spdIdx]+'x';
+  $('#spdBtn').textContent=SPDS[spdIdx]+'x';
 };
 
 // Right-Side Blurred Video-Only List Toggle
@@ -948,12 +1013,10 @@ function renderVideoSideList(){
   });
 }
 
-// Video Transport, ±10s Skip, Download & Share
+// Video Transport, ±10s Skip, Separate Download & Share
 $('#vPlayBtn').onclick=e=>{e.stopPropagation();v.paused?v.play():v.pause()};
 $('#vBack10Btn').onclick=e=>{e.stopPropagation();if(v.duration)v.currentTime=Math.max(0,v.currentTime-10)};
 $('#vFwd10Btn').onclick=e=>{e.stopPropagation();if(v.duration)v.currentTime=Math.min(v.duration,v.currentTime+10)};
-$('#vPrevBtn').onclick=e=>{e.stopPropagation();step(-1)};
-$('#vNextBtn').onclick=e=>{e.stopPropagation();step(1)};
 $('#vidDlBtn').onclick=e=>{e.stopPropagation();if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#vidShareBtn').onclick=e=>{e.stopPropagation();shareMediaItem(curItemObj)};
 
@@ -969,19 +1032,19 @@ vidSeekTrack.addEventListener('pointermove',e=>{
 });
 vidSeekTrack.addEventListener('pointerup',e=>{e.stopPropagation();commitSeek()});
 
-// Horizontal Swipe-to-Seek + Tap-Only Show/Hide Controls (Never Auto-Closes!)
+// Horizontal Swipe-to-Seek + Tap-Only Show/Hide Controls
 let vSwipeStartX=0,vSwipeStartY=0,vSwipeStartTime=0,vSwiping=false;
 theatre.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.vid-hud-top,.vid-hud-bot,#vidSideDrawer'))return;
+  if(e.target.closest('.ios-vid-top,.ios-vid-center,.ios-vid-bot,#vidSideDrawer'))return;
   vSwipeStartX=e.clientX;vSwipeStartY=e.clientY;
   vSwipeStartTime=v.currentTime||0;vSwiping=false;
 });
 theatre.addEventListener('pointermove',e=>{
   if(!vSwipeStartX||!v.duration)return;
-  const dx=isLandscape?(e.clientY-vSwipeStartY):(e.clientX-vSwipeStartX);
+  const dx=isManualLandscape?(e.clientY-vSwipeStartY):(e.clientX-vSwipeStartX);
   if(Math.abs(dx)>18){
     vSwiping=true;
-    const span=isLandscape?theatre.clientHeight:theatre.clientWidth;
+    const span=isManualLandscape?theatre.clientHeight:theatre.clientWidth;
     const deltaSec=(dx/span)*90;
     const targetSec=Math.max(0,Math.min(v.duration,vSwipeStartTime+deltaSec));
     const sign=deltaSec>=0?'+':'-';
@@ -996,7 +1059,7 @@ theatre.addEventListener('pointerup',e=>{
   if(vSwiping&&v.duration){
     v.currentTime=(pendingSeekPct/100)*v.duration;
     $('#vidSwipeHud').style.opacity=0;
-  }else if(!e.target.closest('.vid-hud-top,.vid-hud-bot,#vidSideDrawer')){
+  }else if(!e.target.closest('.ios-vid-top,.ios-vid-center,.ios-vid-bot,#vidSideDrawer')){
     if($('#vidSideDrawer').classList.contains('open'))$('#vidSideDrawer').classList.remove('open');
     else theatre.classList.toggle('hud-hidden');
   }
@@ -1175,12 +1238,17 @@ $('#quickPlCreateBtn').onclick=()=>{
 
 async function saveOffline(it){
   $('#loadStatus').textContent='SAVING...';
-  $('#vidBufPill').textContent='Saving...';
+  $('#vidDlBtn').innerHTML=I('dl')+'<span>Saving</span>';
   try{
     const r=await fetch(it.streamUrl);const b=await r.blob();
     await req(store('readwrite').put({id:it.id,name:it.name,size:b.size,kind:it.kind,blob:b}));
-    await loadOffline();$('#loadStatus').textContent='SAVED';$('#vidBufPill').textContent='Saved';
-  }catch{$('#loadStatus').textContent='ERROR';$('#vidBufPill').textContent='Error'}
+    await loadOffline();
+    $('#loadStatus').textContent='SAVED';
+    $('#vidDlBtn').innerHTML=I('dl')+'<span>Saved</span>';
+  }catch{
+    $('#loadStatus').textContent='ERROR';
+    $('#vidDlBtn').innerHTML=I('dl')+'<span>Save</span>';
+  }
 }
 
 $('#ff').onchange=async e=>{
@@ -1224,7 +1292,7 @@ function play(it){
   },220);
 
   if(it.kind==='video'){
-    openInlineVideo(it);
+    openFullVideoTheatre(it);
   }else{
     closeVideoTheatre();
   }
@@ -1277,11 +1345,10 @@ function updateBuffer(){
   const end=v.buffered.end(v.buffered.length-1);
   bufPct=Math.min(100,Math.round((end/v.duration)*100));
   $('#loadStatus').textContent=bufPct>=100?'LOADED 100%':`LOADED ${bufPct}%`;
-  $('#vidBufPill').textContent=`${bufPct}%`;
 }
 v.addEventListener('progress',updateBuffer);
 v.addEventListener('loadeddata',updateBuffer);
-v.addEventListener('seeking',()=>{$('#loadStatus').textContent='SEEKING...';$('#vidBufPill').textContent='...'});
+v.addEventListener('seeking',()=>{$('#loadStatus').textContent='SEEKING...'});
 v.addEventListener('seeked',()=>updateBuffer());
 
 v.ontimeupdate=()=>{
@@ -1400,7 +1467,7 @@ $('#volSlider').oninput=e=>{
   if(gainNode)gainNode.gain.value=val/100;else v.volume=Math.min(1,val/100);
 };
 $('#stereoWidth').oninput=e=>{$('#stereoWidthV').textContent=e.target.value+'%'};
-$('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`${SPDS[spdIdx]}x`};
+$('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`${SPDS[spdIdx]}x`;$('#vidSpdBtn').textContent=`${SPDS[spdIdx]}x`};
 $('#repBtn').onclick=()=>{repeat=!repeat;$('#repBtn').classList.toggle('on',repeat)};
 $('#abBtn').onclick=()=>{
   if(loopA===null){loopA=v.currentTime;$('#abBtn').textContent=`A:${tm(loopA)}`;$('#abBtn').classList.add('on')}
@@ -1413,7 +1480,8 @@ let hideArtForViz=false,showHeroTitle=true;
 function syncBodyClasses(){
   const s=localStorage.getItem('ui_skin')||'cyberlime';
   const isLib=document.body.classList.contains('tab-active');
-  document.body.className='skin-'+s+(isLib?' tab-active':'')+(dockHidden?' dock-hidden':'')+(vizFull?' viz-full':'')+(vizOn?'':' viz-off')+(hideArtForViz?' viz-focus':'');
+  const isVid=document.body.classList.contains('video-active');
+  document.body.className='skin-'+s+(isLib?' tab-active':'')+(isVid?' video-active':'')+(dockHidden?' dock-hidden':'')+(vizFull?' viz-full':'')+(vizOn?'':' viz-off')+(hideArtForViz?' viz-focus':'');
 }
 function setSkin(s){
   localStorage.setItem('ui_skin',s);
