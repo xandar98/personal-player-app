@@ -18,6 +18,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 html,body{width:100%;height:100%;margin:0;padding:0;color:var(--tx);font:14px -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;overscroll-behavior:none;overflow:hidden;background:var(--bg)}
+input[type="file"]{display:none!important}
 
 /* ========== 15 SWITCHABLE UI SKINS ========== */
 body.skin-cyberlime{--bg:#050b04;--panel:#091407;--card:rgba(163,230,53,.09);--bd:rgba(190,242,100,.35);--tx:#f4ffe6;--mut:#9ec474;--ac:#a3e635;--ac2:#d9f99d;--glow:rgba(163,230,53,.65)}
@@ -120,7 +121,6 @@ body.video-active #app{opacity:0;pointer-events:none}
 }
 body.video-active #videoTheatre{display:flex}
 
-/* Top Bar: Collapse right next to TG Close | PLAYING FROM | Video List right next to TG Minimize */
 .vp-top-bar{
   display:flex;align-items:center;justify-content:space-between;
   padding:2px 92px 10px 88px;flex:none;z-index:5;min-height:42px
@@ -136,7 +136,6 @@ body.video-active #videoTheatre{display:flex}
 .vp-from-lbl{font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
 .vp-from-name{font-size:12.5px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-/* Wide Edge-to-Edge Video Box */
 .vp-stage{
   position:relative;width:100%;aspect-ratio:16/9;max-height:36dvh;
   background:#000;flex:none;overflow:hidden;touch-action:manipulation;
@@ -146,7 +145,6 @@ body.video-active #videoTheatre{display:flex}
   width:100%;height:100%;object-fit:contain;background:#000;display:block
 }
 
-/* Top-Right Fullscreen Icon (Auto-hides after 5s, returns on single tap -> Opens iOS Default Player) */
 .vp-fs-corner{
   position:absolute;top:12px;right:12px;z-index:10;
   width:36px;height:36px;border-radius:10px;
@@ -158,7 +156,6 @@ body.video-active #videoTheatre{display:flex}
 .vp-fs-corner.auto-hidden{opacity:0;pointer-events:none;transform:scale(.88)}
 .vp-fs-corner:active{transform:scale(.9)}
 
-/* Double-Tap -5s / +5s Visual Ripple Badge */
 .vp-dtap-badge{
   position:absolute;top:50%;transform:translateY(-50%);
   background:rgba(15,15,20,.82);border:1px solid rgba(255,255,255,.24);
@@ -170,13 +167,11 @@ body.video-active #videoTheatre{display:flex}
 .vp-dtap-badge.right{right:18px}
 .vp-dtap-badge.show{opacity:1}
 
-/* Lower Control Body */
 .vp-body{
   flex:1;display:flex;flex-direction:column;justify-content:space-between;
   padding:10px 20px 6px;min-height:0;position:relative
 }
 
-/* Seek Bar + Floating Mini Video Preview Thumbnail While Swiping + Clean Borderless Buffer Text */
 .vp-seek-wrap{width:100%;position:relative}
 .vid-seek-track{position:relative;width:100%;height:28px;display:flex;align-items:center;cursor:pointer;touch-action:none}
 
@@ -208,7 +203,6 @@ body.video-active #videoTheatre{display:flex}
 }
 .vp-buf-status.show{opacity:1}
 
-/* Title & Theme-Colored Heart Row */
 .vp-title-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px
 }
@@ -227,7 +221,6 @@ body.video-active #videoTheatre{display:flex}
 }
 .vp-heart-btn svg{width:24px;height:24px}
 
-/* Exact Transport Layout: [Shuffle] [-10s] [Prev] [Play/Pause] [Next] [+10s] [Repeat] */
 .vp-transport{
   display:flex;align-items:center;justify-content:space-between;
   width:100%;max-width:400px;margin:2px auto
@@ -252,7 +245,6 @@ body.video-active #videoTheatre{display:flex}
 .vp-play-main svg{width:28px;height:28px}
 .vp-play-main:active{transform:scale(.92)}
 
-/* System Media Volume Bar (Dotless Clean Fill Bar Synced with System Volume) */
 .vp-vol-row{
   display:flex;align-items:center;gap:10px;width:100%;padding:2px 0
 }
@@ -262,7 +254,6 @@ body.video-active #videoTheatre{display:flex}
 .vp-vol-fill{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:999px}
 .vp-vol-pct{font-size:10.5px;font-weight:700;color:var(--mut);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 
-/* Bottom Utility Row (+ Playlist, DSP EQ, iOS Player, Videos, Save, Share) */
 .vp-util-row{
   display:flex;align-items:center;justify-content:space-around;
   padding-top:6px;border-top:1px solid var(--bd)
@@ -275,7 +266,6 @@ body.video-active #videoTheatre{display:flex}
 .vp-util-btn svg{width:19px;height:19px}
 .vp-util-btn:active,.vp-util-btn.on{color:var(--ac)}
 
-/* Video-Only Queue Drawer (Centered Close Button) */
 #vidQueueDrawer{
   position:absolute;inset:0;background:var(--panel);z-index:96;
   display:flex;flex-direction:column;
@@ -335,14 +325,12 @@ body.tab-active #nowView{opacity:0;pointer-events:none}
 .hero-3words.swap-anim{opacity:0;transform:translateX(-50%) rotate(var(--hero-tilt)) translateY(10px) scale(.92);filter:blur(6px)}
 body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none}
 
-/* Control Deck */
 .deck{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;padding:0 20px 12px;gap:10px}
 .track-meta-center{text-align:center;max-width:92%;z-index:5;transition:opacity .3s,transform .3s}
 .track-meta-center.swap-anim{opacity:0;transform:translateY(6px)}
 .tm-title{font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-artist{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Dotless Clean Seek Bar (Audio & Video) */
 .seek-box{width:100%;max-width:360px;z-index:6;padding:2px 0}
 .seek-times{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:5px;font-variant-numeric:tabular-nums}
 .load-badge{font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);background:transparent;border:none;padding:0;opacity:0;transition:opacity .2s}
@@ -352,7 +340,6 @@ body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none
 .sl-buf{position:absolute;inset:0 auto 0 0;width:0%;background:rgba(128,128,128,.38);transition:width .15s linear}
 .sl-fill{position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:999px}
 
-/* Exact Audio Transport Layout: [Download] [Shuffle] [Prev] [Play/Pause] [Next] [Heart] [Share] */
 .audio-transport-row{
   display:flex;align-items:center;justify-content:space-between;
   width:100%;max-width:390px;z-index:6;margin:2px auto 0;gap:4px
@@ -379,10 +366,10 @@ body.tab-active #libView{transform:translateY(0)}
 body.dock-hidden #libView{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
 .search-pill-wrap{padding:6px 16px 8px;display:flex;gap:8px;align-items:center}
-.search-pill{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:9px 14px;color:var(--tx);font-size:13.5px;outline:0;-webkit-user-select:text;user-select:text}
+.search-pill{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:9px 14px;color:var(--tx);font-size:13.5px;outline:0;-webkit-user-select:text;user-select:text}
 .filter-strip{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none}
 .filter-strip::-webkit-scrollbar{display:none}
-.fchip{padding:6px 12px;border-radius:16px;background:var(--card);border:1px solid var(--bd);color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.fchip{padding:6px 12px;border-radius:16px;background:var(--card);border:1px solid var(--bd);color:var(--mut);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .fchip.on{background:var(--ac);color:#050804;border-color:transparent;box-shadow:0 4px 14px var(--glow)}
 
 #list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px;margin:0;overscroll-behavior:contain}
@@ -395,6 +382,11 @@ body.dock-hidden #libView{padding-bottom:calc(22px + env(safe-area-inset-bottom)
 .tr-title{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-sub{font-size:11px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-act{background:none;border:0;color:inherit;opacity:.8;padding:6px;cursor:pointer}
+
+.empty-state-card{
+  text-align:center;padding:24px 16px;margin:8px 0;border-radius:18px;
+  background:var(--card);border:1px dashed var(--bd);color:var(--mut);font-size:12.5px;line-height:1.5
+}
 
 /* ========== BOTTOM NAVIGATION BAR (NAVIGATION KEYS ONLY) ========== */
 .dock-wrapper{
@@ -440,7 +432,6 @@ body.video-active .dock-wrapper{display:none}
 input[type=range].set-sl{-webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:999px;background:rgba(128,128,128,.28);outline:0}
 input[type=range].set-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--glow)}
 
-/* Larger 1-Step Equalizer Bars + Single-Number Live Readout */
 .eq-live-readout{
   text-align:center;font-size:13px;font-weight:800;letter-spacing:.5px;
   color:var(--ac);min-height:20px;margin-bottom:6px;font-variant-numeric:tabular-nums
@@ -455,8 +446,8 @@ input[type=range].set-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16p
 .vchip.on{background:var(--ac);color:#050804;border-color:transparent;font-weight:700}
 
 .skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.inline-input-row{display:flex;gap:8px;margin:10px 0}
-.inline-input-row input{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;color:var(--tx);font-size:13px;outline:0;-webkit-user-select:text;user-select:text}
+.inline-input-row{display:flex;gap:8px;margin:6px 0}
+.inline-input-row input{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;color:var(--tx);font-size:12.5px;outline:0;-webkit-user-select:text;user-select:text}
 .sec-lbl{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 6px}
 
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -478,7 +469,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     <button class="vp-icon-btn" id="vidQueueBtn" title="Video Queue"></button>
   </div>
 
-  <!-- Wide Edge-to-Edge Video Box -->
   <div class="vp-stage" id="vpStage">
     <video id="v" playsinline preload="metadata"></video>
     <button class="vp-fs-corner" id="vpFsCornerBtn" title="iPhone Default Fullscreen Player"></button>
@@ -486,9 +476,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     <div class="vp-dtap-badge right" id="dtapRightBadge">+5s</div>
   </div>
 
-  <!-- Theme-Styled Lower Control Deck -->
   <div class="vp-body">
-    <!-- Dotless Seek Bar + Floating Mini Video Preview Thumbnail While Swiping + Clean Borderless Buffer Text -->
     <div class="vp-seek-wrap">
       <div id="scrubPreviewBox">
         <video id="scrubPreviewVid" muted playsinline preload="metadata"></video>
@@ -508,7 +496,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       </div>
     </div>
 
-    <!-- Title, Artist & Theme Heart -->
     <div class="vp-title-row">
       <div class="vp-title-info">
         <div class="vp-song-title" id="vpTitle">Video Title</div>
@@ -517,7 +504,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="vp-heart-btn" id="vpHeartBtn" title="Favourite Video"></button>
     </div>
 
-    <!-- Exact Transport Order: [Shuffle] [-10s] [Prev] [Play] [Next] [+10s] [Repeat] -->
     <div class="vp-transport">
       <button class="vp-ctl" id="vpShufBtn" title="Shuffle"></button>
       <button class="vp-ctl skip10" id="vpBack10Btn" title="Rewind 10s"></button>
@@ -528,7 +514,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="vp-ctl" id="vpRepBtn" title="Repeat"></button>
     </div>
 
-    <!-- System Media Volume Bar (Synced with System Audio/Video Volume) -->
     <div class="vp-vol-row">
       <span id="vpVolLowIcon"></span>
       <div class="vp-vol-track" id="vpVolTrack">
@@ -540,7 +525,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <span class="vp-vol-pct" id="vpVolPct">100%</span>
     </div>
 
-    <!-- Bottom Utility Row -->
     <div class="vp-util-row">
       <button class="vp-util-btn" id="vpAddPlBtn"></button>
       <button class="vp-util-btn" id="vpEqBtn"></button>
@@ -551,7 +535,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     </div>
   </div>
 
-  <!-- Video-Only Queue Drawer (Centered Close Button) -->
   <div id="vidQueueDrawer">
     <div class="vq-head">
       <b>Videos (<span id="vidCountBadge">0</span>)</b>
@@ -588,7 +571,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
         <div class="tm-artist" id="nowSub">Select a track from Library</div>
       </div>
 
-      <!-- Dotless Clean Seek Bar -->
       <div class="seek-box">
         <div class="seek-times">
           <span id="t1">0:00</span>
@@ -603,7 +585,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
         </div>
       </div>
 
-      <!-- Exact Audio Transport Row: [Download] [Shuffle] [Prev] [Play] [Next] [Heart] [Share] -->
       <div class="audio-transport-row">
         <button class="side-ctl" id="audioDlBtn" title="Download Offline"></button>
         <button class="side-ctl" id="shufBtn" title="Shuffle"></button>
@@ -619,7 +600,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   <!-- VIEW 2: LIBRARY & PLAYLISTS -->
   <div id="libView">
     <div class="search-pill-wrap">
-      <input id="q" class="search-pill" type="search" placeholder="Search songs, movies, .mkv, artists..." />
+      <input id="q" class="search-pill" type="search" placeholder="Search songs, movies, .mkv..." />
       <button class="fchip on" id="syncLibBtn">Sync</button>
       <label class="fchip" style="cursor:pointer">+ File<input id="ff" type="file" multiple accept="audio/*,video/*,.mkv,.avi,.mov,.flv"></label>
     </div>
@@ -630,6 +611,12 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="fchip" data-k="fav">Liked</button>
       <button class="fchip" data-k="queue">Queue (<span id="qcnt">0</span>)</button>
       <button class="fchip" data-k="offline">Offline</button>
+    </div>
+
+    <!-- Channel ID Config Row inside TG Cloud Tab -->
+    <div class="inline-input-row" id="tgChannelBar" style="padding:0 16px">
+      <input id="channelIdInput" type="text" placeholder="Channel ID (-100...)" />
+      <button class="fchip" id="saveChSyncBtn">Scan ID</button>
     </div>
 
     <div class="inline-input-row" id="newPlBar" style="display:none;padding:0 16px">
@@ -702,12 +689,11 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- MENU 4: PRO DSP STUDIO (TALLER 1-STEP EQUALIZER + SINGLE-NUMBER READOUT + PERSISTENT SETTINGS) -->
+<!-- MENU 4: PRO DSP STUDIO -->
 <div class="drawer-bg" id="dspDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>Pro DSP Equalizer &amp; Mastering</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
 
-    <!-- Single-Number Live Readout (Shows exact 1-step change for Bass / Mid / Treble) -->
     <div class="eq-live-readout" id="eqLiveReadout">FLAT • 0 dB</div>
 
     <div class="eq-graph-box">
@@ -797,7 +783,8 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 <script>
 const $=s=>document.querySelector(s),v=$('#v'),previewVid=$('#scrubPreviewVid');
 const DEFAULT_SRV='https://personal-player-api.onrender.com';
-const DEFAULT_CH='-1005808978856';
+let activeChannelId=localStorage.getItem('tg_channel_id')||'-1005808978856';
+$('#channelIdInput').value=activeChannelId;
 
 const P={
   play:'<path class="fl" d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/>',
@@ -827,7 +814,6 @@ const P={
 };
 const I=k=>'<svg viewBox="0 0 24 24">'+P[k]+'</svg>';
 
-// Audio Player Icons: [Download] [Shuffle] [Prev] [Play] [Next] [Heart] [Share]
 $('#audioDlBtn').innerHTML=I('dl');
 $('#shufBtn').innerHTML=I('shuf');
 $('#prevBtn').innerHTML=I('prev');
@@ -836,7 +822,6 @@ $('#nextBtn').innerHTML=I('next');
 $('#heartBtn').innerHTML=I('heart');
 $('#audioShareBtn').innerHTML=I('share');
 
-// Apple-Style Video Player Icons
 $('#vidCloseBtn').innerHTML=I('chevDown');
 $('#vidQueueBtn').innerHTML=I('list');
 $('#vpFsCornerBtn').innerHTML=I('fs');
@@ -857,14 +842,12 @@ $('#vpQueueUtilBtn').innerHTML=I('list')+'<span>Videos</span>';
 $('#vpDlBtn').innerHTML=I('dl')+'<span>Save</span>';
 $('#vpShareBtn').innerHTML=I('share')+'<span>Share</span>';
 
-// Bottom Navigation Icons
 $('#navPlayer').innerHTML=I('music')+'<span>Player</span>';
 $('#navLibrary').innerHTML=I('list')+'<span>Library</span>';
 $('#navViz').innerHTML=I('viz')+'<span>Visualizer</span>';
 $('#navDsp').innerHTML=I('eq')+'<span>Sound FX</span>';
 $('#navTheme').innerHTML=I('pal')+'<span>Themes</span>';
 
-// Telegram Mini App Setup
 const TG=window.Telegram&&Telegram.WebApp;
 try{
   TG.ready();TG.expand();
@@ -887,7 +870,6 @@ $('#dockTogglePill').onclick=()=>{
   document.body.classList.toggle('dock-hidden',dockHidden);
 };
 
-// Dynamic Album Art Generator
 const artCache=new Map();
 function getAlbumArt(title,kind='audio'){
   const customCover=localStorage.getItem('custom_cover');
@@ -910,14 +892,12 @@ function getAlbumArt(title,kind='audio'){
 }
 $('#heroImg').src=getAlbumArt('CloudStream','audio');
 
-// State
 let remote=JSON.parse(localStorage.getItem('tg_cache')||'[]');
 let offlineItems=[],queue=[],likedIds=JSON.parse(localStorage.getItem('liked_ids')||'[]');
 let playlists=JSON.parse(localStorage.getItem('user_playlists')||'{}');
 let activeTab='tg',activePl=null,cur=null,curItemObj=null,curKind='audio',shuffle=false,repeat=false,bufPct=0;
-let userManuallyPaused=false;
+let userManuallyPaused=false,tgStatusMsg='';
 
-// Helper to detect both regular Telegram videos AND .mkv / document video files
 const VIDEO_EXT_RE=/\.(mp4|mkv|mov|avi|webm|m4v|flv|ts|3gp)(\s|$|—)/i;
 function detectMediaKind(m){
   if(m.type==='video'||m.kind==='video')return 'video';
@@ -936,7 +916,6 @@ function switchMainView(mode){
 function openDrawer(id){closeDrawers();$('#'+id).classList.add('open');if(id==='dspDrawer')drawEQCurve()}
 function closeDrawers(){document.querySelectorAll('.drawer-bg').forEach(d=>d.classList.remove('open'))}
 
-// Share Helper
 async function shareMediaItem(it){
   if(!it)return;
   const shareData={title:it.name,text:'Streaming via CloudStream Pro: '+it.name,url:it.remote?it.streamUrl:window.location.href};
@@ -947,7 +926,6 @@ async function shareMediaItem(it){
 $('#audioDlBtn').onclick=()=>{if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#audioShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
 
-// ========== DOTLESS ACCURATE SEEK BAR + LIVE MINI VIDEO PREVIEW ==========
 const seekTrack=$('#seekTrack'),vidSeekTrack=$('#vidSeekTrack');
 let isDraggingSeek=false,pendingSeekPct=0,seekLock=false;
 
@@ -992,7 +970,6 @@ function accurateJumpTo(targetSec){
   setTimeout(()=>{seekLock=false},600);
 }
 
-// Audio Seek Bar Dragging
 seekTrack.addEventListener('pointerdown',e=>{
   e.stopPropagation();
   isDraggingSeek=true;seekTrack.setPointerCapture(e.pointerId);
@@ -1014,7 +991,6 @@ seekTrack.addEventListener('pointerup',e=>{
 });
 seekTrack.addEventListener('pointercancel',()=>{isDraggingSeek=false});
 
-// Video Seek Bar Dragging WITH Floating Mini Video Thumbnail Preview
 const previewBox=$('#scrubPreviewBox');
 let lastPreviewSeekTime=0;
 function updateMiniScrubPreview(pct){
@@ -1060,7 +1036,6 @@ const endVidScrub=e=>{
 vidSeekTrack.addEventListener('pointerup',endVidScrub);
 vidSeekTrack.addEventListener('pointercancel',()=>{isDraggingSeek=false;previewBox.classList.remove('show')});
 
-// 60fps Accurate Progress Sync
 function smoothProgressLoop(){
   requestAnimationFrame(smoothProgressLoop);
   if(!isDraggingSeek&&v.duration&&isFinite(v.duration)){
@@ -1077,7 +1052,6 @@ function smoothProgressLoop(){
 }
 smoothProgressLoop();
 
-// ========== APPLE MUSIC VIDEO PLAYER + SEAMLESS NATIVE PLAYER RETURN ==========
 let fsHideTimer=null;
 function showFsCornerBtn(){
   const btn=$('#vpFsCornerBtn');
@@ -1129,7 +1103,6 @@ function closeVideoStudio(){
 }
 $('#vidCloseBtn').onclick=()=>closeVideoStudio();
 
-// Single Tap -> Shows Fullscreen Icon for 5s | Double Tap Right -> +5s Forward, Left -> -5s Backward
 let lastTapTime=0,singleTapTimer=null;
 $('#vpStage').addEventListener('pointerdown',e=>{
   if(e.target.closest('#vpFsCornerBtn'))return;
@@ -1155,7 +1128,6 @@ $('#vpStage').addEventListener('pointerdown',e=>{
   }
 });
 
-// Exact Transport Controls: [Shuffle] [-10s] [Prev] [Play] [Next] [+10s] [Repeat]
 $('#vPlayBtn').onclick=()=>{
   if(v.paused){userManuallyPaused=false;v.play()}
   else{userManuallyPaused=true;v.pause()}
@@ -1176,13 +1148,11 @@ $('#vpRepBtn').onclick=()=>{
 };
 $('#vpHeartBtn').onclick=()=>cur&&toggleLike(cur.id);
 
-// Bottom Utility Row Actions
 $('#vpAddPlBtn').onclick=()=>curItemObj&&openTrackActionSheet(curItemObj);
 $('#vpEqBtn').onclick=()=>openDrawer('dspDrawer');
 $('#vpDlBtn').onclick=()=>{if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#vpShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
 
-// Video-Only Queue Drawer
 function getOnlyVideos(){
   return allPool().filter(x=>detectMediaKind(x)==='video');
 }
@@ -1223,7 +1193,6 @@ $('#vidQueueBtn').onclick=()=>{renderVideoOnlyQueue();$('#vidQueueDrawer').class
 $('#vpQueueUtilBtn').onclick=()=>{renderVideoOnlyQueue();$('#vidQueueDrawer').classList.add('open')};
 $('#vidQueueCloseBtn').onclick=()=>$('#vidQueueDrawer').classList.remove('open');
 
-// ========== SYSTEM MEDIA VOLUME SYNC ==========
 const vpVolTrack=$('#vpVolTrack');
 let isDraggingVol=false;
 function applySystemVolumePct(pct,save=true){
@@ -1236,7 +1205,6 @@ function applySystemVolumePct(pct,save=true){
   if(gainNode)gainNode.gain.value=p/100;
   if(save)localStorage.setItem('sys_vol_pct',String(p));
 }
-// Sync UI automatically if system/hardware volume changes
 v.addEventListener('volumechange',()=>{
   if(!isDraggingVol){
     applySystemVolumePct(v.volume*100,true);
@@ -1254,7 +1222,6 @@ vpVolTrack.addEventListener('pointermove',e=>{
 vpVolTrack.addEventListener('pointerup',()=>{isDraggingVol=false});
 vpVolTrack.addEventListener('pointercancel',()=>{isDraggingVol=false});
 
-// Long-Press Fast Forward & Rewind on Audio Transport
 function bindHoldControl(btn,dir){
   let holdTimer=null,ffInterval=null,didHold=false;
   const startHold=()=>{
@@ -1271,7 +1238,7 @@ function bindHoldControl(btn,dir){
 }
 bindHoldControl($('#nextBtn'),1);bindHoldControl($('#prevBtn'),-1);
 
-// IndexedDB & Cloud Sync (Supports both standard Telegram videos & .mkv document videos)
+// IndexedDB & Cloud Sync
 let db;
 const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('offline-player',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const store=m=>db.transaction('files',m).objectStore('files');
@@ -1282,36 +1249,52 @@ const tm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2
 async function loadOffline(){if(!db)return;offlineItems=await req(store('readonly').getAll())}
 
 async function syncTelegram(silent=false){
-  if(!silent){$('#syncLibBtn').textContent='Syncing...'}
+  const chVal=$('#channelIdInput').value.trim();
+  if(chVal){
+    activeChannelId=chVal;
+    localStorage.setItem('tg_channel_id',chVal);
+  }
+  tgStatusMsg='Waking Render server & scanning Telegram...';
+  if(!silent){$('#syncLibBtn').textContent='Syncing...';renderList()}
   try{
-    await fetch(DEFAULT_SRV+'/sync/'+encodeURIComponent(DEFAULT_CH)+'/500');
+    const syncRes=await fetch(DEFAULT_SRV+'/sync/'+encodeURIComponent(activeChannelId)+'/1000');
+    const syncJson=await syncRes.json().catch(()=>({}));
     const r=await fetch(DEFAULT_SRV+'/library');
     const data=await r.json();
-    remote=data.map(m=>{
-      const rawTitle=(m.title||m.file_name||'Telegram Media');
-      const kd=detectMediaKind(m);
-      return {
-        id:m.id,
-        name:rawTitle+(m.artist?' — '+m.artist:''),
-        size:m.size,
-        kind:kd,
-        remote:true,
-        streamUrl:DEFAULT_SRV+'/stream/'+m.chat_id+'/'+m.msg_id
-      };
-    });
-    localStorage.setItem('tg_cache',JSON.stringify(remote));
-    if(!queue.length)queue=[...remote];
+    if(Array.isArray(data)){
+      remote=data.map(m=>{
+        const rawTitle=(m.title||m.file_name||'Telegram Media');
+        const kd=detectMediaKind(m);
+        return {
+          id:m.id,
+          name:rawTitle+(m.artist?' — '+m.artist:''),
+          size:m.size,
+          kind:kd,
+          remote:true,
+          streamUrl:DEFAULT_SRV+'/stream/'+m.chat_id+'/'+m.msg_id
+        };
+      });
+      localStorage.setItem('tg_cache',JSON.stringify(remote));
+      if(!queue.length)queue=[...remote];
+    }
+    tgStatusMsg=remote.length?'':`0 files found in ${activeChannelId}. Verify Channel ID & make sure @personalplayerbot is Admin.`;
     renderList();
-  }catch{}
-  finally{$('#syncLibBtn').textContent='Sync'}
+  }catch(err){
+    tgStatusMsg='Server waking up or unreachable. Tap Sync again in 15 seconds.';
+    renderList();
+  }finally{
+    $('#syncLibBtn').textContent='Sync';
+  }
 }
 $('#syncLibBtn').onclick=()=>syncTelegram(false);
+$('#saveChSyncBtn').onclick=()=>syncTelegram(false);
 
 $('#filterStrip').onclick=e=>{
   const k=e.target.dataset.k;
   if(!k)return;
   activeTab=k;
   document.querySelectorAll('#filterStrip .fchip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
+  $('#tgChannelBar').style.display=(k==='tg')?'flex':'none';
   $('#newPlBar').style.display=(k==='playlists')?'flex':'none';
   renderList();
 };
@@ -1359,6 +1342,16 @@ function renderList(){
   }
 
   list=list.filter(i=>i.name.toLowerCase().includes(q));
+
+  if(!list.length){
+    const empty=document.createElement('div');
+    empty.className='empty-state-card';
+    empty.textContent=activeTab==='tg'
+      ?(tgStatusMsg||'No Telegram files cached yet. Tap Sync to scan your channel.')
+      :'No files in this section yet.';
+    ul.appendChild(empty);
+    return;
+  }
 
   list.forEach(it=>{
     const kd=detectMediaKind(it);
@@ -1451,7 +1444,6 @@ $('#ff').onchange=async e=>{
   await loadOffline();activeTab='offline';renderList();
 };
 
-// Playback Engine (Fixed CORS Video Playback for Telegram Streams)
 function play(it){
   const kd=detectMediaKind(it);
   if(kd==='audio')initAudioDSP();
@@ -1464,7 +1456,6 @@ function play(it){
   renderSeekPosition(0,0);
   showBufferIndicator(0);
 
-  // Do NOT force crossOrigin on remote Telegram video streams (prevents iOS/Render redirect block)
   v.removeAttribute('crossorigin');
   v.src=url;
   v.load();
@@ -1551,7 +1542,6 @@ v.onpause=()=>{$('#ppBtn').innerHTML=I('play');$('#vPlayBtn').innerHTML=I('play'
 v.onended=()=>repeat?(v.currentTime=0,v.play()):(curKind==='video'?stepVideo(1):step(1));
 $('#shufBtn').onclick=()=>{shuffle=!shuffle;$('#shufBtn').classList.toggle('on',shuffle);$('#vpShufBtn').classList.toggle('on',shuffle)};
 
-// ========== CLEAN BORDERLESS BUFFER INDICATOR ==========
 let isBufferingNow=false;
 function showBufferIndicator(pct){
   if(pct>=100){hideBufferIndicator();return}
@@ -1590,7 +1580,6 @@ v.ontimeupdate=()=>{
   if(loopA!==null&&loopB!==null&&v.currentTime>=loopB)v.currentTime=loopA;
 };
 
-// ========== PRO DSP EQUALIZER (1-STEP, TALLER BARS, SINGLE-NUMBER READOUT, PERSISTENT SETTINGS) ==========
 const FREQS=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const BAND_NAMES=['SUB-BASS 31Hz','BASS 62Hz','BASS 125Hz','LOW-MID 250Hz','MID 500Hz','VOCAL 1kHz','PRESENCE 2kHz','TREBLE 4kHz','AIR 8kHz','BRILLIANCE 16kHz'];
 const PRESETS={
@@ -1747,7 +1736,6 @@ $('#abBtn').onclick=()=>{
   else{loopA=null;loopB=null;$('#abBtn').textContent='A-B Loop';$('#abBtn').classList.remove('on')}
 };
 
-// Skins, 3-Word Title Studio & Wallpaper Studio
 let hideArtForViz=localStorage.getItem('viz_hide_art')==='1';
 let showHeroTitle=localStorage.getItem('show_hero_title')!=='0';
 
@@ -1832,7 +1820,6 @@ $('#wpBrightSlider').oninput=e=>{
   localStorage.setItem('wp_bright',br);
 };
 
-// 3D Fibonacci Sphere & 220 Visualizers
 const VIZ_CATS=['3D Sphere','Bars','Mirror','Sunburst','DNA Helix','Wave','VU Matrix','Orbitals','Particles','Kaleido','Tunnel'];
 let vizOn=localStorage.getItem('viz_on')!=='0';
 let vizFull=false,vizStyle=+(localStorage.getItem('viz_style')||0),vizCat=Math.floor(vizStyle/20);
@@ -2032,16 +2019,14 @@ function vizLoop(){
 }
 vizLoop();
 
-// Boot & Restore All Persistent Settings (Never Resets on Reopen)
+// Boot & Restore All Persistent Settings
 (async()=>{
   try{db=await openDB();await loadOffline()}catch{}
   setSkin(localStorage.getItem('ui_skin')||'cyberlime');
 
-  // Restore System Media Volume
   const savedVol=localStorage.getItem('sys_vol_pct');
   applySystemVolumePct(savedVol!==null?+savedVol:100,false);
 
-  // Restore DSP & EQ Toggles
   $('#eqOnBtn').classList.toggle('on',eqOn);$('#eqOnBtn').textContent='EQ: '+(eqOn?'ON':'OFF');
   $('#compBtn').classList.toggle('on',compOn);
   $('#fx8dBtn').classList.toggle('on',fx8d);
@@ -2053,7 +2038,6 @@ vizLoop();
   $('#vpRepBtn').classList.toggle('on',repeat);
   const sw=localStorage.getItem('dsp_stereo_w');if(sw){$('#stereoWidth').value=sw;$('#stereoWidthV').textContent=sw+'%'}
 
-  // Restore Visualizer Settings
   $('#vzOnBtn').classList.toggle('on',vizOn);$('#vzOnBtn').textContent='Viz: '+(vizOn?'ON':'OFF');
   $('#vzHideArtBtn').classList.toggle('on',hideArtForViz);
   $('#bassSens').value=Math.round(bassSens*100);$('#bassSensV').textContent=bassSens.toFixed(1)+'x';
@@ -2062,7 +2046,6 @@ vizLoop();
   $('#dotDensity').value=maxDots;$('#dotDensityV').textContent=maxDots;
   document.querySelectorAll('#freqTargetStrip .fchip').forEach(b=>b.classList.toggle('on',b.dataset.ft===freqTarget));
 
-  // Restore Hero Title & Wallpaper
   const hf=localStorage.getItem('hero_font');if(hf)document.documentElement.style.setProperty('--hero-font',hf);
   const hc=localStorage.getItem('hero_color');if(hc)document.documentElement.style.setProperty('--hero-color',hc);
   const hg=localStorage.getItem('hero_glow');if(hg)document.documentElement.style.setProperty('--hero-glow',hg);
@@ -2083,4 +2066,4 @@ vizLoop();
   if(remote.length){queue=[...remote];renderList()}
   syncTelegram(true);
 })();
-</script></body></html>
+</script></body></html> 
