@@ -120,7 +120,7 @@ body.video-active #app{opacity:0;pointer-events:none}
 }
 body.video-active #videoTheatre{display:flex}
 
-/* Top Bar: Positioned right next to TG's top-left Close (padding-left: 88px) & top-right Minimize/Reload (padding-right: 92px) */
+/* Top Bar: Collapse right next to TG Close | PLAYING FROM | Video List right next to TG Minimize */
 .vp-top-bar{
   display:flex;align-items:center;justify-content:space-between;
   padding:2px 92px 10px 88px;flex:none;z-index:5;min-height:42px
@@ -136,7 +136,7 @@ body.video-active #videoTheatre{display:flex}
 .vp-from-lbl{font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
 .vp-from-name{font-size:12.5px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 
-/* Wide Edge-to-Edge Video Box (Original Position) */
+/* Wide Edge-to-Edge Video Box */
 .vp-stage{
   position:relative;width:100%;aspect-ratio:16/9;max-height:36dvh;
   background:#000;flex:none;overflow:hidden;touch-action:manipulation;
@@ -176,11 +176,10 @@ body.video-active #videoTheatre{display:flex}
   padding:10px 20px 6px;min-height:0;position:relative
 }
 
-/* Seek Bar + Floating Mini Video Preview Thumbnail While Swiping */
+/* Seek Bar + Floating Mini Video Preview Thumbnail While Swiping + Clean Borderless Buffer Text */
 .vp-seek-wrap{width:100%;position:relative}
 .vid-seek-track{position:relative;width:100%;height:28px;display:flex;align-items:center;cursor:pointer;touch-action:none}
 
-/* Live Mini Video Preview Box that follows finger during time-bar swipe */
 #scrubPreviewBox{
   position:absolute;bottom:34px;left:0%;transform:translateX(-50%);
   width:116px;height:66px;border-radius:10px;overflow:hidden;
@@ -202,7 +201,6 @@ body.video-active #videoTheatre{display:flex}
   display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:600;
   color:var(--mut);font-variant-numeric:tabular-nums;margin-top:1px
 }
-/* Clean Borderless Buffer Text (Matches "PLAYING FROM" font style, zero background/border) */
 .vp-buf-status{
   font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
   color:var(--mut);background:transparent;border:none;padding:0;
@@ -254,15 +252,15 @@ body.video-active #videoTheatre{display:flex}
 .vp-play-main svg{width:28px;height:28px}
 .vp-play-main:active{transform:scale(.92)}
 
-/* Bottom Volume Slider */
+/* System Media Volume Bar (Dotless Clean Fill Bar Synced with System Volume) */
 .vp-vol-row{
-  display:flex;align-items:center;gap:12px;width:100%;padding:2px 0
+  display:flex;align-items:center;gap:10px;width:100%;padding:2px 0
 }
 .vp-vol-row svg{width:17px;height:17px;color:var(--mut);flex:none}
 .vp-vol-track{position:relative;flex:1;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none}
-.vp-vol-rail{position:relative;width:100%;height:5px;border-radius:999px;background:rgba(128,128,128,.28);overflow:hidden}
-.vp-vol-fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--ac)}
-.vp-vol-thumb{position:absolute;left:100%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2.5px solid var(--ac);box-shadow:0 0 10px var(--glow);pointer-events:none}
+.vp-vol-rail{position:relative;width:100%;height:6px;border-radius:999px;background:rgba(128,128,128,.26);overflow:hidden}
+.vp-vol-fill{position:absolute;inset:0 auto 0 0;width:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:999px}
+.vp-vol-pct{font-size:10.5px;font-weight:700;color:var(--mut);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
 
 /* Bottom Utility Row (+ Playlist, DSP EQ, iOS Player, Videos, Save, Share) */
 .vp-util-row{
@@ -344,46 +342,28 @@ body.viz-focus .art-frame,body.viz-full .art-frame{opacity:0;pointer-events:none
 .tm-title{font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-artist{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Seek Bar */
+/* Dotless Clean Seek Bar (Audio & Video) */
 .seek-box{width:100%;max-width:360px;z-index:6;padding:2px 0}
 .seek-times{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--mut);margin-bottom:5px;font-variant-numeric:tabular-nums}
 .load-badge{font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--mut);background:transparent;border:none;padding:0;opacity:0;transition:opacity .2s}
 .load-badge.show{opacity:1}
 .slider-track{position:relative;width:100%;height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}
-.sl-rail{position:relative;width:100%;height:5px;border-radius:4px;background:rgba(128,128,128,.24);overflow:hidden;pointer-events:none}
+.sl-rail{position:relative;width:100%;height:6px;border-radius:999px;background:rgba(128,128,128,.24);overflow:hidden;pointer-events:none}
 .sl-buf{position:absolute;inset:0 auto 0 0;width:0%;background:rgba(128,128,128,.38);transition:width .15s linear}
-.sl-fill{position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.sl-thumb{position:absolute;left:0%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 0 12px var(--glow);pointer-events:none}
+.sl-fill{position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:999px}
 
-/* Strictly Centered Symmetric Audio Transport Controls */
-.jog-grid{
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
-  width:100%;max-width:340px;z-index:6;margin:2px auto 0
+/* Exact Audio Transport Layout: [Download] [Shuffle] [Prev] [Play/Pause] [Next] [Heart] [Share] */
+.audio-transport-row{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:390px;z-index:6;margin:2px auto 0;gap:4px
 }
-.jog-left{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-right:14px}
-.jog-right{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding-left:14px}
-
-.side-ctl{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--mut);display:grid;place-items:center;cursor:pointer}
-.side-ctl.on{color:#fff;background:var(--ac);border-color:transparent}
-.mid-ctl{width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+.side-ctl{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--mut);display:grid;place-items:center;cursor:pointer;flex:none}
+.side-ctl svg{width:16px;height:16px}
+.side-ctl.on{color:#050804;background:var(--ac);border-color:transparent}
+.mid-ctl{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);display:grid;place-items:center;cursor:pointer;flex:none}
 .mid-ctl:active,.side-ctl:active{transform:scale(.9)}
-.play-core{width:62px;height:62px;border-radius:50%;background:var(--ac);color:#060914;border:0;display:grid;place-items:center;box-shadow:0 0 26px var(--glow);cursor:pointer;transition:transform .14s}
+.play-core{width:60px;height:60px;border-radius:50%;background:var(--ac);color:#060914;border:0;display:grid;place-items:center;box-shadow:0 0 26px var(--glow);cursor:pointer;transition:transform .14s;flex:none}
 .play-core:active{transform:scale(.92)}
-
-/* Separate Download & Share Row */
-.audio-quick-actions{
-  display:flex;align-items:center;justify-content:flex-end;gap:8px;
-  width:100%;max-width:360px;margin-top:4px;z-index:6
-}
-.aq-pill{
-  height:32px;padding:0 13px;border-radius:999px;
-  background:var(--card);border:1px solid var(--bd);
-  color:var(--tx);font-size:11.5px;font-weight:700;
-  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
-  backdrop-filter:blur(12px)
-}
-.aq-pill svg{width:14px;height:14px}
-.aq-pill:active{transform:scale(.94)}
 
 .ff-toast{position:fixed;top:calc(56px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:20px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 
@@ -450,20 +430,25 @@ body.video-active .dock-wrapper{display:none}
 /* ========== DRAWERS ========== */
 .drawer-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:98;align-items:flex-end;justify-content:center}
 .drawer-bg.open{display:flex}
-.sheet{width:100%;max-width:520px;max-height:85dvh;overflow-y:auto;background:var(--panel);color:var(--tx);border-top:1px solid var(--bd);border-radius:26px 26px 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.65);backdrop-filter:blur(24px)}
-.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet{width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;background:var(--panel);color:var(--tx);border-top:1px solid var(--bd);border-radius:26px 26px 0 0;padding:16px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.65);backdrop-filter:blur(24px)}
+.sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sh-head b{font-size:16px}
 
 .row-ctl{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px;color:var(--mut)}
 .row-ctl span:first-child{min-width:118px}
 .row-ctl span:last-child{min-width:42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tx);font-weight:600}
-input[type=range].set-sl{-webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:2px;background:rgba(128,128,128,.28);outline:0}
+input[type=range].set-sl{-webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:999px;background:rgba(128,128,128,.28);outline:0}
 input[type=range].set-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--glow)}
 
-.eq-graph-box{width:100%;height:68px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--bd);margin-bottom:10px;overflow:hidden;position:relative}
-.eq-cols{display:flex;gap:3px;height:132px;margin-top:8px}
-.eq-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9.5px;color:var(--mut)}
-.eq-col input[type=range]{writing-mode:bt-lr;-webkit-appearance:slider-vertical;width:22px;height:96px;accent-color:var(--ac)}
+/* Larger 1-Step Equalizer Bars + Single-Number Live Readout */
+.eq-live-readout{
+  text-align:center;font-size:13px;font-weight:800;letter-spacing:.5px;
+  color:var(--ac);min-height:20px;margin-bottom:6px;font-variant-numeric:tabular-nums
+}
+.eq-graph-box{width:100%;height:68px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--bd);margin-bottom:8px;overflow:hidden;position:relative}
+.eq-cols{display:flex;gap:4px;height:184px;margin-top:10px;padding:4px 0}
+.eq-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:10px;font-weight:600;color:var(--mut)}
+.eq-col input[type=range]{writing-mode:bt-lr;-webkit-appearance:slider-vertical;width:26px;height:152px;accent-color:var(--ac);cursor:pointer}
 
 .vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:160px;overflow-y:auto;margin-top:10px}
 .vchip{padding:7px 4px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--tx);font-size:11px;text-align:center;cursor:pointer}
@@ -484,7 +469,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 
 <!-- ========== APPLE MUSIC STYLE VIDEO PLAYER ========== -->
 <div id="videoTheatre">
-  <!-- Top Header: Collapse right next to TG Close | PLAYING FROM | Video List right next to TG Minimize -->
   <div class="vp-top-bar">
     <button class="vp-icon-btn" id="vidCloseBtn" title="Back to Library"></button>
     <div class="vp-from-box">
@@ -494,9 +478,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
     <button class="vp-icon-btn" id="vidQueueBtn" title="Video Queue"></button>
   </div>
 
-  <!-- Wide Edge-to-Edge Video Box (Original Position) -->
+  <!-- Wide Edge-to-Edge Video Box -->
   <div class="vp-stage" id="vpStage">
-    <video id="v" playsinline preload="auto"></video>
+    <video id="v" playsinline preload="metadata"></video>
     <button class="vp-fs-corner" id="vpFsCornerBtn" title="iPhone Default Fullscreen Player"></button>
     <div class="vp-dtap-badge left" id="dtapLeftBadge">-5s</div>
     <div class="vp-dtap-badge right" id="dtapRightBadge">+5s</div>
@@ -504,7 +488,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 
   <!-- Theme-Styled Lower Control Deck -->
   <div class="vp-body">
-    <!-- Seek Bar + Floating Mini Video Preview Thumbnail While Swiping + Clean Borderless Buffer Text -->
+    <!-- Dotless Seek Bar + Floating Mini Video Preview Thumbnail While Swiping + Clean Borderless Buffer Text -->
     <div class="vp-seek-wrap">
       <div id="scrubPreviewBox">
         <video id="scrubPreviewVid" muted playsinline preload="metadata"></video>
@@ -516,7 +500,6 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
           <div class="sl-buf" id="vSlBuf"></div>
           <div class="sl-fill" id="vSlFill"></div>
         </div>
-        <div class="sl-thumb" id="vSlThumb"></div>
       </div>
       <div class="vp-seek-times">
         <span id="vtElapsed">0:00</span>
@@ -545,19 +528,19 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="vp-ctl" id="vpRepBtn" title="Repeat"></button>
     </div>
 
-    <!-- Bottom Volume Slider -->
+    <!-- System Media Volume Bar (Synced with System Audio/Video Volume) -->
     <div class="vp-vol-row">
       <span id="vpVolLowIcon"></span>
       <div class="vp-vol-track" id="vpVolTrack">
         <div class="vp-vol-rail">
           <div class="vp-vol-fill" id="vpVolFill"></div>
         </div>
-        <div class="vp-vol-thumb" id="vpVolThumb"></div>
       </div>
       <span id="vpVolHighIcon"></span>
+      <span class="vp-vol-pct" id="vpVolPct">100%</span>
     </div>
 
-    <!-- Bottom Utility Row (+ Playlist, DSP EQ, iOS Player, Videos, Save, Share) -->
+    <!-- Bottom Utility Row -->
     <div class="vp-util-row">
       <button class="vp-util-btn" id="vpAddPlBtn"></button>
       <button class="vp-util-btn" id="vpEqBtn"></button>
@@ -605,6 +588,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
         <div class="tm-artist" id="nowSub">Select a track from Library</div>
       </div>
 
+      <!-- Dotless Clean Seek Bar -->
       <div class="seek-box">
         <div class="seek-times">
           <span id="t1">0:00</span>
@@ -616,27 +600,18 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
             <div class="sl-buf" id="slBuf"></div>
             <div class="sl-fill" id="slFill"></div>
           </div>
-          <div class="sl-thumb" id="slThumb"></div>
         </div>
       </div>
 
-      <!-- Strictly Centered Audio Controls -->
-      <div class="jog-grid">
-        <div class="jog-left">
-          <button class="side-ctl" id="shufBtn" title="Shuffle"></button>
-          <button class="mid-ctl" id="prevBtn" title="Tap: Prev | Hold: Rewind"></button>
-        </div>
+      <!-- Exact Audio Transport Row: [Download] [Shuffle] [Prev] [Play] [Next] [Heart] [Share] -->
+      <div class="audio-transport-row">
+        <button class="side-ctl" id="audioDlBtn" title="Download Offline"></button>
+        <button class="side-ctl" id="shufBtn" title="Shuffle"></button>
+        <button class="mid-ctl" id="prevBtn" title="Tap: Prev | Hold: Rewind"></button>
         <button class="play-core" id="ppBtn" title="Play / Pause"></button>
-        <div class="jog-right">
-          <button class="mid-ctl" id="nextBtn" title="Tap: Next | Hold: Fast Forward"></button>
-          <button class="side-ctl" id="heartBtn" title="Favourite Track"></button>
-        </div>
-      </div>
-
-      <!-- Separate Download & Share Buttons -->
-      <div class="audio-quick-actions">
-        <button class="aq-pill" id="audioDlBtn"></button>
-        <button class="aq-pill" id="audioShareBtn"></button>
+        <button class="mid-ctl" id="nextBtn" title="Tap: Next | Hold: Fast Forward"></button>
+        <button class="side-ctl" id="heartBtn" title="Favourite Track"></button>
+        <button class="side-ctl" id="audioShareBtn" title="Share"></button>
       </div>
     </div>
   </div>
@@ -644,9 +619,9 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   <!-- VIEW 2: LIBRARY & PLAYLISTS -->
   <div id="libView">
     <div class="search-pill-wrap">
-      <input id="q" class="search-pill" type="search" placeholder="Search songs, movies, artists..." />
+      <input id="q" class="search-pill" type="search" placeholder="Search songs, movies, .mkv, artists..." />
       <button class="fchip on" id="syncLibBtn">Sync</button>
-      <label class="fchip" style="cursor:pointer">+ File<input id="ff" type="file" multiple accept="audio/*,video/*"></label>
+      <label class="fchip" style="cursor:pointer">+ File<input id="ff" type="file" multiple accept="audio/*,video/*,.mkv,.avi,.mov,.flv"></label>
     </div>
 
     <div class="filter-strip" id="filterStrip">
@@ -727,10 +702,13 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
   </div>
 </div>
 
-<!-- MENU 4: PRO DSP STUDIO -->
+<!-- MENU 4: PRO DSP STUDIO (TALLER 1-STEP EQUALIZER + SINGLE-NUMBER READOUT + PERSISTENT SETTINGS) -->
 <div class="drawer-bg" id="dspDrawer" onclick="if(event.target===this)closeDrawers()">
   <div class="sheet">
     <div class="sh-head"><b>Pro DSP Equalizer &amp; Mastering</b><button class="fchip" onclick="closeDrawers()">✕</button></div>
+
+    <!-- Single-Number Live Readout (Shows exact 1-step change for Bass / Mid / Treble) -->
+    <div class="eq-live-readout" id="eqLiveReadout">FLAT • 0 dB</div>
 
     <div class="eq-graph-box">
       <svg id="eqCurveSvg" viewBox="0 0 360 68" style="width:100%;height:100%">
@@ -751,7 +729,7 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
       <button class="fchip" id="repBtn">Repeat</button>
     </div>
 
-    <div class="row-ctl"><span>Preamp Gain</span><input class="set-sl" id="volSlider" type="range" min="0" max="150" value="100"><span id="volPct">100%</span></div>
+    <div class="row-ctl"><span>System Media Vol</span><input class="set-sl" id="volSlider" type="range" min="0" max="100" step="1" value="100"><span id="volPct">100%</span></div>
     <div class="row-ctl"><span>Stereo Width</span><input class="set-sl" id="stereoWidth" type="range" min="0" max="200" value="100"><span id="stereoWidthV">100%</span></div>
 
     <div class="filter-strip" id="eqPresets" style="padding:4px 0"></div>
@@ -849,11 +827,14 @@ const P={
 };
 const I=k=>'<svg viewBox="0 0 24 24">'+P[k]+'</svg>';
 
-// Audio Player Icons
-$('#ppBtn').innerHTML=I('play');$('#prevBtn').innerHTML=I('prev');$('#nextBtn').innerHTML=I('next');
-$('#shufBtn').innerHTML=I('shuf');$('#heartBtn').innerHTML=I('heart');
-$('#audioDlBtn').innerHTML=I('dl')+'<span>Download</span>';
-$('#audioShareBtn').innerHTML=I('share')+'<span>Share</span>';
+// Audio Player Icons: [Download] [Shuffle] [Prev] [Play] [Next] [Heart] [Share]
+$('#audioDlBtn').innerHTML=I('dl');
+$('#shufBtn').innerHTML=I('shuf');
+$('#prevBtn').innerHTML=I('prev');
+$('#ppBtn').innerHTML=I('play');
+$('#nextBtn').innerHTML=I('next');
+$('#heartBtn').innerHTML=I('heart');
+$('#audioShareBtn').innerHTML=I('share');
 
 // Apple-Style Video Player Icons
 $('#vidCloseBtn').innerHTML=I('chevDown');
@@ -936,6 +917,15 @@ let playlists=JSON.parse(localStorage.getItem('user_playlists')||'{}');
 let activeTab='tg',activePl=null,cur=null,curItemObj=null,curKind='audio',shuffle=false,repeat=false,bufPct=0;
 let userManuallyPaused=false;
 
+// Helper to detect both regular Telegram videos AND .mkv / document video files
+const VIDEO_EXT_RE=/\.(mp4|mkv|mov|avi|webm|m4v|flv|ts|3gp)(\s|$|—)/i;
+function detectMediaKind(m){
+  if(m.type==='video'||m.kind==='video')return 'video';
+  const full=(m.title||m.name||'')+' '+(m.file_name||'');
+  if(VIDEO_EXT_RE.test(full))return 'video';
+  return 'audio';
+}
+
 function switchMainView(mode){
   const isLib=(mode==='library');
   document.body.classList.toggle('tab-active',isLib);
@@ -957,15 +947,15 @@ async function shareMediaItem(it){
 $('#audioDlBtn').onclick=()=>{if(curItemObj&&curItemObj.remote)saveOffline(curItemObj)};
 $('#audioShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
 
-// ========== 100% ACCURATE SEEK BAR + LIVE MINI VIDEO PREVIEW THUMBNAIL + NO REPEATED DIALOGUE ==========
+// ========== DOTLESS ACCURATE SEEK BAR + LIVE MINI VIDEO PREVIEW ==========
 const seekTrack=$('#seekTrack'),vidSeekTrack=$('#vidSeekTrack');
 let isDraggingSeek=false,pendingSeekPct=0,seekLock=false;
 
 function renderSeekPosition(progPct,bufP){
   const p=Math.max(0,Math.min(100,progPct));
   const b=Math.max(p,Math.min(100,bufP));
-  $('#slFill').style.width=p+'%';$('#slBuf').style.width=b+'%';$('#slThumb').style.left=p+'%';
-  $('#vSlFill').style.width=p+'%';$('#vSlBuf').style.width=b+'%';$('#vSlThumb').style.left=p+'%';
+  $('#slFill').style.width=p+'%';$('#slBuf').style.width=b+'%';
+  $('#vSlFill').style.width=p+'%';$('#vSlBuf').style.width=b+'%';
 }
 
 function getClientPct(el,clientX){
@@ -973,14 +963,12 @@ function getClientPct(el,clientX){
   return Math.max(0,Math.min(100,((clientX-rect.left)/rect.width)*100));
 }
 
-// Accurate & Clean Seek Helper (Prevents Repeated Dialogue / Audio Overlap)
 function accurateJumpTo(targetSec){
   if(!v.duration||!isFinite(v.duration)||seekLock)return;
   seekLock=true;
   const clamped=Math.max(0,Math.min(v.duration-0.05,targetSec));
   const shouldPlay=!userManuallyPaused;
 
-  // Flush audio pipeline momentarily so WebAudio buffer never repeats prior dialogue
   if(gainNode&&ac)gainNode.gain.setValueAtTime(0,ac.currentTime);
   v.pause();
   v.currentTime=clamped;
@@ -998,9 +986,7 @@ function accurateJumpTo(targetSec){
       const userVol=(+$('#volSlider').value)/100;
       gainNode.gain.setValueAtTime(userVol,ac.currentTime);
     }
-    if(shouldPlay){
-      v.play().catch(()=>{});
-    }
+    if(shouldPlay)v.play().catch(()=>{});
   };
   v.addEventListener('seeked',finishSeek,{once:true});
   setTimeout(()=>{seekLock=false},600);
@@ -1028,13 +1014,12 @@ seekTrack.addEventListener('pointerup',e=>{
 });
 seekTrack.addEventListener('pointercancel',()=>{isDraggingSeek=false});
 
-// Video Seek Bar Dragging WITH Floating Mini Video Thumbnail Preview Following Finger
+// Video Seek Bar Dragging WITH Floating Mini Video Thumbnail Preview
 const previewBox=$('#scrubPreviewBox');
 let lastPreviewSeekTime=0;
 function updateMiniScrubPreview(pct){
   if(!v.duration||!isFinite(v.duration))return;
   const targetSec=(pct/100)*v.duration;
-  // Clamp left position so mini box stays nicely inside screen edges
   const clampedLeft=Math.max(16,Math.min(84,pct));
   previewBox.style.left=clampedLeft+'%';
   previewBox.classList.add('show');
@@ -1109,7 +1094,6 @@ function launchNativeIosPlayer(){
   }
 }
 
-// Keep playing seamlessly when iPhone default native fullscreen player is closed (unless user manually paused)
 v.addEventListener('webkitendfullscreen',()=>{
   if(!userManuallyPaused&&curKind==='video'){
     setTimeout(()=>{if(!userManuallyPaused)v.play().catch(()=>{})},80);
@@ -1200,7 +1184,7 @@ $('#vpShareBtn').onclick=()=>{shareMediaItem(curItemObj)};
 
 // Video-Only Queue Drawer
 function getOnlyVideos(){
-  return allPool().filter(x=>x.kind==='video');
+  return allPool().filter(x=>detectMediaKind(x)==='video');
 }
 function stepVideo(dir){
   const vids=getOnlyVideos();
@@ -1239,25 +1223,33 @@ $('#vidQueueBtn').onclick=()=>{renderVideoOnlyQueue();$('#vidQueueDrawer').class
 $('#vpQueueUtilBtn').onclick=()=>{renderVideoOnlyQueue();$('#vidQueueDrawer').classList.add('open')};
 $('#vidQueueCloseBtn').onclick=()=>$('#vidQueueDrawer').classList.remove('open');
 
-// Video Bottom Volume Slider Dragging
+// ========== SYSTEM MEDIA VOLUME SYNC ==========
 const vpVolTrack=$('#vpVolTrack');
 let isDraggingVol=false;
-function setPlayerVolumePct(pct){
-  const p=Math.max(0,Math.min(100,pct));
+function applySystemVolumePct(pct,save=true){
+  const p=Math.max(0,Math.min(100,Math.round(pct)));
   $('#vpVolFill').style.width=p+'%';
-  $('#vpVolThumb').style.left=p+'%';
+  $('#vpVolPct').textContent=p+'%';
   $('#volSlider').value=p;
-  $('#volPct').textContent=Math.round(p)+'%';
-  if(gainNode)gainNode.gain.value=p/100;
+  $('#volPct').textContent=p+'%';
   v.volume=p/100;
+  if(gainNode)gainNode.gain.value=p/100;
+  if(save)localStorage.setItem('sys_vol_pct',String(p));
 }
+// Sync UI automatically if system/hardware volume changes
+v.addEventListener('volumechange',()=>{
+  if(!isDraggingVol){
+    applySystemVolumePct(v.volume*100,true);
+  }
+});
+
 vpVolTrack.addEventListener('pointerdown',e=>{
   isDraggingVol=true;vpVolTrack.setPointerCapture(e.pointerId);
-  setPlayerVolumePct(getClientPct(vpVolTrack,e.clientX));
+  applySystemVolumePct(getClientPct(vpVolTrack,e.clientX));
 });
 vpVolTrack.addEventListener('pointermove',e=>{
   if(!isDraggingVol)return;
-  setPlayerVolumePct(getClientPct(vpVolTrack,e.clientX));
+  applySystemVolumePct(getClientPct(vpVolTrack,e.clientX));
 });
 vpVolTrack.addEventListener('pointerup',()=>{isDraggingVol=false});
 vpVolTrack.addEventListener('pointercancel',()=>{isDraggingVol=false});
@@ -1279,7 +1271,7 @@ function bindHoldControl(btn,dir){
 }
 bindHoldControl($('#nextBtn'),1);bindHoldControl($('#prevBtn'),-1);
 
-// IndexedDB & Cloud Sync
+// IndexedDB & Cloud Sync (Supports both standard Telegram videos & .mkv document videos)
 let db;
 const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('offline-player',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const store=m=>db.transaction('files',m).objectStore('files');
@@ -1295,11 +1287,18 @@ async function syncTelegram(silent=false){
     await fetch(DEFAULT_SRV+'/sync/'+encodeURIComponent(DEFAULT_CH)+'/500');
     const r=await fetch(DEFAULT_SRV+'/library');
     const data=await r.json();
-    remote=data.map(m=>({
-      id:m.id,name:m.title+(m.artist?' — '+m.artist:''),size:m.size,
-      kind:m.type==='video'?'video':'audio',remote:true,
-      streamUrl:DEFAULT_SRV+'/stream/'+m.chat_id+'/'+m.msg_id
-    }));
+    remote=data.map(m=>{
+      const rawTitle=(m.title||m.file_name||'Telegram Media');
+      const kd=detectMediaKind(m);
+      return {
+        id:m.id,
+        name:rawTitle+(m.artist?' — '+m.artist:''),
+        size:m.size,
+        kind:kd,
+        remote:true,
+        streamUrl:DEFAULT_SRV+'/stream/'+m.chat_id+'/'+m.msg_id
+      };
+    });
     localStorage.setItem('tg_cache',JSON.stringify(remote));
     if(!queue.length)queue=[...remote];
     renderList();
@@ -1362,18 +1361,19 @@ function renderList(){
   list=list.filter(i=>i.name.toLowerCase().includes(q));
 
   list.forEach(it=>{
+    const kd=detectMediaKind(it);
     const isCur=cur&&cur.id===it.id;
     const isLiked=likedIds.includes(it.id);
     const li=document.createElement('li');
     li.className='track-row'+(isCur?' cur':'');
     const parts=it.name.split('—');
     const titleStr=parts[0].trim();
-    const artUri=getAlbumArt(titleStr,it.kind);
+    const artUri=getAlbumArt(titleStr,kd);
     li.innerHTML=`
       <div class="tr-art"><img src="${artUri}" alt=""></div>
       <div class="tr-info">
         <div class="tr-title">${titleStr}</div>
-        <div class="tr-sub">${(parts[1]||it.kind).trim()} • ${sz(it.size)}</div>
+        <div class="tr-sub">${(parts[1]||kd).trim()} • ${sz(it.size)}</div>
       </div>
       <button class="tr-act like-b">${I(isLiked?'heartF':'heart')}</button>
       <button class="tr-act more-b">${I('dots')}</button>
@@ -1382,9 +1382,9 @@ function renderList(){
       e.stopPropagation();
       if(e.target.closest('.like-b')){toggleLike(it.id);renderList();return}
       if(e.target.closest('.more-b')){openTrackActionSheet(it);return}
-      queue=it.kind==='video'?getOnlyVideos():[...list];
-      play(it);
-      if(it.kind!=='video')switchMainView('player');
+      queue=kd==='video'?getOnlyVideos():[...list];
+      play({...it,kind:kd});
+      if(kd!=='video')switchMainView('player');
     };
     ul.appendChild(li);
   });
@@ -1435,7 +1435,7 @@ async function saveOffline(it){
   $('#vpDlBtn').innerHTML=I('dl')+'<span>Saving</span>';
   try{
     const r=await fetch(it.streamUrl);const b=await r.blob();
-    await req(store('readwrite').put({id:it.id,name:it.name,size:b.size,kind:it.kind,blob:b}));
+    await req(store('readwrite').put({id:it.id,name:it.name,size:b.size,kind:detectMediaKind(it),blob:b}));
     await loadOffline();
     $('#vpDlBtn').innerHTML=I('dl')+'<span>Saved</span>';
   }catch{
@@ -1445,34 +1445,42 @@ async function saveOffline(it){
 
 $('#ff').onchange=async e=>{
   for(const f of Array.from(e.target.files||[])){
-    const kd=f.type.startsWith('video/')?'video':'audio';
+    const kd=(f.type.startsWith('video/')||VIDEO_EXT_RE.test(f.name))?'video':'audio';
     await req(store('readwrite').put({id:f.name+'|'+f.size,name:f.name,size:f.size,kind:kd,blob:f}));
   }
   await loadOffline();activeTab='offline';renderList();
 };
 
-// Playback Engine
+// Playback Engine (Fixed CORS Video Playback for Telegram Streams)
 function play(it){
-  initAudioDSP();
+  const kd=detectMediaKind(it);
+  if(kd==='audio')initAudioDSP();
   if(ac&&ac.state==='suspended')ac.resume();
   if(cur&&!cur.remote)URL.revokeObjectURL(cur.url);
   const url=it.remote?it.streamUrl:URL.createObjectURL(it.blob);
   cur={id:it.id,url,remote:!!it.remote};
-  curItemObj=it;
-  curKind=it.kind;bufPct=0;isBufferingNow=true;userManuallyPaused=false;
+  curItemObj={...it,kind:kd};
+  curKind=kd;bufPct=0;isBufferingNow=true;userManuallyPaused=false;
   renderSeekPosition(0,0);
   showBufferIndicator(0);
 
-  v.src=url;v.playbackRate=SPDS[spdIdx];v.play().catch(()=>{});
-  if(it.kind==='video'){
+  // Do NOT force crossOrigin on remote Telegram video streams (prevents iOS/Render redirect block)
+  v.removeAttribute('crossorigin');
+  v.src=url;
+  v.load();
+  v.playbackRate=SPDS[spdIdx];
+  v.play().catch(()=>{});
+
+  if(kd==='video'){
+    previewVid.removeAttribute('crossorigin');
     previewVid.src=url;
   }
 
   const parts=it.name.split('—');
   const titleStr=parts[0].trim();
-  const subStr=(parts[1]||(it.kind==='video'?'Cloud Video':'Cloud Audio')).trim();
+  const subStr=(parts[1]||(kd==='video'?'Cloud Video':'Cloud Audio')).trim();
   const threeWords=titleStr.replace(/\.[^/.]+$/,'').split(/[\s\-_]+/).filter(Boolean).slice(0,3).join(' ')||'Now Playing';
-  const artUri=getAlbumArt(titleStr,it.kind);
+  const artUri=getAlbumArt(titleStr,kd);
 
   const heroText=$('#heroThreeWords');
   const metaBox=$('#metaBox');
@@ -1489,7 +1497,7 @@ function play(it){
     metaBox.classList.remove('swap-anim');
   },220);
 
-  if(it.kind==='video'){
+  if(kd==='video'){
     openVideoStudio(it,titleStr,subStr);
   }else{
     closeVideoStudio();
@@ -1533,7 +1541,8 @@ function step(dir){
 
 $('#ppBtn').onclick=()=>{
   if(!cur){const pool=queue.length?queue:remote;if(pool.length)play(pool[0]);return}
-  initAudioDSP();if(ac&&ac.state==='suspended')ac.resume();
+  if(curKind==='audio')initAudioDSP();
+  if(ac&&ac.state==='suspended')ac.resume();
   if(v.paused){userManuallyPaused=false;v.play()}
   else{userManuallyPaused=true;v.pause()}
 };
@@ -1581,8 +1590,9 @@ v.ontimeupdate=()=>{
   if(loopA!==null&&loopB!==null&&v.currentTime>=loopB)v.currentTime=loopA;
 };
 
-// Pro DSP Equalizer
+// ========== PRO DSP EQUALIZER (1-STEP, TALLER BARS, SINGLE-NUMBER READOUT, PERSISTENT SETTINGS) ==========
 const FREQS=[31,62,125,250,500,1000,2000,4000,8000,16000];
+const BAND_NAMES=['SUB-BASS 31Hz','BASS 62Hz','BASS 125Hz','LOW-MID 250Hz','MID 500Hz','VOCAL 1kHz','PRESENCE 2kHz','TREBLE 4kHz','AIR 8kHz','BRILLIANCE 16kHz'];
 const PRESETS={
   Flat:[0,0,0,0,0,0,0,0,0,0],
   Bass:[8,7,5,3,1,0,0,0,0,0],
@@ -1593,40 +1603,56 @@ const PRESETS={
   LoFi:[4,3,1,0,-2,-3,-4,-5,-6,-7],
   Treble:[0,0,0,0,0,2,4,6,8,9]
 };
-let ac,an,eqNodes=[],compressor,panner,wetGain,gainNode,eqOn=true,compOn=false,fx8d=false,fxBass=false,fx3d=false,gains=[0,0,0,0,0,0,0,0,0,0];
+let ac,an,eqNodes=[],compressor,panner,wetGain,gainNode;
+let eqOn=localStorage.getItem('dsp_eq_on')!=='0';
+let compOn=localStorage.getItem('dsp_comp_on')==='1';
+let fx8d=localStorage.getItem('dsp_8d')==='1';
+let fxBass=localStorage.getItem('dsp_bass')==='1';
+let fx3d=localStorage.getItem('dsp_3d')==='1';
+let gains=JSON.parse(localStorage.getItem('dsp_eq_gains')||'[0,0,0,0,0,0,0,0,0,0]');
 let fd=new Uint8Array(256),td=new Uint8Array(256).fill(128);
-v.crossOrigin='anonymous';
+
+function saveDSPState(){
+  localStorage.setItem('dsp_eq_gains',JSON.stringify(gains));
+  localStorage.setItem('dsp_eq_on',eqOn?'1':'0');
+  localStorage.setItem('dsp_comp_on',compOn?'1':'0');
+  localStorage.setItem('dsp_8d',fx8d?'1':'0');
+  localStorage.setItem('dsp_bass',fxBass?'1':'0');
+  localStorage.setItem('dsp_3d',fx3d?'1':'0');
+}
 
 function initAudioDSP(){
   if(ac)return;
-  ac=new(window.AudioContext||window.webkitAudioContext)();
-  const keepOsc=ac.createOscillator();const keepGain=ac.createGain();
-  keepGain.gain.value=0.00001;keepOsc.connect(keepGain);keepGain.connect(ac.destination);keepOsc.start();
+  try{
+    ac=new(window.AudioContext||window.webkitAudioContext)();
+    const keepOsc=ac.createOscillator();const keepGain=ac.createGain();
+    keepGain.gain.value=0.00001;keepOsc.connect(keepGain);keepGain.connect(ac.destination);keepOsc.start();
 
-  let src=ac.createMediaElementSource(v);
-  FREQS.forEach((f,i)=>{
-    const b=ac.createBiquadFilter();
-    b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';
-    b.frequency.value=f;b.Q.value=1.2;
-    src.connect(b);src=b;eqNodes.push(b);
-  });
+    let src=ac.createMediaElementSource(v);
+    FREQS.forEach((f,i)=>{
+      const b=ac.createBiquadFilter();
+      b.type=i===0?'lowshelf':i===9?'highshelf':'peaking';
+      b.frequency.value=f;b.Q.value=1.2;
+      src.connect(b);src=b;eqNodes.push(b);
+    });
 
-  compressor=ac.createDynamicsCompressor();
-  compressor.threshold.value=-24;compressor.knee.value=24;compressor.ratio.value=1;
-  compressor.attack.value=0.005;compressor.release.value=0.2;
-  src.connect(compressor);src=compressor;
+    compressor=ac.createDynamicsCompressor();
+    compressor.threshold.value=-24;compressor.knee.value=24;compressor.ratio.value=1;
+    compressor.attack.value=0.005;compressor.release.value=0.2;
+    src.connect(compressor);src=compressor;
 
-  const delay=ac.createDelay(0.5);delay.delayTime.value=0.026;
-  wetGain=ac.createGain();wetGain.gain.value=0;
-  src.connect(delay);delay.connect(wetGain);
+    const delay=ac.createDelay(0.5);delay.delayTime.value=0.026;
+    wetGain=ac.createGain();wetGain.gain.value=0;
+    src.connect(delay);delay.connect(wetGain);
 
-  gainNode=ac.createGain();gainNode.gain.value=(+$('#volSlider').value)/100;
-  panner=ac.createStereoPanner?ac.createStereoPanner():null;
-  an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=0.88;
-  if(panner){src.connect(panner);wetGain.connect(panner);panner.connect(gainNode)}
-  else{src.connect(gainNode);wetGain.connect(gainNode)}
-  gainNode.connect(an);an.connect(ac.destination);
-  applyDSP();
+    gainNode=ac.createGain();gainNode.gain.value=(+$('#volSlider').value)/100;
+    panner=ac.createStereoPanner?ac.createStereoPanner():null;
+    an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=0.88;
+    if(panner){src.connect(panner);wetGain.connect(panner);panner.connect(gainNode)}
+    else{src.connect(gainNode);wetGain.connect(gainNode)}
+    gainNode.connect(an);an.connect(ac.destination);
+    applyDSP();
+  }catch{}
 }
 
 function applyDSP(){
@@ -1637,6 +1663,7 @@ function applyDSP(){
   });
   if(compressor)compressor.ratio.value=compOn?6:1;
   if(wetGain)wetGain.gain.value=fx3d?0.36:0;
+  saveDSPState();
   drawEQCurve();
 }
 
@@ -1663,32 +1690,57 @@ function drawEQCurve(){
 
 Object.keys(PRESETS).forEach(name=>{
   const b=document.createElement('button');b.className='fchip';b.textContent=name;
-  b.onclick=()=>{gains=[...PRESETS[name]];document.querySelectorAll('#eqCols input').forEach((inp,i)=>inp.value=gains[i]);applyDSP()};
+  b.onclick=()=>{
+    gains=[...PRESETS[name]];
+    document.querySelectorAll('#eqCols input').forEach((inp,i)=>inp.value=gains[i]);
+    $('#eqLiveReadout').textContent=`${name.toUpperCase()} PRESET`;
+    applyDSP();
+  };
   $('#eqPresets').appendChild(b);
 });
+
 FREQS.forEach((f,i)=>{
   const col=document.createElement('div');col.className='eq-col';
-  col.innerHTML=`<input type="range" min="-12" max="12" value="0"><span>${f>=1000?(f/1000)+'k':f}</span>`;
-  col.querySelector('input').oninput=e=>{gains[i]=+e.target.value;applyDSP()};
+  col.innerHTML=`<input type="range" min="-12" max="12" step="1" value="${gains[i]||0}"><span>${f>=1000?(f/1000)+'k':f}</span>`;
+  col.querySelector('input').oninput=e=>{
+    const val=Math.round(+e.target.value);
+    gains[i]=val;
+    const sign=val>0?'+':'';
+    $('#eqLiveReadout').textContent=`${BAND_NAMES[i]} : ${sign}${val} dB`;
+    applyDSP();
+  };
   $('#eqCols').appendChild(col);
 });
+
 $('#eqOnBtn').onclick=()=>{eqOn=!eqOn;$('#eqOnBtn').classList.toggle('on',eqOn);$('#eqOnBtn').textContent='EQ: '+(eqOn?'ON':'OFF');applyDSP()};
 $('#compBtn').onclick=()=>{compOn=!compOn;$('#compBtn').classList.toggle('on',compOn);applyDSP()};
-$('#fx8dBtn').onclick=()=>{fx8d=!fx8d;$('#fx8dBtn').classList.toggle('on',fx8d);if(!fx8d&&panner)panner.pan.value=0};
+$('#fx8dBtn').onclick=()=>{fx8d=!fx8d;$('#fx8dBtn').classList.toggle('on',fx8d);if(!fx8d&&panner)panner.pan.value=0;saveDSPState()};
 $('#fxBassBtn').onclick=()=>{fxBass=!fxBass;$('#fxBassBtn').classList.toggle('on',fxBass);applyDSP()};
 $('#fx3dBtn').onclick=()=>{fx3d=!fx3d;$('#fx3dBtn').classList.toggle('on',fx3d);applyDSP()};
 
-const SPDS=[0.75,0.85,1.0,1.15,1.25,1.5];let spdIdx=2,loopA=null,loopB=null;
+const SPDS=[0.75,0.85,1.0,1.15,1.25,1.5];
+let spdIdx=+(localStorage.getItem('dsp_spd_idx')||2);
+let loopA=null,loopB=null;
+
 $('#volSlider').oninput=e=>{
-  const val=+e.target.value;$('#volPct').textContent=val+'%';
-  const barPct=Math.min(100,val);
-  $('#vpVolFill').style.width=barPct+'%';
-  $('#vpVolThumb').style.left=barPct+'%';
-  if(gainNode)gainNode.gain.value=val/100;else v.volume=Math.min(1,val/100);
+  applySystemVolumePct(+e.target.value,true);
 };
-$('#stereoWidth').oninput=e=>{$('#stereoWidthV').textContent=e.target.value+'%'};
-$('#spdBtn').onclick=()=>{spdIdx=(spdIdx+1)%SPDS.length;v.playbackRate=SPDS[spdIdx];$('#spdBtn').textContent=`${SPDS[spdIdx]}x`};
-$('#repBtn').onclick=()=>{repeat=!repeat;$('#repBtn').classList.toggle('on',repeat);$('#vpRepBtn').classList.toggle('on',repeat)};
+$('#stereoWidth').oninput=e=>{
+  $('#stereoWidthV').textContent=e.target.value+'%';
+  localStorage.setItem('dsp_stereo_w',e.target.value);
+};
+$('#spdBtn').onclick=()=>{
+  spdIdx=(spdIdx+1)%SPDS.length;
+  v.playbackRate=SPDS[spdIdx];
+  $('#spdBtn').textContent=`${SPDS[spdIdx]}x`;
+  localStorage.setItem('dsp_spd_idx',String(spdIdx));
+};
+$('#repBtn').onclick=()=>{
+  repeat=!repeat;
+  $('#repBtn').classList.toggle('on',repeat);
+  $('#vpRepBtn').classList.toggle('on',repeat);
+  localStorage.setItem('dsp_repeat',repeat?'1':'0');
+};
 $('#abBtn').onclick=()=>{
   if(loopA===null){loopA=v.currentTime;$('#abBtn').textContent=`A:${tm(loopA)}`;$('#abBtn').classList.add('on')}
   else if(loopB===null){loopB=Math.max(loopA+1,v.currentTime);$('#abBtn').textContent=`${tm(loopA)}-${tm(loopB)}`}
@@ -1696,7 +1748,9 @@ $('#abBtn').onclick=()=>{
 };
 
 // Skins, 3-Word Title Studio & Wallpaper Studio
-let hideArtForViz=false,showHeroTitle=true;
+let hideArtForViz=localStorage.getItem('viz_hide_art')==='1';
+let showHeroTitle=localStorage.getItem('show_hero_title')!=='0';
+
 function syncBodyClasses(){
   const s=localStorage.getItem('ui_skin')||'cyberlime';
   const isLib=document.body.classList.contains('tab-active');
@@ -1780,9 +1834,14 @@ $('#wpBrightSlider').oninput=e=>{
 
 // 3D Fibonacci Sphere & 220 Visualizers
 const VIZ_CATS=['3D Sphere','Bars','Mirror','Sunburst','DNA Helix','Wave','VU Matrix','Orbitals','Particles','Kaleido','Tunnel'];
-let vizOn=true,vizFull=false,vizStyle=+(localStorage.getItem('viz_style')||0),vizCat=0;
+let vizOn=localStorage.getItem('viz_on')!=='0';
+let vizFull=false,vizStyle=+(localStorage.getItem('viz_style')||0),vizCat=Math.floor(vizStyle/20);
 let favViz=JSON.parse(localStorage.getItem('fav_viz')||'[0,1,2,20,40]'),showOnlyFavViz=false;
-let bassSens=1.5,midSens=1.4,highSens=1.5,maxDots=720,freqTarget='all';
+let bassSens=+(localStorage.getItem('viz_bass_s')||1.5);
+let midSens=+(localStorage.getItem('viz_mid_s')||1.4);
+let highSens=+(localStorage.getItem('viz_high_s')||1.5);
+let maxDots=+(localStorage.getItem('viz_max_dots')||720);
+let freqTarget=localStorage.getItem('viz_freq_t')||'all';
 
 let spherePts=[];
 function buildSphereLattice(N){
@@ -1797,18 +1856,18 @@ function buildSphereLattice(N){
 }
 buildSphereLattice(maxDots);
 
-$('#bassSens').oninput=e=>{bassSens=e.target.value/100;$('#bassSensV').textContent=bassSens.toFixed(1)+'x'};
-$('#midSens').oninput=e=>{midSens=e.target.value/100;$('#midSensV').textContent=midSens.toFixed(1)+'x'};
-$('#highSens').oninput=e=>{highSens=e.target.value/100;$('#highSensV').textContent=highSens.toFixed(1)+'x'};
-$('#dotDensity').oninput=e=>{maxDots=+e.target.value;$('#dotDensityV').textContent=maxDots;buildSphereLattice(maxDots)};
+$('#bassSens').oninput=e=>{bassSens=e.target.value/100;$('#bassSensV').textContent=bassSens.toFixed(1)+'x';localStorage.setItem('viz_bass_s',String(bassSens))};
+$('#midSens').oninput=e=>{midSens=e.target.value/100;$('#midSensV').textContent=midSens.toFixed(1)+'x';localStorage.setItem('viz_mid_s',String(midSens))};
+$('#highSens').oninput=e=>{highSens=e.target.value/100;$('#highSensV').textContent=highSens.toFixed(1)+'x';localStorage.setItem('viz_high_s',String(highSens))};
+$('#dotDensity').oninput=e=>{maxDots=+e.target.value;$('#dotDensityV').textContent=maxDots;localStorage.setItem('viz_max_dots',String(maxDots));buildSphereLattice(maxDots)};
 
 $('#freqTargetStrip').onclick=e=>{
   const ft=e.target.dataset.ft;
-  if(ft){freqTarget=ft;document.querySelectorAll('#freqTargetStrip .fchip').forEach(b=>b.classList.toggle('on',b.dataset.ft===ft))}
+  if(ft){freqTarget=ft;localStorage.setItem('viz_freq_t',ft);document.querySelectorAll('#freqTargetStrip .fchip').forEach(b=>b.classList.toggle('on',b.dataset.ft===ft))}
 };
 
 VIZ_CATS.forEach((name,idx)=>{
-  const b=document.createElement('button');b.className='fchip'+(idx===0?' on':'');b.textContent=name;
+  const b=document.createElement('button');b.className='fchip'+(idx===vizCat?' on':'');b.textContent=name;
   b.onclick=()=>{vizCat=idx;showOnlyFavViz=false;document.querySelectorAll('#vizCatStrip .fchip').forEach((x,i)=>x.classList.toggle('on',i===idx));buildVizGrid()};
   $('#vizCatStrip').appendChild(b);
 });
@@ -1829,8 +1888,8 @@ function buildVizGrid(){
 }
 buildVizGrid();
 
-$('#vzOnBtn').onclick=()=>{vizOn=!vizOn;syncBodyClasses();$('#vzOnBtn').classList.toggle('on',vizOn);$('#vzOnBtn').textContent='Viz: '+(vizOn?'ON':'OFF')};
-$('#vzHideArtBtn').onclick=()=>{hideArtForViz=!hideArtForViz;syncBodyClasses();$('#vzHideArtBtn').classList.toggle('on',hideArtForViz)};
+$('#vzOnBtn').onclick=()=>{vizOn=!vizOn;localStorage.setItem('viz_on',vizOn?'1':'0');syncBodyClasses();$('#vzOnBtn').classList.toggle('on',vizOn);$('#vzOnBtn').textContent='Viz: '+(vizOn?'ON':'OFF')};
+$('#vzHideArtBtn').onclick=()=>{hideArtForViz=!hideArtForViz;localStorage.setItem('viz_hide_art',hideArtForViz?'1':'0');syncBodyClasses();$('#vzHideArtBtn').classList.toggle('on',hideArtForViz)};
 $('#vzFullBtn').onclick=()=>{vizFull=!vizFull;syncBodyClasses();$('#vzFullBtn').classList.toggle('on',vizFull)};
 $('#vzFavCurBtn').onclick=()=>{
   if(favViz.includes(vizStyle))favViz=favViz.filter(x=>x!==vizStyle);else favViz.push(vizStyle);
@@ -1973,17 +2032,47 @@ function vizLoop(){
 }
 vizLoop();
 
-// Boot & Restore Preferences
+// Boot & Restore All Persistent Settings (Never Resets on Reopen)
 (async()=>{
   try{db=await openDB();await loadOffline()}catch{}
   setSkin(localStorage.getItem('ui_skin')||'cyberlime');
 
+  // Restore System Media Volume
+  const savedVol=localStorage.getItem('sys_vol_pct');
+  applySystemVolumePct(savedVol!==null?+savedVol:100,false);
+
+  // Restore DSP & EQ Toggles
+  $('#eqOnBtn').classList.toggle('on',eqOn);$('#eqOnBtn').textContent='EQ: '+(eqOn?'ON':'OFF');
+  $('#compBtn').classList.toggle('on',compOn);
+  $('#fx8dBtn').classList.toggle('on',fx8d);
+  $('#fxBassBtn').classList.toggle('on',fxBass);
+  $('#fx3dBtn').classList.toggle('on',fx3d);
+  $('#spdBtn').textContent=`${SPDS[spdIdx]}x`;
+  repeat=localStorage.getItem('dsp_repeat')==='1';
+  $('#repBtn').classList.toggle('on',repeat);
+  $('#vpRepBtn').classList.toggle('on',repeat);
+  const sw=localStorage.getItem('dsp_stereo_w');if(sw){$('#stereoWidth').value=sw;$('#stereoWidthV').textContent=sw+'%'}
+
+  // Restore Visualizer Settings
+  $('#vzOnBtn').classList.toggle('on',vizOn);$('#vzOnBtn').textContent='Viz: '+(vizOn?'ON':'OFF');
+  $('#vzHideArtBtn').classList.toggle('on',hideArtForViz);
+  $('#bassSens').value=Math.round(bassSens*100);$('#bassSensV').textContent=bassSens.toFixed(1)+'x';
+  $('#midSens').value=Math.round(midSens*100);$('#midSensV').textContent=midSens.toFixed(1)+'x';
+  $('#highSens').value=Math.round(highSens*100);$('#highSensV').textContent=highSens.toFixed(1)+'x';
+  $('#dotDensity').value=maxDots;$('#dotDensityV').textContent=maxDots;
+  document.querySelectorAll('#freqTargetStrip .fchip').forEach(b=>b.classList.toggle('on',b.dataset.ft===freqTarget));
+
+  // Restore Hero Title & Wallpaper
   const hf=localStorage.getItem('hero_font');if(hf)document.documentElement.style.setProperty('--hero-font',hf);
   const hc=localStorage.getItem('hero_color');if(hc)document.documentElement.style.setProperty('--hero-color',hc);
   const hg=localStorage.getItem('hero_glow');if(hg)document.documentElement.style.setProperty('--hero-glow',hg);
   const hs=localStorage.getItem('hero_size');if(hs){document.documentElement.style.setProperty('--hero-size',hs);$('#heroSizeSlider').value=parseInt(hs);$('#heroSizeVal').textContent=hs}
   const ht=localStorage.getItem('hero_tilt');if(ht){document.documentElement.style.setProperty('--hero-tilt',ht);$('#heroTiltSlider').value=parseInt(ht);$('#heroTiltVal').textContent=parseInt(ht)+'°'}
-  if(localStorage.getItem('show_hero_title')==='0')$('#toggleHeroTitleBtn').click();
+  if(!showHeroTitle){
+    $('#heroThreeWords').classList.add('hidden-title');
+    $('#toggleHeroTitleBtn').classList.remove('on');
+    $('#toggleHeroTitleBtn').textContent='Title: OFF';
+  }
 
   const savedWp=localStorage.getItem('wp_img');if(savedWp)$('#customWpLayer').style.backgroundImage=`url(${savedWp})`;
   const wb=localStorage.getItem('wp_blur');if(wb){document.documentElement.style.setProperty('--wp-blur',wb);$('#wpBlurSlider').value=parseInt(wb);$('#wpBlurVal').textContent=wb}
